@@ -488,7 +488,11 @@ class AdService implements AdsPort {
 
   // ---------------------------------------------------------------- banner
 
-  late final SharedBanner? _banner = AdConfig.bannerUnitId == null ? null : SharedBanner(AdConfig.bannerUnitId!, stats: _loadStats);
+  late final SharedBanner? _banner = AdConfig.bannerUnitId == null ? null : SharedBanner(
+        AdConfig.bannerUnitId!,
+        stats: _loadStats,
+        onImpression: () => _analytics.track('ad_impression', {'format': 'banner'}),
+      );
 
   /// Startup: size the banner slot before the first screen draws.
   Future<void> prepareBanner() async {

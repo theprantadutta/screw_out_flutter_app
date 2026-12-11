@@ -16,9 +16,12 @@ import 'ad_load_stats.dart';
 /// the banner; a second claimant (e.g. during a route transition) shows the
 /// reserved, empty slot until the first lets go.
 class SharedBanner extends ChangeNotifier {
-  SharedBanner(this._unitId, {this.stats});
+  SharedBanner(this._unitId, {this.stats, this.onImpression});
 
   final String _unitId;
+
+  /// Called on each counted banner impression (feeds `ad_impression`).
+  final VoidCallback? onImpression;
 
   /// Load counters for GA4 `ad_load_stats`.
   final AdLoadStats? stats;
@@ -76,6 +79,7 @@ class SharedBanner extends ChangeNotifier {
           stats?.filled('banner');
           notifyListeners();
         },
+        onAdImpression: (_) => onImpression?.call(),
         onAdFailedToLoad: (ad, error) {
           ad.dispose();
           _ad = null;
