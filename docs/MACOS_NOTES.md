@@ -119,7 +119,11 @@ no real purchase on either platform.
       Hindi, Arabic, Japanese, Korean and Chinese must render with the
       bundled Noto fallback fonts (no empty boxes).
 
-## App update prompts (2026-12-11, branch app-updates-v2)
+## App update prompts (2026-12-11, first shipped in 1.5.2+15)
+
+1.5.2+15 is the first build with these prompts (Android AAB built
+2026-12-11). Build the iOS release from the same master commit or later,
+so iPhone players get the prompts too.
 
 iOS reads the dashboard's App releases row for `ios` (no iTunes lookup).
 The row ships disabled with a placeholder store URL: set the real App Store
