@@ -1,0 +1,45 @@
+<en-US>
+Screw Out now lets you know when a new version is ready, so you can update right from the game. Plus small fixes and improvements.
+</en-US>
+<es-419>
+Screw Out ahora te avisa cuando hay una nueva versión, para que puedas actualizar desde el juego. Además, pequeñas correcciones y mejoras.
+</es-419>
+<es-ES>
+Screw Out ahora te avisa cuando hay una nueva versión, para que puedas actualizar desde el juego. Además, pequeñas correcciones y mejoras.
+</es-ES>
+<pt-BR>
+Agora o Screw Out avisa quando há uma nova versão, para você atualizar direto do jogo. Além de pequenas correções e melhorias.
+</pt-BR>
+<fr-FR>
+Screw Out vous prévient désormais quand une nouvelle version est disponible, pour mettre à jour depuis le jeu. Et quelques petites corrections.
+</fr-FR>
+<de-DE>
+Screw Out zeigt jetzt an, wenn eine neue Version bereitsteht, damit du direkt im Spiel aktualisieren kannst. Dazu kleine Verbesserungen.
+</de-DE>
+<ru-RU>
+Теперь Screw Out сообщает о выходе новой версии, и обновиться можно прямо из игры. А также небольшие исправления и улучшения.
+</ru-RU>
+<tr-TR>
+Screw Out artık yeni bir sürüm hazır olduğunda haber veriyor, böylece oyundan hemen güncelleyebilirsin. Ayrıca küçük düzeltmeler.
+</tr-TR>
+<id>
+Screw Out kini memberi tahu saat versi baru tersedia, jadi kamu bisa memperbarui langsung dari game. Plus perbaikan kecil.
+</id>
+<hi-IN>
+अब नया वर्ज़न आने पर Screw Out आपको बताएगा, ताकि आप गेम से ही अपडेट कर सकें। साथ में छोटे सुधार भी।
+</hi-IN>
+<ar>
+أصبحت Screw Out تنبّهك عند توفر إصدار جديد لتحدّثها من داخل اللعبة مباشرة. مع إصلاحات وتحسينات صغيرة.
+</ar>
+<bn-BD>
+এখন নতুন ভার্সন এলে Screw Out আপনাকে জানাবে, তাই গেম থেকেই আপডেট করতে পারবেন। সঙ্গে ছোটখাটো কিছু উন্নতি।
+</bn-BD>
+<ja-JP>
+新しいバージョンが出たらScrew Outがお知らせし、ゲーム内からすぐに更新できるようになりました。細かな修正も行いました。
+</ja-JP>
+<ko-KR>
+이제 새 버전이 나오면 Screw Out이 알려 드려 게임에서 바로 업데이트할 수 있습니다. 작은 수정과 개선도 포함되었습니다.
+</ko-KR>
+<zh-TW>
+有新版本時，Screw Out 現在會通知你，可直接在遊戲中更新。另有細部修正與改善。
+</zh-TW>
