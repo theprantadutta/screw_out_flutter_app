@@ -5,6 +5,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../../core/theme/blueprint_tokens.dart';
 import '../app_log.dart';
+import 'ad_load_stats.dart';
 
 /// One banner for the whole app, loaded once and reused.
 ///
@@ -15,9 +16,12 @@ import '../app_log.dart';
 /// the banner; a second claimant (e.g. during a route transition) shows the
 /// reserved, empty slot until the first lets go.
 class SharedBanner extends ChangeNotifier {
-  SharedBanner(this._unitId);
+  SharedBanner(this._unitId, {this.stats});
 
   final String _unitId;
+
+  /// Load counters for GA4 `ad_load_stats`.
+  final AdLoadStats? stats;
   BannerAd? _ad;
   AdSize? _size;
   bool _loaded = false;
@@ -59,6 +63,7 @@ class SharedBanner extends ChangeNotifier {
     final size = _size;
     if (size == null || _loading || _loaded || _disabled) return;
     _loading = true;
+    stats?.requested('banner');
     final ad = BannerAd(
       adUnitId: _unitId,
       size: size,
@@ -68,6 +73,7 @@ class SharedBanner extends ChangeNotifier {
           _loading = false;
           _loaded = true;
           _failures = 0;
+          stats?.filled('banner');
           notifyListeners();
         },
         onAdFailedToLoad: (ad, error) {
@@ -75,6 +81,7 @@ class SharedBanner extends ChangeNotifier {
           _ad = null;
           _loading = false;
           _failures++;
+          stats?.failed('banner', error.code);
           AppLog.warn('Banner failed (${error.code}): ${error.message}');
           if (_failures > _retryDelays.length) {
             // Persistent no-fill: release the reserved space once.

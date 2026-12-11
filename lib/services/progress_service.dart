@@ -102,6 +102,19 @@ int dailyStreak(Set<int> done, DateTime today) {
   return streak;
 }
 
+/// When the daily on [dateKey] (yyyymmdd) starts a new streak after a gap,
+/// the length of the streak that ended (the run up to the last daily done
+/// before it); null when the streak continued or there was none before.
+int? previousStreakBefore(Set<int> done, int dateKey) {
+  final day = DateTime(dateKey ~/ 10000, dateKey ~/ 100 % 100, dateKey % 100);
+  int key(DateTime d) => d.year * 10000 + d.month * 100 + d.day;
+  if (done.contains(key(day.subtract(const Duration(days: 1))))) return null;
+  final earlier = done.where((k) => k < dateKey);
+  if (earlier.isEmpty) return null;
+  final last = earlier.reduce((a, b) => a > b ? a : b);
+  return dailyStreak(earlier.toSet(), DateTime(last ~/ 10000, last ~/ 100 % 100, last % 100));
+}
+
 /// Local progress, wallet and cosmetics. Writes go to Drift first and are
 /// enqueued for sync in the same transaction.
 class ProgressService {

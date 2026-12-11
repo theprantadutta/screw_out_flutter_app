@@ -9,6 +9,7 @@ import '../presentation/bloc/game/game_host.dart';
 import '../presentation/bloc/premium/premium_cubit.dart';
 import '../presentation/bloc/progress/progress_cubit.dart';
 import '../presentation/bloc/settings/settings_cubit.dart';
+import 'analytics/retention_events.dart';
 import 'ports.dart';
 import 'progress_service.dart';
 import 'review_service.dart';
@@ -52,7 +53,13 @@ class AppGameHost implements GameHost {
 
   @override
   Future<LevelReward> completeLevel(LevelResult result) async {
+    // Before the clear is recorded: the dailies done until now.
+    final dailyDone = result.isDaily ? (await _progress.snapshot()).dailyDone : const <int>{};
     final reward = await _progress.recordClear(result);
+    if (result.isDaily && reward.firstClear) {
+      final previous = previousStreakBefore(dailyDone, result.level.id);
+      if (previous != null) RetentionEvents.of(_analytics).streakBroken(previousStreak: previous);
+    }
     // A finished chapter or a new best is the moment to (maybe) ask for a
     // review; the service gates it and waits for the celebration to end.
     final trigger = reward.chapterCompleted != null

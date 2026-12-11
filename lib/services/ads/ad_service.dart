@@ -9,11 +9,13 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../presentation/bloc/premium/premium_cubit.dart';
+import '../analytics/retention_events.dart';
 import '../app_log.dart';
 import '../ports.dart';
 import 'ad_banner.dart';
 import 'ad_config.dart';
 import 'ad_gate.dart';
+import 'ad_load_stats.dart';
 import 'tap_guard.dart';
 
 /// google_mobile_ads + UMP consent + iOS ATT (ported from snake-classic).
@@ -38,6 +40,10 @@ class AdService implements AdsPort {
 
   final PremiumCubit _premium;
   final AnalyticsPort _analytics;
+  late final _retention = RetentionEvents.of(_analytics);
+
+  /// Load requests / fills / failures per format, sent once per session.
+  final _loadStats = AdLoadStats();
 
   /// Firebase Test Lab / Play pre-launch robot: the SDK is never started and
   /// no ad is ever requested (robot clicks are invalid traffic). The game
@@ -217,6 +223,7 @@ class AdService implements AdsPort {
     final unit = AdConfig.rewardedUnitId;
     if (unit == null || !adsEnabled || _rewarded != null || _rewardedLoading) return;
     _rewardedLoading = true;
+    _loadStats.requested('rewarded');
     RewardedAd.load(
       adUnitId: unit,
       request: const AdRequest(),
@@ -224,11 +231,13 @@ class AdService implements AdsPort {
         onAdLoaded: (ad) {
           _rewardedLoading = false;
           _rewarded = ad;
+          _loadStats.filled('rewarded');
           _retryAttempt.remove('rewarded');
           _rewardedReady.value = true;
         },
         onAdFailedToLoad: (error) {
           _rewardedLoading = false;
+          _loadStats.failed('rewarded', error.code);
           AppLog.warn('Rewarded failed to load: ${error.message}');
           _retry('rewarded', _loadRewarded);
         },
@@ -305,6 +314,7 @@ class AdService implements AdsPort {
     final unit = AdConfig.interstitialUnitId;
     if (unit == null || !adsEnabled || _noAds || _interstitial != null || _interstitialLoading) return;
     _interstitialLoading = true;
+    _loadStats.requested('interstitial');
     InterstitialAd.load(
       adUnitId: unit,
       request: const AdRequest(),
@@ -312,10 +322,12 @@ class AdService implements AdsPort {
         onAdLoaded: (ad) {
           _interstitialLoading = false;
           _interstitial = ad;
+          _loadStats.filled('interstitial');
           _retryAttempt.remove('interstitial');
         },
         onAdFailedToLoad: (error) {
           _interstitialLoading = false;
+          _loadStats.failed('interstitial', error.code);
           _retry('interstitial', _loadInterstitial);
         },
       ),
@@ -335,7 +347,7 @@ class AdService implements AdsPort {
     final clears = (prefs.getInt(_kClears) ?? 0) + 1;
     await prefs.setInt(_kClears, clears);
     final since = prefs.getInt(_kCompletions) ?? 0;
-    final show = AdGate.interstitial(
+    final outcome = AdGate.interstitialDecision(
       noAds: _noAds,
       adsEnabled: adsEnabled,
       loaded: _interstitial != null,
@@ -347,7 +359,8 @@ class AdService implements AdsPort {
       msSinceLastInterstitial: _msSince(_kLastInterstitial),
       msSinceAnyFullScreenAd: _msSince(_kLastFullScreen),
     );
-    if (!show) {
+    if (outcome != InterstitialOutcome.shown) {
+      _retention.interstitialDecision(outcome: outcome.wire, levelId: levelId);
       await prefs.setInt(_kCompletions, since + 1);
       if (_interstitial == null) _loadInterstitial();
       return;
@@ -376,10 +389,12 @@ class AdService implements AdsPort {
     await TapGuard.absorb(_overlay?.call());
     if (_noAds) {
       // Pro arrived during the guard: drop the ad.
+      _retention.interstitialDecision(outcome: InterstitialOutcome.adsOff.wire, levelId: levelId);
       _fullScreenEnded();
       ad.dispose();
       return;
     }
+    _retention.interstitialDecision(outcome: InterstitialOutcome.shown.wire, levelId: levelId);
     _analytics.track('ad_impression', {'format': 'interstitial', 'level_id': levelId});
     await ad.show();
     await done.future.timeout(const Duration(minutes: 2), onTimeout: () {});
@@ -396,6 +411,7 @@ class AdService implements AdsPort {
     final unit = AdConfig.appOpenUnitId;
     if (unit == null || !adsEnabled || _noAds || _appOpen != null || _appOpenLoading) return;
     _appOpenLoading = true;
+    _loadStats.requested('app_open');
     AppOpenAd.load(
       adUnitId: unit,
       request: const AdRequest(),
@@ -404,9 +420,11 @@ class AdService implements AdsPort {
           _appOpenLoading = false;
           _appOpen = ad;
           _appOpenLoadedAt = DateTime.now();
+          _loadStats.filled('app_open');
         },
-        onAdFailedToLoad: (_) {
+        onAdFailedToLoad: (error) {
           _appOpenLoading = false;
+          _loadStats.failed('app_open', error.code);
           _retry('app_open', _loadAppOpen);
         },
       ),
@@ -419,6 +437,9 @@ class AdService implements AdsPort {
   void onBackgrounded() {
     _backgroundedAt = DateTime.now();
     _coldStart = false;
+    // Not while our own full-screen ad backgrounds the app (iOS), so a
+    // session's loads stay in one event.
+    if (!_fullScreenShowing) _loadStats.flush(_retention);
   }
 
   Future<void> onResumed() async {
@@ -467,7 +488,7 @@ class AdService implements AdsPort {
 
   // ---------------------------------------------------------------- banner
 
-  late final SharedBanner? _banner = AdConfig.bannerUnitId == null ? null : SharedBanner(AdConfig.bannerUnitId!);
+  late final SharedBanner? _banner = AdConfig.bannerUnitId == null ? null : SharedBanner(AdConfig.bannerUnitId!, stats: _loadStats);
 
   /// Startup: size the banner slot before the first screen draws.
   Future<void> prepareBanner() async {

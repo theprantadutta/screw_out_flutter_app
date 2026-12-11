@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../services/analytics/retention_events.dart';
 import '../../services/ports.dart';
 import '../../core/theme/blueprint_tokens.dart';
 import '../../l10n/app_localizations.dart';
@@ -307,7 +308,9 @@ class _PreviewSheet extends StatelessWidget {
                                 showBpToast(context, l.notEnoughCoins, kind: BpToastKind.error);
                                 return;
                               }
+                              final retention = RetentionEvents.of(context.read<AnalyticsPort>());
                               final ok = await progress.buyTheme(theme.id);
+                              if (ok) retention.themeBoughtWithCoins(themeId: theme.id, price: price);
                               if (!context.mounted) return;
                               if (ok) {
                                 await progress.equipTheme(theme.id);

@@ -10,6 +10,12 @@ abstract interface class AnalyticsClient {
   void screen(String name);
 }
 
+/// A destination that also keeps user properties (Firebase, the debug
+/// console). Backend telemetry has none, so it is a separate interface.
+abstract interface class UserPropertyClient {
+  void setUserProperty(String name, String? value);
+}
+
 /// Fan-out to every client (snake-classic's AnalyticsFacade). A failing
 /// client never breaks the others or the caller.
 class AnalyticsFacade implements AnalyticsPort {
@@ -38,6 +44,19 @@ class AnalyticsFacade implements AnalyticsPort {
       }
     }
   }
+
+  @override
+  void setUserProperty(String name, String? value) {
+    for (final c in _clients) {
+      if (c is! UserPropertyClient) continue;
+      final client = c as UserPropertyClient;
+      try {
+        client.setUserProperty(name, value);
+      } on Object catch (e) {
+        AppLog.warn('analytics client failed on user property $name: $e');
+      }
+    }
+  }
 }
 
 /// The platform analytics destination for this run: the console in debug,
@@ -58,7 +77,7 @@ List<AnalyticsClient> platformAnalyticsClients({
 
 /// Firebase Analytics (release builds). Params are coerced to the types
 /// GA4 accepts; nothing personal is ever sent.
-class FirebaseAnalyticsClient implements AnalyticsClient {
+class FirebaseAnalyticsClient implements AnalyticsClient, UserPropertyClient {
   FirebaseAnalyticsClient([FirebaseAnalytics? analytics]) : _fa = analytics ?? FirebaseAnalytics.instance;
 
   final FirebaseAnalytics _fa;
@@ -78,15 +97,21 @@ class FirebaseAnalyticsClient implements AnalyticsClient {
 
   @override
   void screen(String name) => _fa.logScreenView(screenName: name);
+
+  @override
+  void setUserProperty(String name, String? value) => _fa.setUserProperty(name: name, value: value);
 }
 
 /// Debug builds: log to the console instead.
-class DebugAnalyticsClient implements AnalyticsClient {
+class DebugAnalyticsClient implements AnalyticsClient, UserPropertyClient {
   @override
   void track(String event, Map<String, Object?> params) => AppLog.info('analytics: $event $params');
 
   @override
   void screen(String name) => AppLog.info('analytics: screen $name');
+
+  @override
+  void setUserProperty(String name, String? value) => AppLog.info('analytics: user property $name=$value');
 }
 
 /// Screen views from route names (every GoRoute carries a `name`).

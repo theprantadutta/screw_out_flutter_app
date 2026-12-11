@@ -1,0 +1,219 @@
+# Analytics events (Firebase Analytics / GA4)
+
+Every event the app sends to Firebase Analytics, what each param means and
+when it fires, the user properties, and the GA4 custom definitions to
+register. Modelled on Snake Classic's retention analytics.
+
+## How events are sent
+
+- Everything goes through `AnalyticsPort.track(name, params)`
+  (`lib/services/ports.dart`), fanned out by `AnalyticsFacade`
+  (`lib/services/analytics/analytics.dart`) to Firebase (release builds),
+  the console (debug builds) and backend telemetry (`TelemetryRecorder`).
+- New events go through the typed wrappers in
+  `lib/services/analytics/retention_events.dart` (`RetentionEvents`), one
+  method per event, so a call site can't misspell a name or a param. Add
+  new events there, and list them here.
+- Firebase Test Lab / Play pre-launch robots never reach Firebase
+  (`TestLabDetector`, `platformAnalyticsClients`).
+- Booleans reach GA4 as `1` / `0`. Nothing personal is ever sent (no
+  emails, names, account or install ids).
+- GA4 limits, checked in debug builds and by
+  `test/services/retention_analytics_test.dart`: event names up to 40
+  characters, up to 25 params, string values up to 100 characters, no
+  reserved names (`app_update`, `first_open`, `screen_view`,
+  `notification_open`, ...) and no `firebase_` / `google_` / `ga_`
+  prefixes. User property names up to 24 characters, values up to 36.
+- Backend telemetry reads `level_id`, `daily`, `moves`, `time_ms` and
+  `resumed` from the level events. Those params are kept as they were.
+
+Device-only state behind the retention params (lifetime sheet count,
+onboarding, install week, the sheet open right now) lives in
+`PlayerJourney` (`lib/services/analytics/player_journey.dart`,
+SharedPreferences keys `ga_*`). On the first launch with this build, an
+existing install's count starts at its number of cleared sheets, so a
+long-time player's next sheet is not reported as their first.
+
+## Level lifecycle
+
+A "sheet visit" starts when a sheet is on screen (fresh start, replay after
+a clear, or a resumed position) and ends in exactly one `level_completed`
+or `level_abandoned`. So **`level_started` = `level_completed` +
+`level_abandoned`**; a funnel built on them adds up. An in-place restart is
+part of the same visit (it logs `level_restarted` and counts in
+`restarts`), so it does not end the visit.
+
+Shared params:
+
+| Param | Type | Meaning |
+|---|---|---|
+| `level_id` | int | Campaign sheet id, or the date `yyyymmdd` for a daily sheet |
+| `chapter` | int | Chapter of the sheet |
+| `is_daily` | 0/1 | Daily sheet |
+| `sheet_number` | int | Lifetime count of sheets started on this install, 1 = the first ever. A resumed visit keeps the number its sheet started with |
+| `onboarding` | 0/1 | One of the player's first 3 sheets (`sheet_number` 1 to 3) |
+| `moves` | int | Screws taken so far (current board, after undos and restarts) |
+| `duration_seconds` | int | Play time on the sheet, pauses excluded, including time before a resume |
+| `hints_used` | int | Hints used on the sheet |
+| `undos` | int | Undos on the sheet |
+| `restarts` | int | In-place restarts on the sheet |
+
+| Event | When | Params |
+|---|---|---|
+| `level_started` | A sheet visit starts (`GameCubit` constructor) | `level_id`, `resumed` (0/1), `chapter`, `is_daily`, `sheet_number`, `onboarding`, `moves`, `duration_seconds` |
+| `level_completed` | The sheet is cleared, once per visit | `level_id`, `daily` (0/1, original), `moves`, `time_ms` (original), `mastered` (0/1, no hint / restart / rescue), `chapter`, `is_daily`, `sheet_number`, `onboarding`, `duration_seconds`, `hints_used`, `undos`, `restarts`, `used_rescue` (0/1), `resumed` (0/1) |
+| `level_abandoned` | The visit ends without a clear | `reason`, `level_id`, `chapter`, `is_daily`, `sheet_number`, `onboarding`, `moves`, `duration_seconds`, `hints_used`, `undos`, `restarts` |
+| `first_input` | The first screw tap of each of the player's first 3 sheets (not for a resumed sheet that already has moves) | `level_id`, `sheet_number`, `seconds_since_start` (float, 1 decimal, since the sheet appeared, pauses excluded), `result` (`removed` / `blocked` / `tray_full`) |
+
+`level_abandoned.reason`:
+- `quit_to_menu`: the player left the sheet (back, exit, another route).
+- `background_kill`: the app was killed (by the OS, swiped away, or a
+  crash) while the sheet was open. Found at the next launch, from the
+  open-sheet marker `PlayerJourney` keeps, so it arrives with that launch.
+  `moves` and `duration_seconds` are as of the last time the app went to
+  the background.
+
+In-level events (unchanged, now through `RetentionEvents`). Their params:
+`level_id`, `daily` (0/1), `moves`, plus:
+
+| Event | When | Extra params |
+|---|---|---|
+| `level_restarted` | Restart button | |
+| `stuck` | The tray filled with no way out | |
+| `blocked_tap` | Tap on a screw under a panel | `screw` (screw id, e.g. `A-1`) |
+| `undo_used` | Undo | |
+| `hint_used` | A hint shown | `rewind` (moves undone first) |
+| `rescue_used` | Extra tray slot | `via` (`pro` / `ad` / `coins`) |
+
+## Tutorial
+
+| Event | When | Params |
+|---|---|---|
+| `tutorial_started` | The first-sheet spotlight is shown | |
+| `tutorial_completed` | The spotlight ends | `reason`: absent when the player made the first move, `skipped` (Skip tapped), `spotlight_unavailable` |
+
+## Ads
+
+| Event | When | Params |
+|---|---|---|
+| `interstitial_decision` | Once per level-complete card dismissed (Next / Replay), when the ad service is running | `outcome`, `level_id` |
+| `ad_load_stats` | One per ad format per app session, sent when the app goes to the background (skipped while our own full-screen ad is what backgrounds it), then the counters reset. Never one event per failure | `format` (`interstitial` / `rewarded` / `app_open` / `banner`), `requests`, `filled`, `failed` (ints), `top_error_code` (int, the commonest load error code; absent with no failure) |
+| `ad_impression` | A full-screen ad is shown | `format`, `placement` (rewarded), `level_id` (interstitial) |
+| `rewarded_ad_started` / `rewarded_ad_completed` | A rewarded video was asked for / its reward earned | `placement` (`hint` / `rescue`) |
+| `rewarded_ad_abandoned` | A rewarded video closed without the reward | `placement` |
+
+`interstitial_decision.outcome` (`InterstitialOutcome` in
+`lib/services/ads/ad_gate.dart`, the first rule that applies, in this
+order): `ads_off` (Pro / Remove ads / no consent / SDK not ready, or Pro
+arrived during the tap guard), `daily`, `too_few_clears` (one of the first
+15 sheets or fewer than 15 clears), `first_session`, `cadence` (fewer than
+6 completions since the last one), `gap` (6 min since the last
+interstitial or 3 min since any full-screen ad), `not_loaded` (every rule
+allowed it but no ad was ready), `shown`.
+
+AdMob error codes in `top_error_code`: 0 internal, 1 invalid request,
+2 network, 3 no fill.
+
+## Notifications
+
+| Event | When | Params |
+|---|---|---|
+| `notification_permission` | Each step of the soft-ask and OS prompt | `stage` (`soft_shown` / `soft_accepted` / `soft_declined` / `os_granted` / `os_denied`), `placement` (`third_clear`: the soft-ask after the 3rd cleared sheet). Dismissing the soft-ask counts as `soft_declined` |
+| `push_opened` | A notification was tapped | `push_type`, `cold_start` (0/1, the tap launched the app), `age_minutes` (int, since it was sent or scheduled to fire; absent when unknown) |
+
+`push_type` is the payload's `type`: local `daily_reminder` and
+`comeback_reminder`; server `daily_reminder`, `streak_at_risk`,
+`win_back`, `pro_coins`, `subscription_payment_issue`; `unknown` without a
+type. Local reminders carry `fire_at` (epoch ms) in their payload, and FCM
+messages shown while the app is open carry `sent_ms`, so their age is
+known. GA's automatic `notification_open` has no type.
+
+## Economy and habit
+
+| Event | When | Params |
+|---|---|---|
+| `theme_bought_with_coins` | A theme bought with coins in the Themes screen | `theme_id`, `price` (coins) |
+| `streak_broken` | A daily sheet is cleared after one or more missed days (the break is only knowable then) | `previous_streak` (days in the streak that ended) |
+| `purchase_started` | The store sheet opens for a product | `product_id`, `product_type` |
+| `purchase_completed` | A verified purchase (coin pack, theme pack, Pro) | `product_id`, `product_type` |
+| `remove_ads_purchase` | A verified Remove ads purchase | `product_id`, `product_type` |
+
+A daily sheet completed is `level_completed` with `is_daily` = 1.
+
+## User properties
+
+| Property | Values | Set |
+|---|---|---|
+| `install_week` | ISO week of the install, e.g. `2026-W50` | Every launch, from the first value ever computed: the install date (`InstallIdentity`), or the first clear if older |
+| `onboarding_done` | `0` / `1` | Every launch, and `1` as soon as the player's 3rd sheet ends (cleared or left) or a 4th starts |
+| `notif_permission` | `granted` / `denied` (asked and not allowed) / `unknown` (not allowed, never asked) | When notifications initialise at launch, and after the soft-ask |
+
+## GA4 custom definitions to register
+
+GA4 Admin > Data display > Custom definitions. A param only shows in
+reports once it is registered, and **only from the day it is registered**
+(no backfill), so register these **before the release** that ships the
+events. One definition covers a param name across every event that uses it
+(for example `reason` covers both `level_abandoned` and
+`tutorial_completed`). Params registered earlier can be skipped.
+
+Event-scoped custom dimensions (dimension name: param):
+
+- [ ] `abandon_reason`: `reason`
+- [ ] `ad_outcome`: `outcome`
+- [ ] `ad_format`: `format`
+- [ ] `ad_top_error_code`: `top_error_code`
+- [ ] `funnel_stage`: `stage`
+- [ ] `permission_placement`: `placement`
+- [ ] `push_type`: `push_type`
+- [ ] `push_cold_start`: `cold_start`
+- [ ] `first_input_result`: `result`
+- [ ] `sheet_number`: `sheet_number`
+- [ ] `onboarding_sheet`: `onboarding`
+- [ ] `is_daily`: `is_daily`
+- [ ] `level_id`: `level_id`
+- [ ] `chapter`: `chapter`
+- [ ] `resumed`: `resumed`
+- [ ] `used_rescue`: `used_rescue`
+- [ ] `mastered`: `mastered`
+- [ ] `theme_id`: `theme_id`
+- [ ] `rescue_via`: `via`
+- [ ] `product_id`: `product_id`
+- [ ] `product_type`: `product_type`
+
+Event-scoped custom metrics (metric name: param, unit):
+
+- [ ] `level_moves`: `moves` (standard)
+- [ ] `level_duration_seconds`: `duration_seconds` (seconds)
+- [ ] `level_time_ms`: `time_ms` (milliseconds)
+- [ ] `level_hints_used`: `hints_used` (standard)
+- [ ] `level_undos`: `undos` (standard)
+- [ ] `level_restarts`: `restarts` (standard)
+- [ ] `first_input_seconds`: `seconds_since_start` (seconds)
+- [ ] `ad_load_requests`: `requests` (standard)
+- [ ] `ad_load_filled`: `filled` (standard)
+- [ ] `ad_load_failed`: `failed` (standard)
+- [ ] `push_age_minutes`: `age_minutes` (standard; GA4 has no minutes unit)
+- [ ] `theme_coin_price`: `price` (standard)
+- [ ] `previous_streak`: `previous_streak` (standard)
+
+User-scoped custom dimensions:
+
+- [ ] `install_week`
+- [ ] `onboarding_done`
+- [ ] `notif_permission`
+
+That is 21 event-scoped dimensions, 13 metrics and 3 user-scoped
+dimensions, inside a standard property's limits (50 / 50 / 25).
+
+## Useful reports
+
+- Onboarding funnel: `level_started` with `sheet_number` 1, 2, 3, then
+  `level_completed` / `level_abandoned` split by `sheet_number` and
+  `reason`. `first_input.seconds_since_start` by `sheet_number` shows
+  whether new players see what to tap.
+- Frustration: `level_abandoned` by `level_id` with `moves`,
+  `hints_used`, `restarts`; `stuck` and `blocked_tap` by `level_id`.
+- Ads: `interstitial_decision` by `outcome`; fill rate per format =
+  `filled` / `requests` from `ad_load_stats`.
+- Retention cohorts: any report split by the `install_week` user property.

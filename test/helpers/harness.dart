@@ -77,6 +77,9 @@ class FakeHost implements GameHost {
   final completed = <LevelResult>[];
   final events = <String>[];
 
+  /// Every tracked event with its params, in order.
+  final tracked = <({String name, Map<String, Object?> params})>[];
+
   @override
   Future<void> saveProgress(SavedGame game) async => saved.add(game);
 
@@ -105,5 +108,8 @@ class FakeHost implements GameHost {
   bool get rewardedAdAvailable => adAvailable;
 
   @override
-  void track(String event, [Map<String, Object?> params = const {}]) => events.add(event);
+  void track(String event, [Map<String, Object?> params = const {}]) {
+    events.add(event);
+    tracked.add((name: event, params: params));
+  }
 }

@@ -13,6 +13,8 @@ import '../../presentation/bloc/premium/premium_cubit.dart';
 import '../../presentation/bloc/progress/progress_cubit.dart';
 import '../../presentation/bloc/settings/settings_cubit.dart';
 import '../../router/routes.dart';
+import '../../services/analytics/player_journey.dart';
+import '../../services/analytics/retention_events.dart';
 import '../../services/app_game_host.dart';
 import '../../services/cosmetics.dart';
 import '../../services/level_repository.dart';
@@ -93,10 +95,16 @@ class _GameplayRouteState extends State<GameplayRoute> {
     if (!mounted) return;
     final old = _cubit;
     await _tutorialSub?.cancel();
-    final cubit = GameCubit(level: level, host: host, resume: saved, isDaily: widget.daily);
+    final cubit = GameCubit(
+      level: level,
+      host: host,
+      resume: saved,
+      isDaily: widget.daily,
+      journey: getIt.isRegistered<PlayerJourney>() ? getIt<PlayerJourney>() : null,
+    );
     final showTutorial = level.id == 1 && !widget.daily && !settings.state.tutorialDone && (saved == null || saved.state.moves == 0);
     if (showTutorial) {
-      analytics.track('tutorial_started');
+      RetentionEvents.of(analytics).tutorialStarted();
       _tutorialSub = cubit.stream.listen((s) {
         if (s.moves > 0 && _tutorial) _endTutorial();
       });
@@ -113,7 +121,7 @@ class _GameplayRouteState extends State<GameplayRoute> {
   void _endTutorial({String? reason}) {
     if (!mounted) return;
     context.read<SettingsCubit>().markTutorialDone();
-    context.read<AnalyticsPort>().track('tutorial_completed', {'reason': ?reason});
+    RetentionEvents.of(context.read<AnalyticsPort>()).tutorialCompleted(reason: reason);
     if (mounted) setState(() => _tutorial = false);
   }
 
@@ -196,7 +204,7 @@ class _GameplayRouteState extends State<GameplayRoute> {
                   visuals: visuals,
                   screwId: level.screws.first.id,
                   reducedMotion: reduced,
-                  onSkip: _endTutorial,
+                  onSkip: () => _endTutorial(reason: 'skipped'),
                   onUnavailable: () => _endTutorial(reason: 'spotlight_unavailable'),
                 )
               : null,

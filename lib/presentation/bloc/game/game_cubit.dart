@@ -6,6 +6,8 @@ import '../../../core/theme/blueprint_tokens.dart';
 import '../../../game/domain/level.dart';
 import '../../../game/domain/move_result.dart';
 import '../../../game/engine/engine.dart';
+import '../../../services/analytics/player_journey.dart';
+import '../../../services/analytics/retention_events.dart';
 import 'game_events.dart';
 import 'game_host.dart';
 import 'game_state.dart';
@@ -24,7 +26,10 @@ class GameCubit extends Cubit<GameSessionState> {
     SavedGame? resume,
     this.isDaily = false,
     Duration Function()? clock,
+    PlayerJourney? journey,
   }) : _host = host,
+       _journey = journey ?? PlayerJourney.memory(),
+       _analytics = RetentionEvents(host.track),
        _engine = resume != null && resume.fits(level)
            ? GameEngine.restore(level, resume)
            : GameEngine(level),
@@ -36,13 +41,26 @@ class GameCubit extends Cubit<GameSessionState> {
     _restarted = meta['restarted'] == true;
     _rescued = meta['rescued'] == true;
     _elapsedBefore = Duration(milliseconds: (meta['elapsedMs'] as num?)?.toInt() ?? 0);
+    _hintsUsed = (meta['hintsUsed'] as num?)?.toInt() ?? (_usedHint ? 1 : 0);
+    _undos = (meta['undos'] as num?)?.toInt() ?? 0;
+    _restarts = (meta['restarts'] as num?)?.toInt() ?? (_restarted ? 1 : 0);
+    _resumed = resume != null;
+    // A resumed sheet keeps the number it started with; anything else is
+    // a new sheet in the player's lifetime count.
+    final storedNumber = (meta['sheetNumber'] as num?)?.toInt();
+    _sheetNumber = storedNumber ??
+        (_engine.state.moves > 0 && _journey.sheetsStarted > 0 ? _journey.sheetsStarted : _journey.beginSheet());
+    _firstInputPending = LevelFacts.isOnboardingSheet(_sheetNumber) && _engine.state.moves == 0;
     _stopwatch.start();
     // A resumed game already has moves: its objective chip stays collapsed.
     _emitBoard(objectiveVisible: _engine.state.moves == 0);
-    _host.track('level_started', {'level_id': level.id, 'resumed': resume != null});
+    _analytics.levelStarted(_facts, resumed: _resumed);
+    _visit = _journey.openSheet(_facts);
   }
 
   final GameHost _host;
+  final PlayerJourney _journey;
+  final RetentionEvents _analytics;
   final GameEngine _engine;
   final bool isDaily;
   final _events = StreamController<BoardEvent>.broadcast(sync: true);
@@ -54,6 +72,14 @@ class GameCubit extends Cubit<GameSessionState> {
   bool _restarted = false;
   bool _rescued = false;
   bool _completed = false;
+  bool _ended = false;
+  bool _resumed = false;
+  bool _firstInputPending = false;
+  int _sheetNumber = 1;
+  int _hintsUsed = 0;
+  int _undos = 0;
+  int _restarts = 0;
+  int _visit = 0;
   int _session = 0;
   Timer? _overlayTimer;
 
@@ -70,6 +96,7 @@ class GameCubit extends Cubit<GameSessionState> {
   void tapScrew(String screwId) {
     if (state.overlay != GameOverlay.none || _completed) return;
     final result = _engine.tap(screwId);
+    _reportFirstInput(result);
     switch (result) {
       case ScrewRemoved():
         _emitBoard(objectiveVisible: false);
@@ -84,12 +111,12 @@ class GameCubit extends Cubit<GameSessionState> {
               GameOverlay.stuck,
               BpMotion.flight + BpMotion.stuckDelay,
             );
-            _host.track('stuck', _levelParams);
+            _analytics.stuck(_levelParams);
           }
         }
       case ScrewBlocked():
         _events.add(ScrewBlockedEvent(result.screwId, result.blockerPanelId));
-        _host.track('blocked_tap', {..._levelParams, 'screw': screwId});
+        _analytics.blockedTap(_levelParams, screw: screwId);
       case TrayFull():
         _events.add(TrayFullEvent(screwId));
         _setOverlay(GameOverlay.stuck);
@@ -105,8 +132,9 @@ class GameCubit extends Cubit<GameSessionState> {
     _cancelOverlayTimer();
     _emitBoard(overlay: GameOverlay.none);
     _events.add(UndoEvent(undone));
+    _undos++;
     _save();
-    _host.track('undo_used', _levelParams);
+    _analytics.undoUsed(_levelParams);
   }
 
   void restart() {
@@ -114,11 +142,12 @@ class GameCubit extends Cubit<GameSessionState> {
     _cancelOverlayTimer();
     _engine.restart();
     _restarted = true;
+    _restarts++;
     _session++;
     _emitBoard(overlay: GameOverlay.none, objectiveVisible: true);
     _events.add(const RestartEvent());
     unawaited(_host.clearProgress(level.id));
-    _host.track('level_restarted', _levelParams);
+    _analytics.levelRestarted(_levelParams);
   }
 
   // ------------------------------------------------------------------ hints
@@ -143,11 +172,12 @@ class GameCubit extends Cubit<GameSessionState> {
     ];
     if (!_host.isPro) _hintsLeft--;
     _usedHint = true;
+    _hintsUsed++;
     _cancelOverlayTimer();
     _emitBoard(overlay: GameOverlay.none);
     _events.add(HintEvent(plan, rewinds));
     if (rewinds.isNotEmpty) _save();
-    _host.track('hint_used', {..._levelParams, 'rewind': plan.rewind});
+    _analytics.hintUsed(_levelParams, rewind: plan.rewind);
   }
 
   /// Screen 13: +1 hint for coins, used immediately.
@@ -189,7 +219,7 @@ class GameCubit extends Cubit<GameSessionState> {
     _emitBoard(overlay: GameOverlay.none);
     _events.add(RescueEvent(_engine.capacity - 1));
     _save();
-    _host.track('rescue_used', {..._levelParams, 'via': _host.isPro ? 'pro' : (viaAd ? 'ad' : 'coins')});
+    _analytics.rescueUsed(_levelParams, via: _host.isPro ? 'pro' : (viaAd ? 'ad' : 'coins'));
     return true;
   }
 
@@ -216,7 +246,10 @@ class GameCubit extends Cubit<GameSessionState> {
   /// App went to background.
   void onBackground() {
     _stopwatch.stop();
-    if (!_completed) _save();
+    if (!_completed) {
+      _save();
+      _journey.updateOpenSheet(_visit, _facts);
+    }
   }
 
   void onForeground() {
@@ -242,12 +275,14 @@ class GameCubit extends Cubit<GameSessionState> {
     );
     _emitBoard(result: result);
     _events.add(WinEvent(result));
-    _host.track('level_completed', {
-      ..._levelParams,
-      'moves': result.moves,
-      'time_ms': result.elapsed.inMilliseconds,
-      'mastered': result.mastered,
-    });
+    _analytics.levelCompleted(
+      _facts,
+      timeMs: result.elapsed.inMilliseconds,
+      mastered: result.mastered,
+      usedRescue: _rescued,
+      resumed: _resumed,
+    );
+    _endVisit();
     // Card rises 650 ms after the final release, which starts at settle.
     _showOverlayLater(GameOverlay.won, BpMotion.settleDelay + const Duration(milliseconds: 650));
     final reward = await _host.completeLevel(result);
@@ -266,10 +301,55 @@ class GameCubit extends Cubit<GameSessionState> {
             'restarted': _restarted,
             'rescued': _rescued,
             'elapsedMs': elapsed.inMilliseconds,
+            'sheetNumber': _sheetNumber,
+            'hintsUsed': _hintsUsed,
+            'undos': _undos,
+            'restarts': _restarts,
           },
         ),
       ),
     );
+  }
+
+  /// The sheet visit as the GA4 lifecycle events describe it.
+  LevelFacts get _facts => LevelFacts(
+    levelId: level.id,
+    chapter: level.chapter,
+    isDaily: isDaily,
+    sheetNumber: _sheetNumber,
+    moves: _engine.state.moves,
+    durationSeconds: elapsed.inSeconds,
+    hintsUsed: _hintsUsed,
+    undos: _undos,
+    restarts: _restarts,
+  );
+
+  /// `first_input`: the first tap on one of the player's first sheets.
+  void _reportFirstInput(TapResult result) {
+    if (!_firstInputPending) return;
+    final kind = switch (result) {
+      ScrewRemoved() => 'removed',
+      ScrewBlocked() => 'blocked',
+      TrayFull() => 'tray_full',
+      TapIgnored() => null,
+    };
+    if (kind == null) return;
+    _firstInputPending = false;
+    _analytics.firstInput(
+      levelId: level.id,
+      sheetNumber: _sheetNumber,
+      secondsSinceStart: (elapsed - _elapsedBefore).inMilliseconds / 1000,
+      result: kind,
+    );
+  }
+
+  /// The visit is over (cleared or left): exactly once per cubit.
+  void _endVisit() {
+    if (_ended) return;
+    _ended = true;
+    _journey
+      ..closeSheet(_visit)
+      ..sheetEnded(_sheetNumber);
   }
 
   Map<String, Object?> get _levelParams => {
@@ -325,6 +405,11 @@ class GameCubit extends Cubit<GameSessionState> {
   Future<void> close() async {
     _cancelOverlayTimer();
     if (!_completed && _engine.state.moves > 0) _save();
+    if (!_completed && !_ended) {
+      _stopwatch.stop();
+      _analytics.levelAbandoned(_facts, reason: AbandonReason.quitToMenu);
+      _endVisit();
+    }
     await _events.close();
     return super.close();
   }

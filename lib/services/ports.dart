@@ -30,6 +30,10 @@ abstract interface class AdsPort {
 abstract interface class AnalyticsPort {
   void track(String event, [Map<String, Object?> params = const {}]);
   void screen(String name);
+
+  /// GA4 user property (Firebase only; names up to 24 chars, values up to
+  /// 36). Null clears it.
+  void setUserProperty(String name, String? value);
 }
 
 /// Store purchases (flutter_inapp_purchase) verified by the API.
@@ -126,6 +130,8 @@ final class NoAnalytics implements AnalyticsPort {
   void track(String event, [Map<String, Object?> params = const {}]) {}
   @override
   void screen(String name) {}
+  @override
+  void setUserProperty(String name, String? value) {}
 }
 
 final class NoPurchases implements PurchasesPort {

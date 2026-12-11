@@ -15,7 +15,9 @@ import '../../core/network/api_service.dart';
 import '../../core/network/install_identity.dart';
 import '../../l10n/app_locales.dart';
 import '../../l10n/app_localizations.dart';
+import '../analytics/retention_events.dart';
 import '../app_log.dart';
+import '../ports.dart';
 import '../user_service.dart';
 import 'notification_primer.dart';
 import 'reminder_plan.dart';
@@ -33,10 +35,17 @@ import 'reminder_plan.dart';
 /// * New players also get a local comeback reminder about a day after they
 ///   last played, during their first week ([ReminderPlan]).
 class NotificationService {
-  NotificationService({required ApiService api, required UserService user}) : _api = api, _user = user;
+  NotificationService({required ApiService api, required UserService user, AnalyticsPort? analytics})
+    : _api = api,
+      _user = user,
+      _retention = analytics == null ? null : RetentionEvents.of(analytics);
 
   final ApiService _api;
   final UserService _user;
+  final RetentionEvents? _retention;
+
+  /// GA4 `notification_permission` placement of the soft-ask.
+  static const primerPlacement = 'third_clear';
 
   static const channelId = 'screw_out_notifications';
   static const _channelName = 'Screw Out';
@@ -76,7 +85,7 @@ class NotificationService {
             requestSoundPermission: false,
           ),
         ),
-        onDidReceiveNotificationResponse: (r) => _routeFromPayload(r.payload),
+        onDidReceiveNotificationResponse: (r) => _routeFromPayload(r.payload, coldStart: false),
       );
       await _local
           .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
@@ -91,7 +100,7 @@ class NotificationService {
 
       final fm = FirebaseMessaging.instance;
       FirebaseMessaging.onMessage.listen(_onForegroundMessage);
-      FirebaseMessaging.onMessageOpenedApp.listen((m) => _route(m.data));
+      FirebaseMessaging.onMessageOpenedApp.listen((m) => _openedPush(m, coldStart: false));
       // firebase_messaging 17 deprecates the token API in favour of
       // register()/onRegistered, which yield an installation ID for the
       // direct-send API. The backend sends to FCM tokens via the Admin SDK,
@@ -102,14 +111,45 @@ class NotificationService {
         unawaited(registerToken());
       });
       final initial = await fm.getInitialMessage();
-      if (initial != null) _route(initial.data);
+      if (initial != null) _openedPush(initial, coldStart: true);
       // ignore: deprecated_member_use
       _token = await fm.getToken().timeout(const Duration(seconds: 10), onTimeout: () => null);
       final launch = await _local.getNotificationAppLaunchDetails();
-      if (launch?.didNotificationLaunchApp == true) _routeFromPayload(launch?.notificationResponse?.payload);
+      if (launch?.didNotificationLaunchApp == true) {
+        _routeFromPayload(launch?.notificationResponse?.payload, coldStart: true);
+      }
+      unawaited(_reportPermissionState());
     } on Object catch (e) {
       AppLog.warn('Notifications init failed: $e');
     }
+  }
+
+  void _openedPush(RemoteMessage m, {required bool coldStart}) {
+    final retention = _retention;
+    if (retention != null) reportPushOpened(retention, m.data, coldStart: coldStart, sentAt: m.sentTime);
+    _route(m.data);
+  }
+
+  /// GA4 `push_opened` for a tapped notification. [data] is the FCM data
+  /// or the local payload: `type` names it; `fire_at` (local reminders) or
+  /// `sent_ms` (FCM shown in the foreground) dates it when [sentAt] is
+  /// unknown.
+  @visibleForTesting
+  static void reportPushOpened(
+    RetentionEvents events,
+    Map<String, dynamic> data, {
+    required bool coldStart,
+    DateTime? sentAt,
+    DateTime? now,
+  }) {
+    final type = data['type'];
+    final pushType = type is String && type.isNotEmpty
+        ? (type.length > RetentionEvents.maxStringLength ? type.substring(0, RetentionEvents.maxStringLength) : type)
+        : 'unknown';
+    final stamp = int.tryParse('${data['fire_at'] ?? data['sent_ms'] ?? ''}');
+    final at = sentAt ?? (stamp == null ? null : DateTime.fromMillisecondsSinceEpoch(stamp));
+    final age = at == null ? null : (now ?? DateTime.now()).difference(at).inMinutes;
+    events.pushOpened(pushType: pushType, coldStart: coldStart, ageMinutes: age == null || age < 0 ? null : age);
   }
 
   /// The router is ready - deliver any held deep link.
@@ -132,10 +172,13 @@ class NotificationService {
     }
   }
 
-  void _routeFromPayload(String? payload) {
+  void _routeFromPayload(String? payload, {required bool coldStart}) {
     if (payload == null) return;
     try {
-      _route((jsonDecode(payload) as Map).cast());
+      final data = (jsonDecode(payload) as Map).cast<String, dynamic>();
+      final retention = _retention;
+      if (retention != null) reportPushOpened(retention, data, coldStart: coldStart);
+      _route(data);
     } on Object {
       // ignore malformed payload
     }
@@ -149,7 +192,7 @@ class NotificationService {
       title: n.title,
       body: n.body,
       notificationDetails: _details,
-      payload: jsonEncode(m.data),
+      payload: jsonEncode({...m.data, 'sent_ms': ?m.sentTime?.millisecondsSinceEpoch}),
     );
   }
 
@@ -226,9 +269,53 @@ class NotificationService {
     }
     await prefs.setBool(_primerAskedKey, true);
     if (!context.mounted) return;
-    final yes = await showNotificationPrimer(context);
-    if (yes == true) await requestPermission();
+    await runPermissionFlow(
+      events: _retention,
+      placement: primerPlacement,
+      softAsk: () => showNotificationPrimer(context),
+      osRequest: requestPermission,
+    );
+    unawaited(_reportPermissionState());
   }
+
+  /// Soft-ask, then the OS prompt if the player said yes, with every step
+  /// logged as GA4 `notification_permission`. Returns whether the OS
+  /// granted permission (false when the soft-ask was declined).
+  @visibleForTesting
+  static Future<bool> runPermissionFlow({
+    required RetentionEvents? events,
+    required String placement,
+    required Future<bool?> Function() softAsk,
+    required Future<bool> Function() osRequest,
+  }) async {
+    events?.notificationPermission(stage: 'soft_shown', placement: placement);
+    final yes = await softAsk();
+    if (yes != true) {
+      events?.notificationPermission(stage: 'soft_declined', placement: placement);
+      return false;
+    }
+    events?.notificationPermission(stage: 'soft_accepted', placement: placement);
+    final granted = await osRequest();
+    events?.notificationPermission(stage: granted ? 'os_granted' : 'os_denied', placement: placement);
+    return granted;
+  }
+
+  /// GA4 user property `notif_permission`: `granted`, `denied` (asked and
+  /// not allowed) or `unknown` (not allowed, never asked).
+  Future<void> _reportPermissionState() async {
+    final retention = _retention;
+    if (retention == null) return;
+    try {
+      final enabled = await areNotificationsEnabled();
+      final asked = (await SharedPreferences.getInstance()).getBool(_primerAskedKey) == true;
+      retention.setNotificationPermission(permissionState(enabled: enabled, asked: asked));
+    } on Object catch (e) {
+      AppLog.warn('Could not read notification permission: $e');
+    }
+  }
+
+  static String permissionState({required bool enabled, required bool asked}) =>
+      enabled ? 'granted' : (asked ? 'denied' : 'unknown');
 
   // ------------------------------------------------- local daily reminder
 
@@ -260,7 +347,7 @@ class NotificationService {
         scheduledDate: tz.TZDateTime.from(fire, tz.UTC),
         notificationDetails: _details,
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-        payload: jsonEncode({'type': 'daily_reminder', 'nav_route': '/daily'}),
+        payload: jsonEncode({'type': 'daily_reminder', 'nav_route': '/daily', 'fire_at': fire.millisecondsSinceEpoch}),
       );
       final comeback = ReminderPlan.comebackAt(
         now: now,
@@ -277,7 +364,11 @@ class NotificationService {
           scheduledDate: tz.TZDateTime.from(comeback, tz.UTC),
           notificationDetails: _details,
           androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-          payload: jsonEncode({'type': 'comeback_reminder', 'nav_route': '/home'}),
+          payload: jsonEncode({
+            'type': 'comeback_reminder',
+            'nav_route': '/home',
+            'fire_at': comeback.millisecondsSinceEpoch,
+          }),
         );
       }
     } on Object catch (e) {

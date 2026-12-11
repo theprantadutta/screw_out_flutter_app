@@ -33,12 +33,15 @@ import 'services/audio/audio_service.dart';
 import 'services/badge_watcher.dart';
 import 'services/ads/ad_service.dart';
 import 'services/analytics/analytics.dart';
+import 'services/analytics/player_journey.dart';
+import 'services/analytics/retention_events.dart';
 import 'services/analytics/telemetry.dart';
 import 'services/app_log.dart';
 import 'services/level_pack_service.dart';
 import 'services/level_repository.dart';
 import 'services/notifications/notification_service.dart';
 import 'services/ports.dart';
+import 'services/progress_service.dart';
 import 'services/purchases/purchase_service.dart';
 import 'services/sync/sync_engine.dart';
 import 'services/test_lab_detector.dart';
@@ -53,7 +56,7 @@ Future<void> main() async {
   FlutterNativeSplash.preserve(widgetsBinding: binding);
   try {
     final (:firebase, :testLab) = await _preBoot();
-    configureDependencies(firebase: firebase, testLab: testLab);
+    configureDependencies(firebase: firebase, testLab: testLab, journey: await _loadJourney());
     final ready = _bootstrapServices(firebase: firebase);
     final router = createAppRouter(
       ready: ready,
@@ -104,6 +107,17 @@ Future<({bool firebase, bool testLab})> _preBoot() async {
   return (firebase: firebase, testLab: testLab);
 }
 
+/// Device-only GA4 retention state (sheet count, open sheet); in memory
+/// when storage is unavailable.
+Future<PlayerJourney> _loadJourney() async {
+  try {
+    return await PlayerJourney.load();
+  } on Object catch (e) {
+    AppLog.warn('PlayerJourney storage unavailable: $e');
+    return PlayerJourney.memory();
+  }
+}
+
 /// Test Lab robots must not count as players: stops Firebase Analytics
 /// collection on this device (the SDK persists the choice). The app's own
 /// events are also never routed to Firebase there (see injection.dart).
@@ -149,6 +163,7 @@ Future<void> _bootstrapServices({required bool firebase}) async {
   await settings.load(osReducedMotion: osReducedMotion);
   await getIt<ProgressCubit>().initialize();
   await getIt<PremiumCubit>().initialize();
+  await _reportRetentionLaunch();
 
   Future<void> run() async {
     await getIt<ConnectivityService>().initialize();
@@ -205,6 +220,28 @@ Future<void> _bootstrapServices({required bool firebase}) async {
     const Duration(seconds: 25),
     onTimeout: () => AppLog.warn('Bootstrap exceeded 25 s - continuing with what is ready'),
   );
+}
+
+/// GA4 retention bookkeeping at launch, before any sheet can open: seeds the
+/// sheet count from local progress, reports a sheet the OS killed last
+/// time, and sets the install-week and onboarding user properties.
+Future<void> _reportRetentionLaunch() async {
+  try {
+    final clears = (await getIt<ProgressService>().snapshot()).clears.values;
+    DateTime? first;
+    for (final c in clears) {
+      if (first == null || c.firstClearedAt.isBefore(first)) first = c.firstClearedAt;
+    }
+    reportRetentionLaunch(
+      journey: getIt<PlayerJourney>(),
+      events: RetentionEvents.of(getIt<AnalyticsPort>()),
+      installedAt: InstallIdentity.current?.installedAt ?? DateTime.now(),
+      sheetsCleared: clears.length,
+      firstClearAt: first,
+    );
+  } on Object catch (e) {
+    AppLog.warn('Retention launch analytics failed: $e');
+  }
 }
 
 /// Deep links, the notification soft-ask and reminder rescheduling.

@@ -33,15 +33,48 @@ abstract final class AdGate {
     required int completionsSinceLastAd,
     required int msSinceLastInterstitial,
     required int msSinceAnyFullScreenAd,
+  }) =>
+      interstitialDecision(
+        noAds: noAds,
+        adsEnabled: adsEnabled,
+        loaded: loaded,
+        isDaily: isDaily,
+        levelId: levelId,
+        clearsThisInstall: clearsThisInstall,
+        sessionNumber: sessionNumber,
+        completionsSinceLastAd: completionsSinceLastAd,
+        msSinceLastInterstitial: msSinceLastInterstitial,
+        msSinceAnyFullScreenAd: msSinceAnyFullScreenAd,
+      ) ==
+      InterstitialOutcome.shown;
+
+  /// The same decision with its reason (GA4 `interstitial_decision`): the
+  /// first rule that keeps the slot empty, checked in this order. Not
+  /// loaded comes last, so it only counts ads every rule allowed.
+  static InterstitialOutcome interstitialDecision({
+    required bool noAds,
+    required bool adsEnabled,
+    required bool loaded,
+    required bool isDaily,
+    required int levelId,
+    required int clearsThisInstall,
+    required int sessionNumber,
+    required int completionsSinceLastAd,
+    required int msSinceLastInterstitial,
+    required int msSinceAnyFullScreenAd,
   }) {
-    if (noAds || !adsEnabled || !loaded) return false;
-    if (isDaily) return false;
-    if (levelId < firstAdSheet || clearsThisInstall < minClearsBeforeInterstitial) return false;
-    if (sessionNumber < firstAdSession) return false;
-    if (completionsSinceLastAd + 1 < everyNCompletions) return false;
-    if (msSinceLastInterstitial < minGapMs) return false;
-    if (msSinceAnyFullScreenAd < minFullScreenGapMs) return false;
-    return true;
+    if (noAds || !adsEnabled) return InterstitialOutcome.adsOff;
+    if (isDaily) return InterstitialOutcome.daily;
+    if (levelId < firstAdSheet || clearsThisInstall < minClearsBeforeInterstitial) {
+      return InterstitialOutcome.tooFewClears;
+    }
+    if (sessionNumber < firstAdSession) return InterstitialOutcome.firstSession;
+    if (completionsSinceLastAd + 1 < everyNCompletions) return InterstitialOutcome.cadence;
+    if (msSinceLastInterstitial < minGapMs || msSinceAnyFullScreenAd < minFullScreenGapMs) {
+      return InterstitialOutcome.gap;
+    }
+    if (!loaded) return InterstitialOutcome.notLoaded;
+    return InterstitialOutcome.shown;
   }
 
   static const appOpenMinAwayMs = 30 * 60 * 1000;
@@ -67,4 +100,20 @@ abstract final class AdGate {
     if (msSinceAnyFullScreenAd < minFullScreenGapMs) return false;
     return true;
   }
+}
+
+/// Why an interstitial slot was or wasn't filled; [wire] is the GA4
+/// `outcome` value.
+enum InterstitialOutcome {
+  shown('shown'),
+  adsOff('ads_off'),
+  daily('daily'),
+  tooFewClears('too_few_clears'),
+  firstSession('first_session'),
+  cadence('cadence'),
+  gap('gap'),
+  notLoaded('not_loaded');
+
+  const InterstitialOutcome(this.wire);
+  final String wire;
 }

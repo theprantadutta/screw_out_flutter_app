@@ -12,6 +12,7 @@ import '../../services/audio/audio_service.dart';
 import '../../services/leaderboard_service.dart';
 import '../../services/ads/ad_service.dart';
 import '../../services/analytics/analytics.dart';
+import '../../services/analytics/player_journey.dart';
 import '../../services/analytics/telemetry.dart';
 import '../../services/level_pack_service.dart';
 import '../../services/level_repository.dart';
@@ -38,8 +39,17 @@ final getIt = GetIt.instance;
 /// a broken google-services config): Firebase-backed clients are skipped.
 /// [testLab] is true on a Firebase Test Lab / Play pre-launch robot: no
 /// Firebase Analytics client and no ads (see TestLabDetector).
-void configureDependencies({required bool firebase, bool testLab = false, AppDatabase? database}) {
+///
+/// [journey] backs the GA4 retention params (sheet count, open sheet); an
+/// in-memory one is used when none is given.
+void configureDependencies({
+  required bool firebase,
+  bool testLab = false,
+  AppDatabase? database,
+  PlayerJourney? journey,
+}) {
   if (getIt.isRegistered<AppDatabase>()) return;
+  getIt.registerSingleton<PlayerJourney>(journey ?? PlayerJourney.memory());
 
   // Data.
   getIt.registerSingleton<AppDatabase>(database ?? AppDatabase(), dispose: (db) => db.close());
@@ -112,7 +122,7 @@ void configureDependencies({required bool firebase, bool testLab = false, AppDat
     ..registerLazySingleton<AudioService>(() => AudioService(getIt<SettingsCubit>()))
     ..registerLazySingleton<SoundPort>(() => getIt<AudioService>())
     ..registerLazySingleton<NotificationService>(
-      () => NotificationService(api: getIt<ApiService>(), user: getIt<UserService>()),
+      () => NotificationService(api: getIt<ApiService>(), user: getIt<UserService>(), analytics: getIt<AnalyticsPort>()),
     )
     ..registerLazySingleton<InAppUpdateService>(() => InAppUpdateService(getIt<ApiService>()))
     ..registerLazySingleton<ReviewService>(
