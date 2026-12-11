@@ -71,7 +71,8 @@ void configureDependencies({
 
   // Analytics: Firebase in release, console in debug, plus backend telemetry.
   getIt
-    ..registerLazySingleton<TelemetryRecorder>(() => TelemetryRecorder(getIt<AppDatabase>()))
+    // Never on a Test Lab robot: it must not count as an install.
+    ..registerLazySingleton<TelemetryRecorder>(() => TelemetryRecorder(getIt<AppDatabase>(), enabled: !testLab))
     ..registerLazySingleton<TelemetryUploader>(
       () => TelemetryUploader(getIt<AppDatabase>(), getIt<ApiService>(), getIt<TelemetryRecorder>()),
     )

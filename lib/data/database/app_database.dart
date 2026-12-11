@@ -172,6 +172,18 @@ class TelemetryEvents extends Table {
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
 }
 
+/// Telemetry session snapshots not yet confirmed by the server
+/// (device-only, never synced). One row per session; the uploader resends
+/// earlier sessions until accepted, then deletes them.
+class TelemetrySessions extends Table {
+  TextColumn get sessionId => text()();
+  TextColumn get json => text()();
+  DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
+
+  @override
+  Set<Column> get primaryKey => {sessionId};
+}
+
 /// Sync data types (server endpoints under /sync).
 abstract final class SyncDataType {
   static const settings = 'settings';
@@ -200,6 +212,7 @@ abstract final class SyncDataType {
     LevelPacks,
     SyncQueue,
     TelemetryEvents,
+    TelemetrySessions,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -208,7 +221,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -222,6 +235,9 @@ class AppDatabase extends _$AppDatabase {
         await customStatement(
           'UPDATE player_profile SET coins_updated_at = (SELECT MAX(created_at) FROM coin_transactions)',
         );
+      }
+      if (from < 3) {
+        await m.createTable(telemetrySessions);
       }
     },
     beforeOpen: (details) async {
