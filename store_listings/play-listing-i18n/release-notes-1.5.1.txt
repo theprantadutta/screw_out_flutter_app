@@ -1,0 +1,45 @@
+<en-US>
+Small fixes and behind-the-scenes improvements to keep Screw Out running smoothly.
+</en-US>
+<es-419>
+Pequeñas correcciones y mejoras internas para que Screw Out funcione sin problemas.
+</es-419>
+<es-ES>
+Pequeñas correcciones y mejoras internas para que Screw Out funcione sin problemas.
+</es-ES>
+<pt-BR>
+Pequenas correções e melhorias internas para manter o Screw Out funcionando bem.
+</pt-BR>
+<fr-FR>
+Petites corrections et améliorations en coulisses pour que Screw Out tourne sans accroc.
+</fr-FR>
+<de-DE>
+Kleine Fehlerbehebungen und Verbesserungen im Hintergrund, damit Screw Out rund läuft.
+</de-DE>
+<ru-RU>
+Небольшие исправления и внутренние улучшения для стабильной работы Screw Out.
+</ru-RU>
+<tr-TR>
+Screw Out'un sorunsuz çalışması için küçük düzeltmeler ve arka plan iyileştirmeleri.
+</tr-TR>
+<id>
+Perbaikan kecil dan peningkatan di balik layar agar Screw Out tetap berjalan lancar.
+</id>
+<hi-IN>
+Screw Out को सुचारू रूप से चलाने के लिए छोटे सुधार और अंदरूनी बेहतरी।
+</hi-IN>
+<ar>
+إصلاحات صغيرة وتحسينات داخلية لتعمل Screw Out بسلاسة.
+</ar>
+<bn-BD>
+Screw Out যেন মসৃণভাবে চলে, তার জন্য ছোটখাটো সমাধান ও ভেতরের কিছু উন্নতি।
+</bn-BD>
+<ja-JP>
+Screw Outを快適に遊べるよう、細かな修正と内部の改善を行いました。
+</ja-JP>
+<ko-KR>
+Screw Out이 원활하게 작동하도록 작은 수정과 내부 개선을 진행했습니다.
+</ko-KR>
+<zh-TW>
+細部修正與內部改善，讓 Screw Out 運作更順暢。
+</zh-TW>
