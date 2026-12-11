@@ -70,7 +70,9 @@ void main() {
         ..notificationPermission(stage: 'soft_shown', placement: 'third_clear')
         ..pushOpened(pushType: 'daily_reminder', coldStart: true, ageMinutes: 5)
         ..themeBoughtWithCoins(themeId: 'graphite', price: 500)
-        ..streakBroken(previousStreak: 4);
+        ..streakBroken(previousStreak: 4)
+        ..playUpdate(PlayUpdateStage.immediateResult, result: 'inAppUpdateFailed')
+        ..iosUpdate(IosUpdateStage.requiredStore);
       const reserved = {
         'ad_activeview', 'ad_click', 'ad_exposure', 'ad_query', 'ad_reward', 'adunit_exposure', 'app_background',
         'app_clear_data', 'app_exception', 'app_remove', 'app_store_refund', 'app_store_subscription_cancel',
@@ -80,7 +82,7 @@ void main() {
         'notification_receive', 'os_update', 'session_start', 'session_start_with_rollout', 'user_engagement',
         'screen_view',
       };
-      expect(rec.events, hasLength(18));
+      expect(rec.events, hasLength(20));
       for (final ev in rec.events) {
         expect(ev.name.length, lessThanOrEqualTo(40), reason: ev.name);
         expect(RegExp(r'^[a-z][a-z0-9_]*$').hasMatch(ev.name), isTrue, reason: ev.name);
@@ -94,6 +96,8 @@ void main() {
         }
       }
       expect(rec.named('first_input').single['seconds_since_start'], 1.3);
+      expect(rec.named('play_update').single, {'stage': 'immediate_result', 'result': 'inAppUpdateFailed'});
+      expect(rec.named('ios_update').single, {'stage': 'required_store'});
     });
 
     test('user properties: install week, onboarding, notification permission', () {

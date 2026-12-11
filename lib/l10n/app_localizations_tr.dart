@@ -945,6 +945,39 @@ class AppLocalizationsTr extends AppLocalizations {
       'Güncelleme indirildi. Yüklemek için yeniden başlat.';
 
   @override
+  String get updateAvailableTitle => 'Yeni sürüm hazır';
+
+  @override
+  String get updateOfferBody =>
+      'Google Play\'de daha yeni bir sürüm var. Şimdi güncelle: Google Play indirir, yükler ve oyunu yeniden açar. İlerlemen korunur.';
+
+  @override
+  String updateNoticeBody(String version) {
+    return '$version sürümü App Store\'da, en son düzeltmelerle. İlerlemen korunur.';
+  }
+
+  @override
+  String get updateRequiredTitle => 'Güncelleme gerekli';
+
+  @override
+  String get updateRequiredBody =>
+      'Bu sürüm artık desteklenmiyor. Oynamaya devam etmek için App Store\'dan güncelle. İlerlemen korunur.';
+
+  @override
+  String get updateRequiredBodyPlay =>
+      'Bu sürüm artık desteklenmiyor. Oynamaya devam etmek için Google Play\'den güncelle. İlerlemen korunur.';
+
+  @override
+  String get updateNow => 'ŞİMDİ GÜNCELLE';
+
+  @override
+  String get updateLater => 'SONRA';
+
+  @override
+  String get updateOpenStoreFailed =>
+      'Mağaza açılamadı. Mağazayı kendin aç ve oyunu oradan güncelle.';
+
+  @override
   String get deleteSheetTitle => 'Hesabın silinsin mi?';
 
   @override

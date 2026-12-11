@@ -924,6 +924,38 @@ class AppLocalizationsKo extends AppLocalizations {
   String get updateReadyRestart => '업데이트가 다운로드되었습니다. 다시 시작하면 설치됩니다.';
 
   @override
+  String get updateAvailableTitle => '새 버전이 나왔습니다';
+
+  @override
+  String get updateOfferBody =>
+      'Google Play에 새 버전이 있습니다. 지금 업데이트하면 Google Play가 다운로드와 설치를 마치고 게임을 다시 엽니다. 진행 상황은 그대로 남아요.';
+
+  @override
+  String updateNoticeBody(String version) {
+    return '$version 버전이 App Store에 나왔습니다. 최신 수정 사항이 담겨 있어요. 진행 상황은 그대로 남아요.';
+  }
+
+  @override
+  String get updateRequiredTitle => '업데이트가 필요합니다';
+
+  @override
+  String get updateRequiredBody =>
+      '이 버전은 더 이상 지원되지 않습니다. 계속 플레이하려면 App Store에서 업데이트하세요. 진행 상황은 그대로 남아요.';
+
+  @override
+  String get updateRequiredBodyPlay =>
+      '이 버전은 더 이상 지원되지 않습니다. 계속 플레이하려면 Google Play에서 업데이트하세요. 진행 상황은 그대로 남아요.';
+
+  @override
+  String get updateNow => '지금 업데이트';
+
+  @override
+  String get updateLater => '나중에';
+
+  @override
+  String get updateOpenStoreFailed => '스토어를 열 수 없습니다. 직접 열어서 게임을 업데이트해 주세요.';
+
+  @override
   String get deleteSheetTitle => '계정을 삭제할까요?';
 
   @override

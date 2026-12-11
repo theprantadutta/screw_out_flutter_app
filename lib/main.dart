@@ -46,7 +46,7 @@ import 'services/purchases/purchase_service.dart';
 import 'services/sync/sync_engine.dart';
 import 'services/test_lab_detector.dart';
 import 'services/user_service.dart';
-import 'services/update/in_app_update_service.dart';
+import 'services/update/update_prompts.dart';
 import 'widgets/bp/bp_buttons.dart';
 import 'widgets/bp/bp_screen.dart';
 import 'widgets/sync_notices.dart';
@@ -252,8 +252,13 @@ void _wireRouter(GoRouter router, Future<void> ready) {
       notifications.markAppReady();
       _PrimerTrigger(router, notifications).attach();
       _AccountNotices().attach();
-      // Play in-app update: once per launch, after Home has settled.
-      Future<void>.delayed(const Duration(seconds: 3), () => getIt<InAppUpdateService>().checkForUpdate());
+      // Update prompts (Play in-app updates on Android, the dashboard's
+      // release row on both): once per launch, on Home only.
+      getIt<UpdatePrompts>().attach(
+        path: () => router.routerDelegate.currentConfiguration.uri.path,
+        routes: router.routerDelegate,
+        context: () => rootNavigatorKey.currentContext,
+      );
       getIt<SettingsCubit>().stream.listen((_) => unawaited(_scheduleReminder()));
       getIt<ProgressCubit>().stream
           .map((p) => p.dailyDone.length)
@@ -281,6 +286,7 @@ class _PrimerTrigger {
   final GoRouter _router;
   final NotificationService _notifications;
   bool _done = false;
+  bool _waitingForUpdates = false;
 
   void attach() => _router.routerDelegate.addListener(_check);
 
@@ -290,6 +296,23 @@ class _PrimerTrigger {
     if (cleared < 3) return;
     final path = _router.routerDelegate.currentConfiguration.uri.path;
     if (path.startsWith('/play') || path.startsWith('/daily/play') || path == '/') return;
+    // Update prompts go first. One that showed is this visit's
+    // interruption, so the soft-ask waits for the next navigation; a
+    // blocked build gets nothing else at all.
+    final updates = getIt<UpdatePrompts>();
+    if (updates.blocking) return;
+    if (!updates.isSettled) {
+      if (!_waitingForUpdates) {
+        _waitingForUpdates = true;
+        unawaited(
+          updates.settled.then((shown) {
+            _waitingForUpdates = false;
+            if (!shown) _check();
+          }),
+        );
+      }
+      return;
+    }
     _done = true;
     Future<void>.delayed(const Duration(milliseconds: 600), () {
       final context = rootNavigatorKey.currentContext;

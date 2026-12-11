@@ -943,6 +943,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get updateReadyRestart => 'Update downloaded. Restart to install it.';
 
   @override
+  String get updateAvailableTitle => 'A new version is ready';
+
+  @override
+  String get updateOfferBody =>
+      'A newer version is on Google Play. Update now: Google Play downloads it, installs it and reopens the game. Your progress stays.';
+
+  @override
+  String updateNoticeBody(String version) {
+    return 'Version $version is on the App Store, with the latest fixes. Your progress stays.';
+  }
+
+  @override
+  String get updateRequiredTitle => 'Update required';
+
+  @override
+  String get updateRequiredBody =>
+      'This version is no longer supported. Update from the App Store to keep playing. Your progress stays.';
+
+  @override
+  String get updateRequiredBodyPlay =>
+      'This version is no longer supported. Update from Google Play to keep playing. Your progress stays.';
+
+  @override
+  String get updateNow => 'UPDATE NOW';
+
+  @override
+  String get updateLater => 'LATER';
+
+  @override
+  String get updateOpenStoreFailed =>
+      'Couldn\'t open the store. Open it yourself and update the game from there.';
+
+  @override
   String get deleteSheetTitle => 'Delete your account?';
 
   @override

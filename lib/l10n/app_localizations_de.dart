@@ -949,6 +949,39 @@ class AppLocalizationsDe extends AppLocalizations {
       'Update heruntergeladen. Neu starten, um es zu installieren.';
 
   @override
+  String get updateAvailableTitle => 'Eine neue Version ist da';
+
+  @override
+  String get updateOfferBody =>
+      'Bei Google Play gibt es eine neuere Version. Jetzt aktualisieren: Google Play lädt sie herunter, installiert sie und öffnet das Spiel wieder. Dein Fortschritt bleibt erhalten.';
+
+  @override
+  String updateNoticeBody(String version) {
+    return 'Version $version ist im App Store, mit den neuesten Korrekturen. Dein Fortschritt bleibt erhalten.';
+  }
+
+  @override
+  String get updateRequiredTitle => 'Update erforderlich';
+
+  @override
+  String get updateRequiredBody =>
+      'Diese Version wird nicht mehr unterstützt. Aktualisiere über den App Store, um weiterzuspielen. Dein Fortschritt bleibt erhalten.';
+
+  @override
+  String get updateRequiredBodyPlay =>
+      'Diese Version wird nicht mehr unterstützt. Aktualisiere über Google Play, um weiterzuspielen. Dein Fortschritt bleibt erhalten.';
+
+  @override
+  String get updateNow => 'JETZT UPDATEN';
+
+  @override
+  String get updateLater => 'SPÄTER';
+
+  @override
+  String get updateOpenStoreFailed =>
+      'Der Store ließ sich nicht öffnen. Öffne ihn selbst und aktualisiere das Spiel dort.';
+
+  @override
   String get deleteSheetTitle => 'Konto löschen?';
 
   @override

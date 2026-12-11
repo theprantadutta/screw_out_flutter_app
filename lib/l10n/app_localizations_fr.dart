@@ -952,6 +952,39 @@ class AppLocalizationsFr extends AppLocalizations {
       'Mise à jour téléchargée. Redémarrez pour l\'installer.';
 
   @override
+  String get updateAvailableTitle => 'Une nouvelle version est prête';
+
+  @override
+  String get updateOfferBody =>
+      'Une version plus récente est sur Google Play. Mettez à jour maintenant : Google Play la télécharge, l\'installe et relance le jeu. Votre progression est conservée.';
+
+  @override
+  String updateNoticeBody(String version) {
+    return 'La version $version est sur l\'App Store, avec les dernières corrections. Votre progression est conservée.';
+  }
+
+  @override
+  String get updateRequiredTitle => 'Mise à jour requise';
+
+  @override
+  String get updateRequiredBody =>
+      'Cette version n\'est plus prise en charge. Mettez à jour depuis l\'App Store pour continuer à jouer. Votre progression est conservée.';
+
+  @override
+  String get updateRequiredBodyPlay =>
+      'Cette version n\'est plus prise en charge. Mettez à jour depuis Google Play pour continuer à jouer. Votre progression est conservée.';
+
+  @override
+  String get updateNow => 'METTRE À JOUR';
+
+  @override
+  String get updateLater => 'PLUS TARD';
+
+  @override
+  String get updateOpenStoreFailed =>
+      'Impossible d\'ouvrir la boutique. Ouvrez-la vous-même et mettez le jeu à jour depuis celle-ci.';
+
+  @override
   String get deleteSheetTitle => 'Supprimer votre compte ?';
 
   @override

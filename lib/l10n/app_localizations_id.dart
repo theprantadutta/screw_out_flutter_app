@@ -946,6 +946,39 @@ class AppLocalizationsId extends AppLocalizations {
       'Pembaruan sudah diunduh. Mulai ulang untuk memasangnya.';
 
   @override
+  String get updateAvailableTitle => 'Versi baru sudah siap';
+
+  @override
+  String get updateOfferBody =>
+      'Ada versi lebih baru di Google Play. Perbarui sekarang: Google Play mengunduh, memasang, lalu membuka ulang game. Progresmu tetap aman.';
+
+  @override
+  String updateNoticeBody(String version) {
+    return 'Versi $version sudah ada di App Store, dengan perbaikan terbaru. Progresmu tetap aman.';
+  }
+
+  @override
+  String get updateRequiredTitle => 'Perlu pembaruan';
+
+  @override
+  String get updateRequiredBody =>
+      'Versi ini tidak didukung lagi. Perbarui dari App Store untuk terus bermain. Progresmu tetap aman.';
+
+  @override
+  String get updateRequiredBodyPlay =>
+      'Versi ini tidak didukung lagi. Perbarui dari Google Play untuk terus bermain. Progresmu tetap aman.';
+
+  @override
+  String get updateNow => 'PERBARUI';
+
+  @override
+  String get updateLater => 'NANTI';
+
+  @override
+  String get updateOpenStoreFailed =>
+      'Toko tidak bisa dibuka. Buka sendiri lalu perbarui game dari sana.';
+
+  @override
   String get deleteSheetTitle => 'Hapus akunmu?';
 
   @override

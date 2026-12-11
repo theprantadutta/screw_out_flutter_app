@@ -1488,6 +1488,49 @@
   "@updateReadyRestart": {
     "description": "Accessibility label of the update chip."
   },
+  "updateAvailableTitle": "A new version is ready",
+  "@updateAvailableTitle": {
+    "description": "Title of the sheet on the home screen saying a newer version of the app is available."
+  },
+  "updateOfferBody": "A newer version is on Google Play. Update now: Google Play downloads it, installs it and reopens the game. Your progress stays.",
+  "@updateOfferBody": {
+    "description": "Android: body of the update offer sheet. Tapping Update now opens Google Play's own full-screen update, which downloads, installs and restarts the game. Keep \"Google Play\" as is."
+  },
+  "updateNoticeBody": "Version {version} is on the App Store, with the latest fixes. Your progress stays.",
+  "@updateNoticeBody": {
+    "description": "iOS: body of the dismissible sheet saying a newer version is on the App Store. Keep \"App Store\" as is.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "description": "The newer version number",
+        "example": "1.4.0"
+      }
+    }
+  },
+  "updateRequiredTitle": "Update required",
+  "@updateRequiredTitle": {
+    "description": "Title of the blocking sheet shown when this version can no longer be used and must be updated."
+  },
+  "updateRequiredBody": "This version is no longer supported. Update from the App Store to keep playing. Your progress stays.",
+  "@updateRequiredBody": {
+    "description": "iOS: body of the blocking update sheet. There is no way past it except updating. Keep \"App Store\" as is."
+  },
+  "updateRequiredBodyPlay": "This version is no longer supported. Update from Google Play to keep playing. Your progress stays.",
+  "@updateRequiredBodyPlay": {
+    "description": "Android: body of the blocking update sheet. There is no way past it except updating. Keep \"Google Play\" as is."
+  },
+  "updateNow": "UPDATE NOW",
+  "@updateNow": {
+    "description": "Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Button/chip label: keep it short (about 14 characters max; longer text is scaled down). Primary button of the update sheets: update the app now."
+  },
+  "updateLater": "LATER",
+  "@updateLater": {
+    "description": "Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Button/chip label: keep it short (about 12 characters max; longer text is scaled down). Button that closes the update offer; it is asked again a day later."
+  },
+  "updateOpenStoreFailed": "Couldn't open the store. Open it yourself and update the game from there.",
+  "@updateOpenStoreFailed": {
+    "description": "Error line on an update sheet when the app store could not be opened."
+  },
   "deleteSheetTitle": "Delete your account?",
   "@deleteSheetTitle": {
     "description": "Title of the delete account sheet."

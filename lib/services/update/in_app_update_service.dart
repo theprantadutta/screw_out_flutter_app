@@ -2,47 +2,72 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:in_app_update/in_app_update.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../core/network/api_service.dart';
+import '../analytics/retention_events.dart';
 import '../app_log.dart';
 import 'update_policy.dart';
 
-/// Play Store in-app updates (Android, release builds). Ported from
-/// snake-classic: ONE check per process, run once Home is up (never in the
-/// bootstrap), flexible by default, blocking only per [UpdatePolicy]. A
-/// declined flexible offer is snoozed; a finished download raises
-/// [updateReadyToInstall] so Home can offer the restart.
+/// The Play calls, behind a seam so the service can be tested without the
+/// plugin's method channel.
+class PlayUpdateApi {
+  const PlayUpdateApi();
+
+  Future<AppUpdateInfo> checkForUpdate() => InAppUpdate.checkForUpdate();
+  Future<AppUpdateResult> performImmediateUpdate() => InAppUpdate.performImmediateUpdate();
+  Future<AppUpdateResult> startFlexibleUpdate() => InAppUpdate.startFlexibleUpdate();
+  Future<void> completeFlexibleUpdate() => InAppUpdate.completeFlexibleUpdate();
+  Stream<InstallStatus> get installUpdateListener => InAppUpdate.installUpdateListener;
+}
+
+/// Play Store in-app updates (Android, release builds), ported from Snake
+/// Classic. ONE check per process, started by Home's update prompts
+/// (UpdatePrompts) once Home is up, never during the bootstrap. The check
+/// only decides ([UpdatePolicy]); everything that shows something runs on
+/// Home, never over a sheet in play:
+///
+/// * [UpdateFlow.offer] (routine release): our "Update now / Later" sheet.
+///   "Update now" is [acceptOffer], Play's blocking flow: download with
+///   progress, then Play installs and restarts the app itself. "Later" is
+///   [snoozeOffer] (24 h).
+/// * [UpdateFlow.immediate] (priority >= 4): [runUrgent], the blocking flow
+///   straight away, ignoring the snooze.
+/// * [UpdateFlow.flexible] (Play won't run the blocking flow):
+///   [runFlexibleFallback]. A finished download raises
+///   [updateReadyToInstall] (Home's chip) and installs at the next launch.
+/// * [UpdateFlow.installDownloaded]: [installDownloaded], at launch on Home.
+///   Deliberately NOT when the app goes to the background: a rewarded ad or
+///   a paused sheet also backgrounds the app, and the install kills it.
+///
+/// The dashboard's minimum supported version runs [runRequiredUpdate] from
+/// the blocking sheet. Any error, timeout or offline check means nothing
+/// happens. The snooze stamp is device-only state, so SharedPreferences.
 class InAppUpdateService {
-  InAppUpdateService(this._api);
+  InAppUpdateService({this._events, this._play = const PlayUpdateApi(), bool? enabled})
+    : _enabled = enabled ?? (!kDebugMode && !kIsWeb && defaultTargetPlatform == TargetPlatform.android);
 
-  final ApiService _api;
+  final RetentionEvents? _events;
+  final PlayUpdateApi _play;
+  final bool _enabled;
 
-  static const _declinedAtKey = 'in_app_update_declined_ms';
+  static const declinedAtKey = 'in_app_update_declined_ms';
+  static const checkTimeout = Duration(seconds: 5);
 
-  bool _checked = false;
   StreamSubscription<InstallStatus>? _installSub;
 
-  /// A flexible update finished downloading and only needs a restart.
+  /// A background (flexible) download finished and only needs a restart.
   final ValueNotifier<bool> updateReadyToInstall = ValueNotifier(false);
 
-  /// Never throws: a failed check is a log line, never a blocked launch.
-  Future<void> checkForUpdate() async {
-    if (kDebugMode || kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
-    if (_checked) return;
-    _checked = true;
+  /// Check once per session; later calls share the answer. Never throws.
+  Future<UpdateFlow> checkForUpdate() => _check ??= _runCheck();
+  Future<UpdateFlow>? _check;
+
+  Future<UpdateFlow> _runCheck() async {
+    if (!_enabled) return UpdateFlow.none;
     try {
-      final info = await InAppUpdate.checkForUpdate().timeout(const Duration(seconds: 5));
-
-      // A download from an earlier session finished while we were away.
-      if (info.installStatus == InstallStatus.downloaded) {
-        updateReadyToInstall.value = true;
-        return;
-      }
-
+      final info = await _play.checkForUpdate().timeout(checkTimeout);
       final prefs = await SharedPreferences.getInstance();
-      final declinedMs = prefs.getInt(_declinedAtKey);
+      final declinedMs = prefs.getInt(declinedAtKey);
       final flow = UpdatePolicy.decide(
         updateAvailable: info.updateAvailability == UpdateAvailability.updateAvailable,
         priority: info.updatePriority,
@@ -51,39 +76,65 @@ class InAppUpdateService {
         sinceDeclined: declinedMs == null
             ? null
             : DateTime.now().difference(DateTime.fromMillisecondsSinceEpoch(declinedMs)),
-        belowMinimumSupported: await _belowMinimumSupported(),
+        downloaded: info.installStatus == InstallStatus.downloaded,
       );
       AppLog.info('In-app update: ${info.updateAvailability.name}, priority ${info.updatePriority}, flow ${flow.name}');
-
-      switch (flow) {
-        case UpdateFlow.none:
-          return;
-        case UpdateFlow.immediate:
-          final result = await InAppUpdate.performImmediateUpdate();
-          AppLog.info('Immediate update: ${result.name}');
-        case UpdateFlow.flexible:
-          await _runFlexible(prefs);
-      }
+      return flow;
     } on Object catch (e) {
       AppLog.warn('In-app update check failed: $e');
+      return UpdateFlow.none;
     }
   }
 
-  /// The API's release policy for Android (dashboard: App releases).
-  Future<bool> _belowMinimumSupported() async {
+  /// Our offer sheet is on screen (logged here, not at decision time, so
+  /// `offered` counts players who actually saw it).
+  void markOfferShown() => _events?.playUpdate(PlayUpdateStage.offered);
+
+  /// "Update now": Play's blocking flow.
+  Future<void> acceptOffer() async {
+    _events?.playUpdate(PlayUpdateStage.accepted);
+    await _runImmediate();
+  }
+
+  /// "Later" (or the scrim, or back).
+  Future<void> snoozeOffer() async {
+    _events?.playUpdate(PlayUpdateStage.snoozed);
+    await _recordDeclined();
+  }
+
+  /// An urgent release: the blocking flow without asking.
+  Future<void> runUrgent() async {
+    _events?.playUpdate(PlayUpdateStage.urgent);
+    await _runImmediate();
+  }
+
+  /// A download from an earlier session: install it now (Play restarts).
+  Future<void> installDownloaded() async {
+    updateReadyToInstall.value = true;
+    _events?.playUpdate(PlayUpdateStage.autoCompleted, result: 'home');
+    await completeUpdate();
+  }
+
+  /// The blocking Play flow. On success Play installs and restarts the app,
+  /// so this rarely returns; it does when the player backs out of Play's
+  /// screen (snoozed like "Later") or the flow fails.
+  Future<void> _runImmediate() async {
     try {
-      final policy = await _api.appRelease('android').timeout(const Duration(seconds: 4));
-      final p = policy.value;
-      if (!policy.isSuccess || p == null || p['enabled'] != true) return false;
-      final version = (await PackageInfo.fromPlatform()).version;
-      return UpdatePolicy.isBelow(version, p['minimum_supported_version'] as String?);
-    } on Object {
-      return false; // no policy, no wall
+      final result = await _play.performImmediateUpdate();
+      AppLog.info('Immediate update: ${result.name}');
+      _events?.playUpdate(PlayUpdateStage.immediateResult, result: result.name);
+      if (result == AppUpdateResult.userDeniedUpdate) await _recordDeclined();
+    } on Object catch (e) {
+      AppLog.warn('Immediate update failed: $e');
+      _events?.playUpdate(PlayUpdateStage.immediateResult, result: 'error');
     }
   }
 
-  Future<void> _runFlexible(SharedPreferences prefs) async {
-    _installSub ??= InAppUpdate.installUpdateListener.listen(
+  /// Fallback: Play downloads in the background. "No thanks" on Play's
+  /// small dialog is remembered for [UpdatePolicy.snooze].
+  Future<void> runFlexibleFallback() async {
+    _events?.playUpdate(PlayUpdateStage.flexibleFallback);
+    _installSub ??= _play.installUpdateListener.listen(
       (status) {
         if (status == InstallStatus.downloaded) {
           updateReadyToInstall.value = true;
@@ -95,17 +146,60 @@ class InAppUpdateService {
       },
       onError: (Object e) => AppLog.warn('In-app update status failed: $e'),
     );
-    final result = await InAppUpdate.startFlexibleUpdate();
-    AppLog.info('Flexible update: ${result.name}');
-    if (result == AppUpdateResult.userDeniedUpdate) {
-      await prefs.setInt(_declinedAtKey, DateTime.now().millisecondsSinceEpoch);
+    try {
+      final result = await _play.startFlexibleUpdate();
+      AppLog.info('Flexible update: ${result.name}');
+      if (result == AppUpdateResult.userDeniedUpdate) await _recordDeclined();
+    } on Object catch (e) {
+      AppLog.warn('Flexible update failed to start: $e');
+    }
+  }
+
+  /// The blocking "Update required" sheet's button (dashboard minimum).
+  /// Runs Play's blocking flow regardless of snoozes or priority. False
+  /// when Play can't run it (no update visible to this device yet, flow not
+  /// allowed, an error), so the caller opens the store listing instead.
+  Future<bool> runRequiredUpdate() async {
+    if (!_enabled) return false;
+    try {
+      final info = await _play.checkForUpdate().timeout(checkTimeout);
+      if (info.installStatus == InstallStatus.downloaded) {
+        _events?.playUpdate(PlayUpdateStage.required, result: 'downloaded');
+        await completeUpdate();
+        return true;
+      }
+      if (info.updateAvailability != UpdateAvailability.updateAvailable || !info.immediateUpdateAllowed) {
+        _events?.playUpdate(PlayUpdateStage.required, result: 'unavailable');
+        return false;
+      }
+      _events?.playUpdate(PlayUpdateStage.required, result: 'play');
+      final result = await _play.performImmediateUpdate();
+      AppLog.info('Required update: ${result.name}');
+      _events?.playUpdate(PlayUpdateStage.immediateResult, result: result.name);
+      return result != AppUpdateResult.inAppUpdateFailed;
+    } on Object catch (e) {
+      AppLog.warn('Required update failed: $e');
+      _events?.playUpdate(PlayUpdateStage.required, result: 'error');
+      return false;
+    }
+  }
+
+  /// The blocking sheet for the dashboard minimum is on screen.
+  void markRequiredShown() => _events?.playUpdate(PlayUpdateStage.required, result: 'shown');
+
+  Future<void> _recordDeclined() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setInt(declinedAtKey, DateTime.now().millisecondsSinceEpoch);
+    } on Object catch (e) {
+      AppLog.warn('Could not record the update snooze: $e');
     }
   }
 
   /// Applies a downloaded flexible update; Play restarts the app.
   Future<void> completeUpdate() async {
     try {
-      await InAppUpdate.completeFlexibleUpdate();
+      await _play.completeFlexibleUpdate();
     } on Object catch (e) {
       AppLog.warn('Completing the update failed: $e');
       updateReadyToInstall.value = false;

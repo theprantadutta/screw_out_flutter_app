@@ -920,6 +920,39 @@ class AppLocalizationsJa extends AppLocalizations {
   String get updateReadyRestart => 'アップデートをダウンロードしました。再起動してインストールしてください。';
 
   @override
+  String get updateAvailableTitle => '新しいバージョンがあります';
+
+  @override
+  String get updateOfferBody =>
+      'Google Playに新しいバージョンがあります。今すぐ更新すると、Google Playがダウンロードとインストールを行い、ゲームを再び開きます。進行状況はそのまま残ります。';
+
+  @override
+  String updateNoticeBody(String version) {
+    return 'バージョン$versionがApp Storeで配信中です。最新の修正が含まれています。進行状況はそのまま残ります。';
+  }
+
+  @override
+  String get updateRequiredTitle => 'アップデートが必要です';
+
+  @override
+  String get updateRequiredBody =>
+      'このバージョンはサポートが終了しました。プレイを続けるにはApp Storeからアップデートしてください。進行状況はそのまま残ります。';
+
+  @override
+  String get updateRequiredBodyPlay =>
+      'このバージョンはサポートが終了しました。プレイを続けるにはGoogle Playからアップデートしてください。進行状況はそのまま残ります。';
+
+  @override
+  String get updateNow => '今すぐ更新';
+
+  @override
+  String get updateLater => 'あとで';
+
+  @override
+  String get updateOpenStoreFailed =>
+      'ストアを開けませんでした。ストアを直接開いて、そこからゲームを更新してください。';
+
+  @override
   String get deleteSheetTitle => 'アカウントを削除しますか？';
 
   @override

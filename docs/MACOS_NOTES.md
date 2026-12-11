@@ -119,6 +119,21 @@ no real purchase on either platform.
       Hindi, Arabic, Japanese, Korean and Chinese must render with the
       bundled Noto fallback fonts (no empty boxes).
 
+## App update prompts (2026-12-11, branch app-updates-v2)
+
+iOS reads the dashboard's App releases row for `ios` (no iTunes lookup).
+The row ships disabled with a placeholder store URL: set the real App Store
+URL first (Dashboard > App releases > iOS).
+- [ ] **Notice:** with the row enabled and `latest_version` above the build,
+      Home shows "A new version is ready" once; UPDATE NOW opens the App
+      Store, LATER (or the scrim) hides it for 24 h. Never over a sheet in
+      play: start a sheet before it appears and it waits for Home.
+- [ ] **Blocking:** with `minimum_supported_version` above the build, Home
+      shows "Update required": no LATER, swipe-down and the scrim do
+      nothing, and coming back from the App Store without updating keeps
+      it up. Set the minimum back afterwards.
+- [ ] Both sheets on iPad and in Arabic (RTL).
+
 ## Always
 
 - [ ] **iPad layout:** every screen goes through `BpTabletScale` (design

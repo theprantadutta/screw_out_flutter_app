@@ -140,6 +140,39 @@ known. GA's automatic `notification_open` has no type.
 
 A daily sheet completed is `level_completed` with `is_daily` = 1.
 
+## App updates
+
+The update prompts on Home (`lib/services/update/`, see `UpdatePrompts`).
+Never named `app_update`: Firebase reserves that name and drops the event
+silently.
+
+| Event | When | Params |
+|---|---|---|
+| `play_update` | Android: each step of the Play in-app update and of the dashboard's minimum supported version | `stage`, `result` (only some stages) |
+| `ios_update` | iOS: each step of the dashboard's update notice and blocking sheet | `stage` |
+
+`play_update.stage` (`PlayUpdateStage`):
+- `offered`: our "Update now / Later" sheet is on screen (routine release).
+- `accepted`: "Update now" on it (Play's blocking flow starts).
+- `snoozed`: "Later", the scrim or back on it (asked again after 24 h).
+- `urgent`: a release published with update priority 4 or 5 ran Play's
+  blocking flow without asking (ignores the snooze).
+- `flexible_fallback`: Play would only run the background download.
+- `immediate_result`: Play's blocking screen returned. `result`:
+  `success` / `userDeniedUpdate` (backed out, snoozed like Later) /
+  `inAppUpdateFailed` / `error`.
+- `auto_completed`: a finished background download was installed on Home
+  at launch. `result`: `home`.
+- `required`: the dashboard's minimum supported version. `result`: `shown`
+  (the blocking sheet is up), `play` (its button ran Play's blocking flow),
+  `downloaded` (a waiting download installed), `unavailable` (Play can't
+  run it, the store listing opened instead), `error`.
+
+`ios_update.stage` (`IosUpdateStage`): `notice_shown`, `notice_snoozed`
+("Later", the scrim or back; 24 h), `notice_store` (Update tapped, the App
+Store opens), `required_shown` (the blocking sheet is up), `required_store`
+(its button opened the App Store).
+
 ## User properties
 
 | Property | Values | Set |
@@ -163,11 +196,11 @@ Event-scoped custom dimensions (dimension name: param):
 - [ ] `ad_outcome`: `outcome`
 - [ ] `ad_format`: `format`
 - [ ] `ad_top_error_code`: `top_error_code`
-- [ ] `funnel_stage`: `stage`
+- [ ] `funnel_stage`: `stage` (also covers `play_update` and `ios_update`)
 - [ ] `permission_placement`: `placement`
 - [ ] `push_type`: `push_type`
 - [ ] `push_cold_start`: `cold_start`
-- [ ] `first_input_result`: `result`
+- [ ] `first_input_result`: `result` (also covers `play_update`)
 - [ ] `sheet_number`: `sheet_number`
 - [ ] `onboarding_sheet`: `onboarding`
 - [ ] `is_daily`: `is_daily`
@@ -203,6 +236,10 @@ User-scoped custom dimensions:
 - [ ] `onboarding_done`
 - [ ] `notif_permission`
 
+The update events (`play_update`, `ios_update`) need no new definitions:
+their `stage` and `result` params are covered by `funnel_stage` and
+`first_input_result` above.
+
 That is 21 event-scoped dimensions, 13 metrics and 3 user-scoped
 dimensions, inside a standard property's limits (50 / 50 / 25).
 
@@ -217,3 +254,7 @@ dimensions, inside a standard property's limits (50 / 50 / 25).
 - Ads: `interstitial_decision` by `outcome`; fill rate per format =
   `filled` / `requests` from `ad_load_stats`.
 - Retention cohorts: any report split by the `install_week` user property.
+- Updates: `play_update` by `stage` (offered vs accepted vs snoozed, and
+  `immediate_result` by `result`); compare with the share of active users
+  on the latest version (Play Console > Statistics > App version) before
+  and after a release.

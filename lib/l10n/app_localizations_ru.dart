@@ -972,6 +972,39 @@ class AppLocalizationsRu extends AppLocalizations {
       'Обновление загружено. Перезапустите, чтобы установить.';
 
   @override
+  String get updateAvailableTitle => 'Вышла новая версия';
+
+  @override
+  String get updateOfferBody =>
+      'В Google Play есть новая версия. Обновите сейчас: Google Play скачает её, установит и снова откроет игру. Ваш прогресс сохранится.';
+
+  @override
+  String updateNoticeBody(String version) {
+    return 'Версия $version уже в App Store, с последними исправлениями. Ваш прогресс сохранится.';
+  }
+
+  @override
+  String get updateRequiredTitle => 'Нужно обновление';
+
+  @override
+  String get updateRequiredBody =>
+      'Эта версия больше не поддерживается. Обновите игру в App Store, чтобы продолжить. Ваш прогресс сохранится.';
+
+  @override
+  String get updateRequiredBodyPlay =>
+      'Эта версия больше не поддерживается. Обновите игру в Google Play, чтобы продолжить. Ваш прогресс сохранится.';
+
+  @override
+  String get updateNow => 'ОБНОВИТЬ';
+
+  @override
+  String get updateLater => 'ПОЗЖЕ';
+
+  @override
+  String get updateOpenStoreFailed =>
+      'Не удалось открыть магазин. Откройте его сами и обновите игру там.';
+
+  @override
   String get deleteSheetTitle => 'Удалить аккаунт?';
 
   @override

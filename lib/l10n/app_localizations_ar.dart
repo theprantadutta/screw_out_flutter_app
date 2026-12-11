@@ -998,6 +998,39 @@ class AppLocalizationsAr extends AppLocalizations {
   String get updateReadyRestart => 'تم تنزيل التحديث. أعد التشغيل لتثبيته.';
 
   @override
+  String get updateAvailableTitle => 'إصدار جديد جاهز';
+
+  @override
+  String get updateOfferBody =>
+      'يتوفر إصدار أحدث على Google Play. حدِّث الآن: سيقوم Google Play بتنزيله وتثبيته ثم إعادة فتح اللعبة. سيبقى تقدمك محفوظًا.';
+
+  @override
+  String updateNoticeBody(String version) {
+    return 'الإصدار $version متاح على App Store مع أحدث الإصلاحات. سيبقى تقدمك محفوظًا.';
+  }
+
+  @override
+  String get updateRequiredTitle => 'التحديث مطلوب';
+
+  @override
+  String get updateRequiredBody =>
+      'لم يعد هذا الإصدار مدعومًا. حدِّث من App Store لمواصلة اللعب. سيبقى تقدمك محفوظًا.';
+
+  @override
+  String get updateRequiredBodyPlay =>
+      'لم يعد هذا الإصدار مدعومًا. حدِّث من Google Play لمواصلة اللعب. سيبقى تقدمك محفوظًا.';
+
+  @override
+  String get updateNow => 'حدِّث الآن';
+
+  @override
+  String get updateLater => 'لاحقًا';
+
+  @override
+  String get updateOpenStoreFailed =>
+      'تعذّر فتح المتجر. افتحه بنفسك وحدِّث اللعبة من هناك.';
+
+  @override
   String get deleteSheetTitle => 'حذف حسابك؟';
 
   @override

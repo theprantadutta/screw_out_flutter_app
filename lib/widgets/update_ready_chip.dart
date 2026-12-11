@@ -9,7 +9,11 @@ import 'bp/bp_buttons.dart';
 
 /// Home's top-row chip, shown only once a Play update has finished
 /// downloading in the background: one tap restarts into the new version.
-/// Nothing renders in tests or before a download lands.
+/// Only the flexible FALLBACK downloads in the background now (routine
+/// updates use our offer sheet and Play's blocking flow, which restarts the
+/// app itself), and a waiting download also installs at the next launch on
+/// Home, so this is a shortcut, not the only way in. Nothing renders in
+/// tests or before a download lands.
 class UpdateReadyChip extends StatelessWidget {
   const UpdateReadyChip({super.key});
 

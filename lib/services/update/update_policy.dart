@@ -1,31 +1,48 @@
-/// How an available Play Store update is offered.
+/// What to do about the Play Store's answer this session (Android).
 enum UpdateFlow {
   /// Nothing this session.
   none,
 
-  /// Play's blocking full-screen flow: the app can't be used until the
-  /// update installs. Only for emergencies (see [UpdatePolicy.decide]).
+  /// A download from an earlier session (an older build's flexible flow, or
+  /// the fallback below) is waiting. Installed on Home at launch, before a
+  /// sheet starts: Play restarts into the new version.
+  installDownloaded,
+
+  /// Play's blocking full-screen flow straight away, without asking first.
+  /// Only for releases published as urgent (update priority >= 4).
   immediate,
 
-  /// Play downloads in the background while the player keeps playing; the
-  /// app offers a restart once the download lands.
+  /// Our own "Update now / Later" sheet on Home. "Update now" runs Play's
+  /// blocking flow (download with progress, then Play installs and restarts
+  /// the app itself); "Later" snoozes. The default for a routine release.
+  offer,
+
+  /// Play downloads in the background and the update installs at the next
+  /// launch (or from Home's update chip). Only a fallback for when Play
+  /// will not run the blocking flow: players accepted background downloads
+  /// and then never tapped Restart, so most stayed on the old build
+  /// (Snake Classic, 2026-11).
   flexible,
 }
 
-/// Which flow to run, kept pure so it can be tested (ported from
-/// snake-classic). Play never installs an update silently; both flows need
-/// the player to accept a Play dialog. What we control is which one, and
-/// how often we ask. Flexible is the default; the blocking flow is for:
+/// Which flow to run, kept pure so it can be tested (Snake Classic's
+/// policy). Google Play never installs an update without the player
+/// accepting first; what we control is which flow and how often we ask.
 ///
-/// * a release published with a high update priority (Play Developer API;
-///   a console upload is priority 0), or
-/// * this build being older than the API's `minimum_supported_version`
-///   (set on the dashboard's App releases sheet).
+/// A routine release is OFFERED: Play's blocking screen only appears once
+/// the player chose "Update now", so it is consent rather than a wall in
+/// front of someone who opened the game for one quick sheet. The emergency
+/// path is the release's update priority (set when publishing through the
+/// Play Developer API; a console upload is priority 0). The dashboard's
+/// minimum supported version is handled by AppReleasePolicy, not here.
+///
+/// Cross-app write-up: D:\Desktop\self-improvements\Recommendations\
+/// in-app-update-flow.md.
 abstract final class UpdatePolicy {
   /// Priority at or above which a release is an emergency (Play: 0 to 5).
   static const immediatePriorityThreshold = 4;
 
-  /// How long a declined flexible offer is left alone.
+  /// How long "Later" (or backing out of Play's screen) is left alone.
   static const snooze = Duration(hours: 24);
 
   static UpdateFlow decide({
@@ -34,37 +51,23 @@ abstract final class UpdatePolicy {
     required bool immediateAllowed,
     required bool flexibleAllowed,
     required Duration? sinceDeclined,
-    bool belowMinimumSupported = false,
+    bool downloaded = false,
   }) {
+    if (downloaded) return UpdateFlow.installDownloaded;
     if (!updateAvailable) return UpdateFlow.none;
 
-    // Emergencies cut through a snooze: they can't wait for a better moment.
-    final urgent = priority >= immediatePriorityThreshold || belowMinimumSupported;
-    if (urgent && immediateAllowed) return UpdateFlow.immediate;
+    // An emergency cuts through a snooze: the whole point of the priority
+    // is that this release can't wait for a better moment.
+    if (priority >= immediatePriorityThreshold && immediateAllowed) return UpdateFlow.immediate;
 
-    if (sinceDeclined != null && sinceDeclined < snooze) return UpdateFlow.none;
+    if (sinceDeclined != null && !sinceDeclined.isNegative && sinceDeclined < snooze) return UpdateFlow.none;
+
+    if (immediateAllowed) return UpdateFlow.offer;
+
+    // Play sometimes allows only the background download (for example while
+    // one is already running). Better than nothing.
     if (flexibleAllowed) return UpdateFlow.flexible;
 
-    // Play sometimes allows only the immediate flow. A routine release is
-    // not worth a wall; wait for the next launch.
     return UpdateFlow.none;
-  }
-
-  /// True when [current] is older than [minimum] ("1.2.0" style; missing
-  /// parts count as 0, anything unparsable never blocks).
-  static bool isBelow(String current, String? minimum) {
-    if (minimum == null || minimum.trim().isEmpty) return false;
-    List<int>? parts(String v) {
-      final p = v.split('+').first.split('.').map(int.tryParse).toList();
-      return p.contains(null) ? null : p.cast<int>();
-    }
-
-    final a = parts(current), b = parts(minimum.trim());
-    if (a == null || b == null) return false;
-    for (var i = 0; i < 4; i++) {
-      final x = i < a.length ? a[i] : 0, y = i < b.length ? b[i] : 0;
-      if (x != y) return x < y;
-    }
-    return false;
   }
 }

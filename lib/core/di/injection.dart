@@ -24,7 +24,10 @@ import '../../services/storage_service.dart';
 import '../../services/sync/sync_engine.dart';
 import '../../services/user_service.dart';
 import '../../services/review_service.dart';
+import '../../services/analytics/retention_events.dart';
+import '../../services/update/app_release_service.dart';
 import '../../services/update/in_app_update_service.dart';
+import '../../services/update/update_prompts.dart';
 import '../network/api_service.dart';
 import '../network/connectivity_service.dart';
 
@@ -125,7 +128,17 @@ void configureDependencies({
     ..registerLazySingleton<NotificationService>(
       () => NotificationService(api: getIt<ApiService>(), user: getIt<UserService>(), analytics: getIt<AnalyticsPort>()),
     )
-    ..registerLazySingleton<InAppUpdateService>(() => InAppUpdateService(getIt<ApiService>()))
+    ..registerLazySingleton<InAppUpdateService>(
+      () => InAppUpdateService(events: RetentionEvents.of(getIt<AnalyticsPort>())),
+    )
+    ..registerLazySingleton<AppReleaseService>(() => AppReleaseService(fetch: getIt<ApiService>().appRelease))
+    ..registerLazySingleton<UpdatePrompts>(
+      () => UpdatePrompts(
+        play: getIt<InAppUpdateService>(),
+        release: getIt<AppReleaseService>(),
+        events: RetentionEvents.of(getIt<AnalyticsPort>()),
+      ),
+    )
     ..registerLazySingleton<ReviewService>(
       () => ReviewService(
         stats: () async {

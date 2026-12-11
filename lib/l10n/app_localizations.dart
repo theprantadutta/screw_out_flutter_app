@@ -1545,6 +1545,60 @@ abstract class AppLocalizations {
   /// **'Update downloaded. Restart to install it.'**
   String get updateReadyRestart;
 
+  /// Title of the sheet on the home screen saying a newer version of the app is available.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version is ready'**
+  String get updateAvailableTitle;
+
+  /// Android: body of the update offer sheet. Tapping Update now opens Google Play's own full-screen update, which downloads, installs and restarts the game. Keep "Google Play" as is.
+  ///
+  /// In en, this message translates to:
+  /// **'A newer version is on Google Play. Update now: Google Play downloads it, installs it and reopens the game. Your progress stays.'**
+  String get updateOfferBody;
+
+  /// iOS: body of the dismissible sheet saying a newer version is on the App Store. Keep "App Store" as is.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} is on the App Store, with the latest fixes. Your progress stays.'**
+  String updateNoticeBody(String version);
+
+  /// Title of the blocking sheet shown when this version can no longer be used and must be updated.
+  ///
+  /// In en, this message translates to:
+  /// **'Update required'**
+  String get updateRequiredTitle;
+
+  /// iOS: body of the blocking update sheet. There is no way past it except updating. Keep "App Store" as is.
+  ///
+  /// In en, this message translates to:
+  /// **'This version is no longer supported. Update from the App Store to keep playing. Your progress stays.'**
+  String get updateRequiredBody;
+
+  /// Android: body of the blocking update sheet. There is no way past it except updating. Keep "Google Play" as is.
+  ///
+  /// In en, this message translates to:
+  /// **'This version is no longer supported. Update from Google Play to keep playing. Your progress stays.'**
+  String get updateRequiredBodyPlay;
+
+  /// Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Button/chip label: keep it short (about 14 characters max; longer text is scaled down). Primary button of the update sheets: update the app now.
+  ///
+  /// In en, this message translates to:
+  /// **'UPDATE NOW'**
+  String get updateNow;
+
+  /// Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Button/chip label: keep it short (about 12 characters max; longer text is scaled down). Button that closes the update offer; it is asked again a day later.
+  ///
+  /// In en, this message translates to:
+  /// **'LATER'**
+  String get updateLater;
+
+  /// Error line on an update sheet when the app store could not be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the store. Open it yourself and update the game from there.'**
+  String get updateOpenStoreFailed;
+
   /// Title of the delete account sheet.
   ///
   /// In en, this message translates to:

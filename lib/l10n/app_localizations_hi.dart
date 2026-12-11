@@ -944,6 +944,39 @@ class AppLocalizationsHi extends AppLocalizations {
       'अपडेट डाउनलोड हो गया। इंस्टॉल करने के लिए रीस्टार्ट करें।';
 
   @override
+  String get updateAvailableTitle => 'नया वर्शन तैयार है';
+
+  @override
+  String get updateOfferBody =>
+      'Google Play पर नया वर्शन है। अभी अपडेट करें: Google Play इसे डाउनलोड और इंस्टॉल करके गेम फिर से खोल देगा। आपकी प्रगति बनी रहेगी।';
+
+  @override
+  String updateNoticeBody(String version) {
+    return 'वर्शन $version App Store पर है, ताज़ा सुधारों के साथ। आपकी प्रगति बनी रहेगी।';
+  }
+
+  @override
+  String get updateRequiredTitle => 'अपडेट ज़रूरी है';
+
+  @override
+  String get updateRequiredBody =>
+      'यह वर्शन अब समर्थित नहीं है। खेलते रहने के लिए App Store से अपडेट करें। आपकी प्रगति बनी रहेगी।';
+
+  @override
+  String get updateRequiredBodyPlay =>
+      'यह वर्शन अब समर्थित नहीं है। खेलते रहने के लिए Google Play से अपडेट करें। आपकी प्रगति बनी रहेगी।';
+
+  @override
+  String get updateNow => 'अभी अपडेट करें';
+
+  @override
+  String get updateLater => 'बाद में';
+
+  @override
+  String get updateOpenStoreFailed =>
+      'स्टोर नहीं खुल सका। उसे खुद खोलें और वहीं से गेम अपडेट करें।';
+
+  @override
   String get deleteSheetTitle => 'अपना अकाउंट हटाएं?';
 
   @override

@@ -173,6 +173,19 @@ class RetentionEvents {
   void streakBroken({required int previousStreak}) =>
       _send('streak_broken', {'previous_streak': previousStreak});
 
+  // --------------------------------------------------------------- updates
+
+  /// Android update funnel (Play in-app updates plus the dashboard's
+  /// minimum supported version). [result]: for `immediate_result`, Play's
+  /// `success` / `userDeniedUpdate` / `inAppUpdateFailed`, or `error`; for
+  /// `auto_completed`, `home`; for `required`, see [PlayUpdateStage.required].
+  /// Never named `app_update`: Firebase reserves it and drops it silently.
+  void playUpdate(PlayUpdateStage stage, {String? result}) =>
+      _send('play_update', {'stage': stage.wire, 'result': ?result});
+
+  /// iOS update prompts (the dashboard's release row; no in-app update API).
+  void iosUpdate(IosUpdateStage stage) => _send('ios_update', {'stage': stage.wire});
+
   // ------------------------------------------------------- user properties
 
   /// ISO week of the install, e.g. `2026-W50`.
@@ -183,6 +196,51 @@ class RetentionEvents {
 
   /// `granted`, `denied` or `unknown` (never asked and not allowed).
   void setNotificationPermission(String state) => _setUserProperty?.call('notif_permission', state);
+}
+
+/// `play_update.stage`.
+enum PlayUpdateStage {
+  /// Our "Update now / Later" sheet is on screen.
+  offered('offered'),
+
+  /// "Update now" on that sheet.
+  accepted('accepted'),
+
+  /// "Later", the scrim or back on that sheet.
+  snoozed('snoozed'),
+
+  /// An urgent release (priority >= 4): Play's blocking flow without asking.
+  urgent('urgent'),
+
+  /// Play would only run the background download.
+  flexibleFallback('flexible_fallback'),
+
+  /// Play's blocking screen returned (`result` says how).
+  immediateResult('immediate_result'),
+
+  /// A finished background download installed on Home at launch.
+  autoCompleted('auto_completed'),
+
+  /// The dashboard's minimum supported version. `result`: `shown` (the
+  /// blocking sheet is up), `play` (its button ran Play's blocking flow),
+  /// `downloaded` (a waiting download was installed), `unavailable` (Play
+  /// can't run it, the store listing opens instead), `error`.
+  required('required');
+
+  const PlayUpdateStage(this.wire);
+  final String wire;
+}
+
+/// `ios_update.stage`.
+enum IosUpdateStage {
+  noticeShown('notice_shown'),
+  noticeSnoozed('notice_snoozed'),
+  noticeStore('notice_store'),
+  requiredShown('required_shown'),
+  requiredStore('required_store');
+
+  const IosUpdateStage(this.wire);
+  final String wire;
 }
 
 /// How a sheet was left unfinished. `quit_to_menu`: the player left the

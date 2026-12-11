@@ -917,6 +917,37 @@ class AppLocalizationsZh extends AppLocalizations {
   String get updateReadyRestart => '更新已下載，重新啟動即可安裝。';
 
   @override
+  String get updateAvailableTitle => '新版本已推出';
+
+  @override
+  String get updateOfferBody =>
+      'Google Play 上有新版本。立即更新：Google Play 會下載並安裝，然後重新開啟遊戲。你的進度會保留。';
+
+  @override
+  String updateNoticeBody(String version) {
+    return '$version 版已在 App Store 上架，包含最新修正。你的進度會保留。';
+  }
+
+  @override
+  String get updateRequiredTitle => '需要更新';
+
+  @override
+  String get updateRequiredBody => '此版本已不再支援。請從 App Store 更新以繼續遊戲。你的進度會保留。';
+
+  @override
+  String get updateRequiredBodyPlay =>
+      '此版本已不再支援。請從 Google Play 更新以繼續遊戲。你的進度會保留。';
+
+  @override
+  String get updateNow => '立即更新';
+
+  @override
+  String get updateLater => '稍後';
+
+  @override
+  String get updateOpenStoreFailed => '無法開啟商店。請自行開啟商店，並在那裡更新遊戲。';
+
+  @override
   String get deleteSheetTitle => '要刪除你的帳戶嗎？';
 
   @override
