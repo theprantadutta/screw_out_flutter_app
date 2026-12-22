@@ -283,9 +283,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get fiveChapters => 'Lima bab';
-
-  @override
   String get chaptersTitle => 'Bab';
 
   @override
@@ -339,6 +336,20 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get dailySheet => 'LEMBAR HARIAN';
+
+  @override
+  String get dailyInviteBody => 'Satu lembar sehari, sama untuk semua.';
+
+  @override
+  String dailyStreakDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Runtunan $days hari',
+      one: 'Runtunan 1 hari',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get dailyTitle => 'JUDUL';
@@ -839,6 +850,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get badgeChiefEngineer => 'Kepala Insinyur';
 
   @override
+  String get badgeMasterOfTheShop => 'Empu Bengkel';
+
+  @override
   String get badgeCleanWork => 'Kerja Rapi';
 
   @override
@@ -1245,6 +1259,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get chapterName5 => 'Pembangun Ulung';
 
   @override
+  String get chapterName6 => 'Mesin Jam';
+
+  @override
+  String get chapterName7 => 'Bengkel Cermin';
+
+  @override
+  String get chapterName8 => 'Perakitan Akbar';
+
+  @override
   String get chapterGoal1 => 'Ketuk, lepas, bebaskan';
 
   @override
@@ -1258,6 +1281,15 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get chapterGoal5 => 'Semuanya, secara adil';
+
+  @override
+  String get chapterGoal6 => 'Roda di atas roda';
+
+  @override
+  String get chapterGoal7 => 'Dua sisi, satu rencana';
+
+  @override
+  String get chapterGoal8 => 'Lembar terbesar sejauh ini';
 
   @override
   String get chapterPitch1 =>
@@ -1278,6 +1310,18 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get chapterPitch5 =>
       'Tumpukan dalam, semua ide sekaligus. Santai saja.';
+
+  @override
+  String get chapterPitch6 =>
+      'Pelat bundar bertumpuk seperti roda gigi. Lembar lebih panjang, tetap santai.';
+
+  @override
+  String get chapterPitch7 =>
+      'Kiri sama dengan kanan. Kerjakan satu sisi dulu.';
+
+  @override
+  String get chapterPitch8 =>
+      'Tumpukan tinggi, banyak pelat. Tidak perlu buru-buru: selapis demi selapis.';
 
   @override
   String chapterNameDrawingSet(String number) {
@@ -1310,6 +1354,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get mechanicSupports => 'PENYANGGA';
 
   @override
+  String get mechanicRoundStacks => 'TUMPUKAN BUNDAR';
+
+  @override
+  String get mechanicMirrored => 'SIMETRIS';
+
+  @override
+  String get mechanicTallStacks => 'TUMPUKAN TINGGI';
+
+  @override
   String get sheetObjective004 => 'ANGKAT PELAT ATAS UNTUK MERAIH SEKRUP BAWAH';
 
   @override
@@ -1339,6 +1392,15 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get sheetObjective081 => 'SEMUA YANG SUDAH KAMU PELAJARI. SANTAI SAJA';
+
+  @override
+  String get sheetObjective101 => 'RODA DI ATAS RODA. MULAI DARI YANG TERATAS';
+
+  @override
+  String get sheetObjective121 => 'KEDUA SISI SAMA. KERJAKAN SATU SISI DULU';
+
+  @override
+  String get sheetObjective141 => 'TUMPUKAN TINGGI. SELAPIS DEMI SELAPIS';
 
   @override
   String get themeNameBlueprint => 'Cetak Biru Bersih';
@@ -1662,4 +1724,184 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get sheetTitle100 => 'Disahkan';
+
+  @override
+  String get sheetTitle101 => 'Pegas Utama';
+
+  @override
+  String get sheetTitle102 => 'Pinyon';
+
+  @override
+  String get sheetTitle103 => 'Gigi Searah';
+
+  @override
+  String get sheetTitle104 => 'Detak Pelan';
+
+  @override
+  String get sheetTitle105 => 'Rangkaian Gigi';
+
+  @override
+  String get sheetTitle106 => 'Roda Gila';
+
+  @override
+  String get sheetTitle107 => 'Gigi Perantara';
+
+  @override
+  String get sheetTitle108 => 'Roda Imbang';
+
+  @override
+  String get sheetTitle109 => 'Jam Luang';
+
+  @override
+  String get sheetTitle110 => 'Eskapemen';
+
+  @override
+  String get sheetTitle111 => 'Bantalan Bola';
+
+  @override
+  String get sheetTitle112 => 'Tonjolan Bubungan';
+
+  @override
+  String get sheetTitle113 => 'Roda Rantai';
+
+  @override
+  String get sheetTitle114 => 'Rehat Teh';
+
+  @override
+  String get sheetTitle115 => 'Gigi Planet';
+
+  @override
+  String get sheetTitle116 => 'Muka Jam';
+
+  @override
+  String get sheetTitle117 => 'Katrol';
+
+  @override
+  String get sheetTitle118 => 'Roda Mahkota';
+
+  @override
+  String get sheetTitle119 => 'Putaran Ringan';
+
+  @override
+  String get sheetTitle120 => 'Mesin Jam Besar';
+
+  @override
+  String get sheetTitle121 => 'Garis Tengah';
+
+  @override
+  String get sheetTitle122 => 'Kiri dan Kanan';
+
+  @override
+  String get sheetTitle123 => 'Pasangan Serasi';
+
+  @override
+  String get sheetTitle124 => 'Air Tenang';
+
+  @override
+  String get sheetTitle125 => 'Buku Terbuka';
+
+  @override
+  String get sheetTitle126 => 'Balok Kembar';
+
+  @override
+  String get sheetTitle127 => 'Engsel Kupu-Kupu';
+
+  @override
+  String get sheetTitle128 => 'Pintu Ganda';
+
+  @override
+  String get sheetTitle129 => 'Gema Lembut';
+
+  @override
+  String get sheetTitle130 => 'Balok Titian';
+
+  @override
+  String get sheetTitle131 => 'Padanan';
+
+  @override
+  String get sheetTitle132 => 'Poros Belah';
+
+  @override
+  String get sheetTitle133 => 'Mistar Lipat';
+
+  @override
+  String get sheetTitle134 => 'Setengah Hari';
+
+  @override
+  String get sheetTitle135 => 'Gerbang Lengkung';
+
+  @override
+  String get sheetTitle136 => 'Tiang Berpasangan';
+
+  @override
+  String get sheetTitle137 => 'Kuda-Kuda';
+
+  @override
+  String get sheetTitle138 => 'Pantulan';
+
+  @override
+  String get sheetTitle139 => 'Lipatan Lembut';
+
+  @override
+  String get sheetTitle140 => 'Simetri Sejati';
+
+  @override
+  String get sheetTitle141 => 'Batu Pertama';
+
+  @override
+  String get sheetTitle142 => 'Perancah';
+
+  @override
+  String get sheetTitle143 => 'Lengan Derek';
+
+  @override
+  String get sheetTitle144 => 'Tanah Datar';
+
+  @override
+  String get sheetTitle145 => 'Gelagar Utama';
+
+  @override
+  String get sheetTitle146 => 'Pelat Ketel';
+
+  @override
+  String get sheetTitle147 => 'Turbin';
+
+  @override
+  String get sheetTitle148 => 'Jembatan Angkat';
+
+  @override
+  String get sheetTitle149 => 'Peluit Makan Siang';
+
+  @override
+  String get sheetTitle150 => 'Pintu Air';
+
+  @override
+  String get sheetTitle151 => 'Galangan Kering';
+
+  @override
+  String get sheetTitle152 => 'Potongan Lambung';
+
+  @override
+  String get sheetTitle153 => 'Mercusuar';
+
+  @override
+  String get sheetTitle154 => 'Libur Panjang';
+
+  @override
+  String get sheetTitle155 => 'Observatorium';
+
+  @override
+  String get sheetTitle156 => 'Lokomotif';
+
+  @override
+  String get sheetTitle157 => 'Dipo Lokomotif';
+
+  @override
+  String get sheetTitle158 => 'Menara Jam';
+
+  @override
+  String get sheetTitle159 => 'Polesan Terakhir';
+
+  @override
+  String get sheetTitle160 => 'Peresmian Akbar';
 }

@@ -291,9 +291,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get fiveChapters => 'Пять глав';
-
-  @override
   String get chaptersTitle => 'Главы';
 
   @override
@@ -351,6 +348,22 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get dailySheet => 'ЛИСТ ДНЯ';
+
+  @override
+  String get dailyInviteBody => 'Один лист в день, одинаковый для всех.';
+
+  @override
+  String dailyStreakDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Серия: $days дня',
+      many: 'Серия: $days дней',
+      few: 'Серия: $days дня',
+      one: 'Серия: $days день',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get dailyTitle => 'НАЗВАНИЕ';
@@ -863,6 +876,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get badgeChiefEngineer => 'Главный инженер';
 
   @override
+  String get badgeMasterOfTheShop => 'Мастер цеха';
+
+  @override
   String get badgeCleanWork => 'Чистая работа';
 
   @override
@@ -1269,6 +1285,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get chapterName5 => 'Мастер-строитель';
 
   @override
+  String get chapterName6 => 'Часовой механизм';
+
+  @override
+  String get chapterName7 => 'Зеркальный цех';
+
+  @override
+  String get chapterName8 => 'Большая сборка';
+
+  @override
   String get chapterGoal1 => 'Нажать, выкрутить, снять';
 
   @override
@@ -1282,6 +1307,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get chapterGoal5 => 'Всё сразу, честно';
+
+  @override
+  String get chapterGoal6 => 'Колёса на колёсах';
+
+  @override
+  String get chapterGoal7 => 'Две половины, один план';
+
+  @override
+  String get chapterGoal8 => 'Самые большие листы';
 
   @override
   String get chapterPitch1 =>
@@ -1301,6 +1335,18 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get chapterPitch5 => 'Глубокие стопки, все идеи сразу. Не торопитесь.';
+
+  @override
+  String get chapterPitch6 =>
+      'Круглые пластины, сложенные как шестерни. Листы длиннее, спокойствие то же.';
+
+  @override
+  String get chapterPitch7 =>
+      'Слева то же, что справа. Работайте по одной стороне.';
+
+  @override
+  String get chapterPitch8 =>
+      'Высокие стопки, много пластин. Без спешки: слой за слоем.';
 
   @override
   String chapterNameDrawingSet(String number) {
@@ -1330,6 +1376,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mechanicSupports => 'ОПОРЫ';
+
+  @override
+  String get mechanicRoundStacks => 'КРУГЛЫЕ СТОПКИ';
+
+  @override
+  String get mechanicMirrored => 'СИММЕТРИЯ';
+
+  @override
+  String get mechanicTallStacks => 'ВЫСОКИЕ СТОПКИ';
 
   @override
   String get sheetObjective004 =>
@@ -1364,6 +1419,16 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sheetObjective081 => 'ВСЁ, ЧЕМУ ВЫ НАУЧИЛИСЬ. НЕ ТОРОПИТЕСЬ';
+
+  @override
+  String get sheetObjective101 => 'КОЛЁСА НА КОЛЁСАХ. НАЧНИТЕ С ВЕРХНЕГО';
+
+  @override
+  String get sheetObjective121 =>
+      'СТОРОНЫ ОДИНАКОВЫ. СНАЧАЛА ОДНА, ПОТОМ ДРУГАЯ';
+
+  @override
+  String get sheetObjective141 => 'ВЫСОКАЯ СТОПКА. РАЗБИРАЙТЕ СЛОЙ ЗА СЛОЕМ';
 
   @override
   String get themeNameBlueprint => 'Чистый чертёж';
@@ -1687,4 +1752,184 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sheetTitle100 => 'Подписано';
+
+  @override
+  String get sheetTitle101 => 'Заводная пружина';
+
+  @override
+  String get sheetTitle102 => 'Ведущая шестерня';
+
+  @override
+  String get sheetTitle103 => 'Храповик';
+
+  @override
+  String get sheetTitle104 => 'Тихий ход';
+
+  @override
+  String get sheetTitle105 => 'Зубчатая передача';
+
+  @override
+  String get sheetTitle106 => 'Маховик';
+
+  @override
+  String get sheetTitle107 => 'Паразитная шестерня';
+
+  @override
+  String get sheetTitle108 => 'Баланс';
+
+  @override
+  String get sheetTitle109 => 'Свободный час';
+
+  @override
+  String get sheetTitle110 => 'Анкерный спуск';
+
+  @override
+  String get sheetTitle111 => 'Шарикоподшипник';
+
+  @override
+  String get sheetTitle112 => 'Кулачок';
+
+  @override
+  String get sheetTitle113 => 'Звёздочка';
+
+  @override
+  String get sheetTitle114 => 'Перерыв на чай';
+
+  @override
+  String get sheetTitle115 => 'Сателлиты';
+
+  @override
+  String get sheetTitle116 => 'Циферблат';
+
+  @override
+  String get sheetTitle117 => 'Шкив';
+
+  @override
+  String get sheetTitle118 => 'Коронное колесо';
+
+  @override
+  String get sheetTitle119 => 'Лёгкий завод';
+
+  @override
+  String get sheetTitle120 => 'Большой механизм';
+
+  @override
+  String get sheetTitle121 => 'Осевая линия';
+
+  @override
+  String get sheetTitle122 => 'Лево и право';
+
+  @override
+  String get sheetTitle123 => 'Точная пара';
+
+  @override
+  String get sheetTitle124 => 'Тихая вода';
+
+  @override
+  String get sheetTitle125 => 'Раскрытая книга';
+
+  @override
+  String get sheetTitle126 => 'Балки-близнецы';
+
+  @override
+  String get sheetTitle127 => 'Петля-бабочка';
+
+  @override
+  String get sheetTitle128 => 'Двойные двери';
+
+  @override
+  String get sheetTitle129 => 'Тихое эхо';
+
+  @override
+  String get sheetTitle130 => 'Бревно';
+
+  @override
+  String get sheetTitle131 => 'Ответная часть';
+
+  @override
+  String get sheetTitle132 => 'Разрезной вал';
+
+  @override
+  String get sheetTitle133 => 'Складной метр';
+
+  @override
+  String get sheetTitle134 => 'Короткий день';
+
+  @override
+  String get sheetTitle135 => 'Арка';
+
+  @override
+  String get sheetTitle136 => 'Парные колонны';
+
+  @override
+  String get sheetTitle137 => 'Козлы';
+
+  @override
+  String get sheetTitle138 => 'Отражение';
+
+  @override
+  String get sheetTitle139 => 'Мягкий сгиб';
+
+  @override
+  String get sheetTitle140 => 'Полная симметрия';
+
+  @override
+  String get sheetTitle141 => 'Первый камень';
+
+  @override
+  String get sheetTitle142 => 'Строительные леса';
+
+  @override
+  String get sheetTitle143 => 'Стрела крана';
+
+  @override
+  String get sheetTitle144 => 'Ровная площадка';
+
+  @override
+  String get sheetTitle145 => 'Главная балка';
+
+  @override
+  String get sheetTitle146 => 'Котельный лист';
+
+  @override
+  String get sheetTitle147 => 'Турбина';
+
+  @override
+  String get sheetTitle148 => 'Разводной мост';
+
+  @override
+  String get sheetTitle149 => 'Гудок на обед';
+
+  @override
+  String get sheetTitle150 => 'Ворота шлюза';
+
+  @override
+  String get sheetTitle151 => 'Сухой док';
+
+  @override
+  String get sheetTitle152 => 'Секция корпуса';
+
+  @override
+  String get sheetTitle153 => 'Маяк';
+
+  @override
+  String get sheetTitle154 => 'Длинные выходные';
+
+  @override
+  String get sheetTitle155 => 'Обсерватория';
+
+  @override
+  String get sheetTitle156 => 'Локомотив';
+
+  @override
+  String get sheetTitle157 => 'Паровозное депо';
+
+  @override
+  String get sheetTitle158 => 'Часовая башня';
+
+  @override
+  String get sheetTitle159 => 'Последняя полировка';
+
+  @override
+  String get sheetTitle160 => 'Торжественный пуск';
 }

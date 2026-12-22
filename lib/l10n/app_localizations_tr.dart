@@ -283,9 +283,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get fiveChapters => 'Beş bölüm';
-
-  @override
   String get chaptersTitle => 'Bölümler';
 
   @override
@@ -339,6 +336,20 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get dailySheet => 'GÜNLÜK SAYFA';
+
+  @override
+  String get dailyInviteBody => 'Günde bir sayfa, herkes için aynı.';
+
+  @override
+  String dailyStreakDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days günlük seri',
+      one: '1 günlük seri',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get dailyTitle => 'BAŞLIK';
@@ -838,6 +849,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get badgeChiefEngineer => 'Baş Mühendis';
 
   @override
+  String get badgeMasterOfTheShop => 'Atölye Ustası';
+
+  @override
   String get badgeCleanWork => 'Temiz İş';
 
   @override
@@ -1239,6 +1253,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get chapterName5 => 'Usta Yapıcı';
 
   @override
+  String get chapterName6 => 'Saat Mekanizması';
+
+  @override
+  String get chapterName7 => 'Ayna Atölyesi';
+
+  @override
+  String get chapterName8 => 'Büyük Montaj';
+
+  @override
   String get chapterGoal1 => 'Dokun, sök, kurtar';
 
   @override
@@ -1252,6 +1275,15 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get chapterGoal5 => 'Hepsi bir arada, adil';
+
+  @override
+  String get chapterGoal6 => 'Çark üstüne çark';
+
+  @override
+  String get chapterGoal7 => 'İki yarı, tek plan';
+
+  @override
+  String get chapterGoal8 => 'Şimdiye kadarki en büyük sayfalar';
 
   @override
   String get chapterPitch1 =>
@@ -1271,6 +1303,17 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get chapterPitch5 =>
       'Derin yığınlar, tüm fikirler bir arada. Acele etme.';
+
+  @override
+  String get chapterPitch6 =>
+      'Dişliler gibi dizilmiş yuvarlak plakalar. Daha uzun sayfalar, aynı sakinlik.';
+
+  @override
+  String get chapterPitch7 => 'Sol sağın aynısı. Her seferinde tek tarafı çöz.';
+
+  @override
+  String get chapterPitch8 =>
+      'Yüksek yığınlar, çok sayıda plaka. Acele yok: her seferinde bir katman.';
 
   @override
   String chapterNameDrawingSet(String number) {
@@ -1300,6 +1343,15 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get mechanicSupports => 'DESTEKLER';
+
+  @override
+  String get mechanicRoundStacks => 'YUVARLAK YIĞINLAR';
+
+  @override
+  String get mechanicMirrored => 'SİMETRİ';
+
+  @override
+  String get mechanicTallStacks => 'YÜKSEK YIĞINLAR';
 
   @override
   String get sheetObjective004 =>
@@ -1332,6 +1384,15 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sheetObjective081 => 'ÖĞRENDİĞİN HER ŞEY. ACELE ETME';
+
+  @override
+  String get sheetObjective101 => 'ÇARK ÜSTÜNE ÇARK. EN ÜSTTEN BAŞLA';
+
+  @override
+  String get sheetObjective121 => 'İKİ TARAF AYNI. ÖNCE BİR TARAFI ÇÖZ';
+
+  @override
+  String get sheetObjective141 => 'YÜKSEK BİR YIĞIN. KATMAN KATMAN ÇÖZ';
 
   @override
   String get themeNameBlueprint => 'Temiz Plan';
@@ -1655,4 +1716,184 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sheetTitle100 => 'Onay';
+
+  @override
+  String get sheetTitle101 => 'Ana Yay';
+
+  @override
+  String get sheetTitle102 => 'Pinyon';
+
+  @override
+  String get sheetTitle103 => 'Cırcır';
+
+  @override
+  String get sheetTitle104 => 'Yavaş Tik Tak';
+
+  @override
+  String get sheetTitle105 => 'Dişli Dizisi';
+
+  @override
+  String get sheetTitle106 => 'Volan';
+
+  @override
+  String get sheetTitle107 => 'Avara Dişli';
+
+  @override
+  String get sheetTitle108 => 'Balans Çarkı';
+
+  @override
+  String get sheetTitle109 => 'Boş Saat';
+
+  @override
+  String get sheetTitle110 => 'Eşapman';
+
+  @override
+  String get sheetTitle111 => 'Bilyalı Rulman';
+
+  @override
+  String get sheetTitle112 => 'Kam Çıkıntısı';
+
+  @override
+  String get sheetTitle113 => 'Zincir Dişlisi';
+
+  @override
+  String get sheetTitle114 => 'Çay Molası';
+
+  @override
+  String get sheetTitle115 => 'Planet Dişliler';
+
+  @override
+  String get sheetTitle116 => 'Kadran';
+
+  @override
+  String get sheetTitle117 => 'Makara';
+
+  @override
+  String get sheetTitle118 => 'Taç Çark';
+
+  @override
+  String get sheetTitle119 => 'Hafif Kurma';
+
+  @override
+  String get sheetTitle120 => 'Büyük Mekanizma';
+
+  @override
+  String get sheetTitle121 => 'Eksen Çizgisi';
+
+  @override
+  String get sheetTitle122 => 'Sol ve Sağ';
+
+  @override
+  String get sheetTitle123 => 'Uyumlu Çift';
+
+  @override
+  String get sheetTitle124 => 'Durgun Su';
+
+  @override
+  String get sheetTitle125 => 'Açık Kitap';
+
+  @override
+  String get sheetTitle126 => 'İkiz Kirişler';
+
+  @override
+  String get sheetTitle127 => 'Kelebek Menteşe';
+
+  @override
+  String get sheetTitle128 => 'Çift Kapı';
+
+  @override
+  String get sheetTitle129 => 'Sessiz Yankı';
+
+  @override
+  String get sheetTitle130 => 'Denge Kirişi';
+
+  @override
+  String get sheetTitle131 => 'Karşılık';
+
+  @override
+  String get sheetTitle132 => 'Bölünmüş Mil';
+
+  @override
+  String get sheetTitle133 => 'Katlanır Metre';
+
+  @override
+  String get sheetTitle134 => 'Yarım Gün';
+
+  @override
+  String get sheetTitle135 => 'Kemer';
+
+  @override
+  String get sheetTitle136 => 'Çifte Sütunlar';
+
+  @override
+  String get sheetTitle137 => 'Testere Sehpası';
+
+  @override
+  String get sheetTitle138 => 'Yansıma';
+
+  @override
+  String get sheetTitle139 => 'Yumuşak Kat';
+
+  @override
+  String get sheetTitle140 => 'Tam Simetri';
+
+  @override
+  String get sheetTitle141 => 'İlk Taş';
+
+  @override
+  String get sheetTitle142 => 'İskele';
+
+  @override
+  String get sheetTitle143 => 'Vinç Kolu';
+
+  @override
+  String get sheetTitle144 => 'Düz Zemin';
+
+  @override
+  String get sheetTitle145 => 'Ana Putrel';
+
+  @override
+  String get sheetTitle146 => 'Kazan Sacı';
+
+  @override
+  String get sheetTitle147 => 'Türbin';
+
+  @override
+  String get sheetTitle148 => 'Açılır Köprü';
+
+  @override
+  String get sheetTitle149 => 'Öğle Düdüğü';
+
+  @override
+  String get sheetTitle150 => 'Savak Kapısı';
+
+  @override
+  String get sheetTitle151 => 'Kuru Havuz';
+
+  @override
+  String get sheetTitle152 => 'Gövde Kesiti';
+
+  @override
+  String get sheetTitle153 => 'Deniz Feneri';
+
+  @override
+  String get sheetTitle154 => 'Uzun Hafta Sonu';
+
+  @override
+  String get sheetTitle155 => 'Gözlemevi';
+
+  @override
+  String get sheetTitle156 => 'Lokomotif';
+
+  @override
+  String get sheetTitle157 => 'Lokomotif Garajı';
+
+  @override
+  String get sheetTitle158 => 'Saat Kulesi';
+
+  @override
+  String get sheetTitle159 => 'Son Cila';
+
+  @override
+  String get sheetTitle160 => 'Büyük Açılış';
 }

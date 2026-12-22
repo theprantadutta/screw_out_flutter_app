@@ -279,9 +279,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get fiveChapters => '5개의 챕터';
-
-  @override
   String get chaptersTitle => '챕터';
 
   @override
@@ -333,6 +330,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get dailySheet => '데일리 시트';
+
+  @override
+  String get dailyInviteBody => '하루 한 장, 모두에게 같은 시트.';
+
+  @override
+  String dailyStreakDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days일 연속',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get dailyTitle => '제목';
@@ -819,6 +829,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get badgeChiefEngineer => '수석 엔지니어';
 
   @override
+  String get badgeMasterOfTheShop => '공방의 명장';
+
+  @override
   String get badgeCleanWork => '깔끔한 솜씨';
 
   @override
@@ -1208,6 +1221,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chapterName5 => '마스터 빌더';
 
   @override
+  String get chapterName6 => '시계 장치';
+
+  @override
+  String get chapterName7 => '거울 공방';
+
+  @override
+  String get chapterName8 => '대조립';
+
+  @override
   String get chapterGoal1 => '탭하고, 빼고, 풀어내기';
 
   @override
@@ -1223,6 +1245,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chapterGoal5 => '모든 것을, 공정하게';
 
   @override
+  String get chapterGoal6 => '바퀴 위에 바퀴';
+
+  @override
+  String get chapterGoal7 => '두 개의 반쪽, 하나의 계획';
+
+  @override
+  String get chapterGoal8 => '지금까지 가장 큰 시트';
+
+  @override
   String get chapterPitch1 => '나사를 탭하고, 판을 떨어뜨리세요. 규칙은 그게 전부입니다.';
 
   @override
@@ -1236,6 +1267,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get chapterPitch5 => '깊은 겹침, 모든 아이디어를 한꺼번에. 천천히 하세요.';
+
+  @override
+  String get chapterPitch6 => '톱니바퀴처럼 쌓인 둥근 판. 더 길지만 여전히 느긋하게.';
+
+  @override
+  String get chapterPitch7 => '왼쪽과 오른쪽이 똑같습니다. 한쪽씩 풀어 보세요.';
+
+  @override
+  String get chapterPitch8 => '높은 겹침, 많은 판. 서두르지 말고 한 층씩.';
 
   @override
   String chapterNameDrawingSet(String number) {
@@ -1267,6 +1307,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mechanicSupports => '지지대';
 
   @override
+  String get mechanicRoundStacks => '둥근 겹침';
+
+  @override
+  String get mechanicMirrored => '좌우 대칭';
+
+  @override
+  String get mechanicTallStacks => '높은 겹침';
+
+  @override
   String get sheetObjective004 => '위 판을 들어 올려 아래 나사에 닿으세요';
 
   @override
@@ -1295,6 +1344,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sheetObjective081 => '지금까지 배운 모든 것. 천천히 하세요';
+
+  @override
+  String get sheetObjective101 => '바퀴 위에 바퀴. 맨 위부터 시작하세요';
+
+  @override
+  String get sheetObjective121 => '양쪽이 똑같습니다. 한쪽씩 풀어 보세요';
+
+  @override
+  String get sheetObjective141 => '높은 겹침. 한 층씩 풀어 보세요';
 
   @override
   String get themeNameBlueprint => '깔끔한 설계도';
@@ -1618,4 +1676,184 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sheetTitle100 => '최종 승인';
+
+  @override
+  String get sheetTitle101 => '태엽';
+
+  @override
+  String get sheetTitle102 => '피니언';
+
+  @override
+  String get sheetTitle103 => '래칫';
+
+  @override
+  String get sheetTitle104 => '느린 째깍';
+
+  @override
+  String get sheetTitle105 => '기어 열';
+
+  @override
+  String get sheetTitle106 => '플라이휠';
+
+  @override
+  String get sheetTitle107 => '아이들 기어';
+
+  @override
+  String get sheetTitle108 => '밸런스 휠';
+
+  @override
+  String get sheetTitle109 => '한가한 시간';
+
+  @override
+  String get sheetTitle110 => '탈진기';
+
+  @override
+  String get sheetTitle111 => '볼 베어링';
+
+  @override
+  String get sheetTitle112 => '캠 돌기';
+
+  @override
+  String get sheetTitle113 => '스프로킷';
+
+  @override
+  String get sheetTitle114 => '티타임';
+
+  @override
+  String get sheetTitle115 => '유성 기어';
+
+  @override
+  String get sheetTitle116 => '문자판';
+
+  @override
+  String get sheetTitle117 => '도르래';
+
+  @override
+  String get sheetTitle118 => '크라운 휠';
+
+  @override
+  String get sheetTitle119 => '가볍게 감기';
+
+  @override
+  String get sheetTitle120 => '그랜드 무브먼트';
+
+  @override
+  String get sheetTitle121 => '중심선';
+
+  @override
+  String get sheetTitle122 => '왼쪽과 오른쪽';
+
+  @override
+  String get sheetTitle123 => '맞춤 한 쌍';
+
+  @override
+  String get sheetTitle124 => '잔잔한 물';
+
+  @override
+  String get sheetTitle125 => '펼친 책';
+
+  @override
+  String get sheetTitle126 => '쌍둥이 보';
+
+  @override
+  String get sheetTitle127 => '나비 경첩';
+
+  @override
+  String get sheetTitle128 => '양문';
+
+  @override
+  String get sheetTitle129 => '고요한 메아리';
+
+  @override
+  String get sheetTitle130 => '평균대';
+
+  @override
+  String get sheetTitle131 => '짝꿍 부품';
+
+  @override
+  String get sheetTitle132 => '분할 축';
+
+  @override
+  String get sheetTitle133 => '접이식 자';
+
+  @override
+  String get sheetTitle134 => '반나절';
+
+  @override
+  String get sheetTitle135 => '아치문';
+
+  @override
+  String get sheetTitle136 => '나란한 기둥';
+
+  @override
+  String get sheetTitle137 => '톱질 받침대';
+
+  @override
+  String get sheetTitle138 => '거울상';
+
+  @override
+  String get sheetTitle139 => '부드러운 접기';
+
+  @override
+  String get sheetTitle140 => '완전 대칭';
+
+  @override
+  String get sheetTitle141 => '주춧돌';
+
+  @override
+  String get sheetTitle142 => '비계';
+
+  @override
+  String get sheetTitle143 => '크레인 팔';
+
+  @override
+  String get sheetTitle144 => '평평한 땅';
+
+  @override
+  String get sheetTitle145 => '주 거더';
+
+  @override
+  String get sheetTitle146 => '보일러 판';
+
+  @override
+  String get sheetTitle147 => '터빈';
+
+  @override
+  String get sheetTitle148 => '도개교';
+
+  @override
+  String get sheetTitle149 => '점심 호루라기';
+
+  @override
+  String get sheetTitle150 => '수문';
+
+  @override
+  String get sheetTitle151 => '건식 독';
+
+  @override
+  String get sheetTitle152 => '선체 블록';
+
+  @override
+  String get sheetTitle153 => '등대';
+
+  @override
+  String get sheetTitle154 => '긴 주말';
+
+  @override
+  String get sheetTitle155 => '천문대';
+
+  @override
+  String get sheetTitle156 => '기관차';
+
+  @override
+  String get sheetTitle157 => '기관차고';
+
+  @override
+  String get sheetTitle158 => '시계탑';
+
+  @override
+  String get sheetTitle159 => '마지막 광택';
+
+  @override
+  String get sheetTitle160 => '그랜드 오픈';
 }

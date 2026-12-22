@@ -88,6 +88,7 @@ final List<Badge> kBadges = [
   _clearBadge('sheets_25', 25, Symbols.construction_sharp, (l) => l.badgeJourneyman),
   _clearBadge('sheets_50', 50, Symbols.engineering_sharp, (l) => l.badgeCraftsman),
   _clearBadge('sheets_100', 100, Symbols.workspace_premium_sharp, (l) => l.badgeChiefEngineer),
+  _clearBadge('sheets_160', 160, Symbols.precision_manufacturing_sharp, (l) => l.badgeMasterOfTheShop),
   for (var c = 1; c <= kBundledChapters; c++) _chapterBadge(c),
   Badge(
     id: 'mastered_10',

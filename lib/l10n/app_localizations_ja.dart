@@ -277,9 +277,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get fiveChapters => '5つのチャプター';
-
-  @override
   String get chaptersTitle => 'チャプター';
 
   @override
@@ -331,6 +328,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get dailySheet => 'デイリーシート';
+
+  @override
+  String get dailyInviteBody => '1日1枚、みんな同じシート。';
+
+  @override
+  String dailyStreakDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days日連続',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get dailyTitle => '名称';
@@ -815,6 +825,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get badgeChiefEngineer => '技師長';
 
   @override
+  String get badgeMasterOfTheShop => '工房の匠';
+
+  @override
   String get badgeCleanWork => 'きれいな仕事';
 
   @override
@@ -1205,6 +1218,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chapterName5 => 'マスタービルダー';
 
   @override
+  String get chapterName6 => '時計仕掛け';
+
+  @override
+  String get chapterName7 => 'ミラー工房';
+
+  @override
+  String get chapterName8 => '大組立';
+
+  @override
   String get chapterGoal1 => 'タップして、外して、解放';
 
   @override
@@ -1220,6 +1242,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chapterGoal5 => 'すべてを、公平に';
 
   @override
+  String get chapterGoal6 => '車輪の上に車輪';
+
+  @override
+  String get chapterGoal7 => 'ふたつの半分、ひとつの計画';
+
+  @override
+  String get chapterGoal8 => 'これまでで最大のシート';
+
+  @override
   String get chapterPitch1 => 'ネジをタップ。プレートを落とす。ルールはそれだけ。';
 
   @override
@@ -1233,6 +1264,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get chapterPitch5 => '深い重なり、全アイデアの総仕上げ。じっくりどうぞ。';
+
+  @override
+  String get chapterPitch6 => '歯車のように重なる丸いプレート。長くなっても、のんびりどうぞ。';
+
+  @override
+  String get chapterPitch7 => '左と右は同じ形。片側ずつ進めましょう。';
+
+  @override
+  String get chapterPitch8 => '高い重なり、たくさんのプレート。あせらず1層ずつ。';
 
   @override
   String chapterNameDrawingSet(String number) {
@@ -1264,6 +1304,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mechanicSupports => '支え';
 
   @override
+  String get mechanicRoundStacks => '丸い重なり';
+
+  @override
+  String get mechanicMirrored => '左右対称';
+
+  @override
+  String get mechanicTallStacks => '高い重なり';
+
+  @override
   String get sheetObjective004 => '上のプレートを外して下のネジへ';
 
   @override
@@ -1292,6 +1341,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get sheetObjective081 => '学んだことのすべて。じっくりどうぞ';
+
+  @override
+  String get sheetObjective101 => '車輪の上に車輪。いちばん上から始めよう';
+
+  @override
+  String get sheetObjective121 => '左右は同じ形。片側ずつ進めよう';
+
+  @override
+  String get sheetObjective141 => '高い重なり。1層ずつ外そう';
 
   @override
   String get themeNameBlueprint => 'クリーン設計図';
@@ -1615,4 +1673,184 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get sheetTitle100 => '承認サイン';
+
+  @override
+  String get sheetTitle101 => 'ぜんまい';
+
+  @override
+  String get sheetTitle102 => 'ピニオン';
+
+  @override
+  String get sheetTitle103 => 'ラチェット';
+
+  @override
+  String get sheetTitle104 => 'ゆっくりチクタク';
+
+  @override
+  String get sheetTitle105 => '歯車列';
+
+  @override
+  String get sheetTitle106 => 'はずみ車';
+
+  @override
+  String get sheetTitle107 => '遊び歯車';
+
+  @override
+  String get sheetTitle108 => 'てんぷ';
+
+  @override
+  String get sheetTitle109 => 'ひまな時間';
+
+  @override
+  String get sheetTitle110 => '脱進機';
+
+  @override
+  String get sheetTitle111 => '玉軸受';
+
+  @override
+  String get sheetTitle112 => 'カム山';
+
+  @override
+  String get sheetTitle113 => 'スプロケット';
+
+  @override
+  String get sheetTitle114 => 'お茶の時間';
+
+  @override
+  String get sheetTitle115 => '遊星歯車';
+
+  @override
+  String get sheetTitle116 => '文字盤';
+
+  @override
+  String get sheetTitle117 => '滑車';
+
+  @override
+  String get sheetTitle118 => '丸穴車';
+
+  @override
+  String get sheetTitle119 => 'かるく巻いて';
+
+  @override
+  String get sheetTitle120 => 'グランドムーブメント';
+
+  @override
+  String get sheetTitle121 => '中心線';
+
+  @override
+  String get sheetTitle122 => '左と右';
+
+  @override
+  String get sheetTitle123 => 'おそろい';
+
+  @override
+  String get sheetTitle124 => '静かな水面';
+
+  @override
+  String get sheetTitle125 => '見開き';
+
+  @override
+  String get sheetTitle126 => '双子の梁';
+
+  @override
+  String get sheetTitle127 => '蝶番';
+
+  @override
+  String get sheetTitle128 => '両開き扉';
+
+  @override
+  String get sheetTitle129 => '静かなこだま';
+
+  @override
+  String get sheetTitle130 => '平均台';
+
+  @override
+  String get sheetTitle131 => '片割れ';
+
+  @override
+  String get sheetTitle132 => '割り軸';
+
+  @override
+  String get sheetTitle133 => '折尺';
+
+  @override
+  String get sheetTitle134 => '半休';
+
+  @override
+  String get sheetTitle135 => 'アーチ門';
+
+  @override
+  String get sheetTitle136 => '並び柱';
+
+  @override
+  String get sheetTitle137 => '木びき台';
+
+  @override
+  String get sheetTitle138 => '鏡映し';
+
+  @override
+  String get sheetTitle139 => 'やさしい折り目';
+
+  @override
+  String get sheetTitle140 => '完全対称';
+
+  @override
+  String get sheetTitle141 => '礎石';
+
+  @override
+  String get sheetTitle142 => '足場';
+
+  @override
+  String get sheetTitle143 => 'クレーンの腕';
+
+  @override
+  String get sheetTitle144 => '平らな地面';
+
+  @override
+  String get sheetTitle145 => '大桁';
+
+  @override
+  String get sheetTitle146 => 'ボイラー板';
+
+  @override
+  String get sheetTitle147 => 'タービン';
+
+  @override
+  String get sheetTitle148 => '跳ね橋';
+
+  @override
+  String get sheetTitle149 => '昼の汽笛';
+
+  @override
+  String get sheetTitle150 => '水門';
+
+  @override
+  String get sheetTitle151 => '乾ドック';
+
+  @override
+  String get sheetTitle152 => '船体ブロック';
+
+  @override
+  String get sheetTitle153 => '灯台';
+
+  @override
+  String get sheetTitle154 => '長い週末';
+
+  @override
+  String get sheetTitle155 => '天文台';
+
+  @override
+  String get sheetTitle156 => '機関車';
+
+  @override
+  String get sheetTitle157 => '扇形車庫';
+
+  @override
+  String get sheetTitle158 => '時計塔';
+
+  @override
+  String get sheetTitle159 => '最後の磨き';
+
+  @override
+  String get sheetTitle160 => 'グランドオープン';
 }

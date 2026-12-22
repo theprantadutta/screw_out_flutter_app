@@ -71,6 +71,24 @@ machine did not record them.
       dailies played), plus a toast the moment one is earned. Entry from the
       campaign screen. No server needed (all derived from synced data).
 
+## 8. More sheets
+
+- [x] Chapters 6 to 8 (sheets 101 to 160), bundled and offline: Clockwork
+      (round plates), Mirror Works (symmetric sheets), Grand Assembly (the
+      biggest). Longer rather than meaner; screws sit at least 36 units apart so
+      every visible head can be tapped cleanly on a 360 dp phone.
+- [x] DWG 004 and 005: the covered screw now peeks out from under its plate,
+      so it is clear why the plate below does not fall.
+- [ ] API: `LevelPackRules.BundledChapters` 5 to 8, before any chapter 9 pack.
+- [ ] Store listings still say 100 sheets.
+
+## 9. A clearer daily sheet
+
+- [x] Home shows today's sheet by title with the date, the streak or the
+      reward (a full row on tall screens, a wider button on short ones).
+- [x] After a new campaign sheet, from sheet 10 on, the result card points at
+      today's daily once a day. Never a popup, never during play.
+
 ## Later
 
 - Sheet timer: an idle app left open on a sheet keeps counting (a tablet on

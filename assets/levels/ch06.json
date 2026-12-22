@@ -1,0 +1,5528 @@
+{
+ "chapter": 6,
+ "name": "Clockwork",
+ "goal": "Wheels upon wheels",
+ "newMechanic": "ROUND STACKS",
+ "version": 1,
+ "levels": [
+  {
+   "id": 101,
+   "code": "DWG 101",
+   "chapter": 6,
+   "title": "Mainspring",
+   "trayCapacity": 4,
+   "mechanics": [
+    "round_stack",
+    "circle_panel",
+    "multi_layer"
+   ],
+   "objective": "→ WHEELS UPON WHEELS. START WITH THE TOP ONE",
+   "difficulty": 6,
+   "panels": [
+    {
+     "id": "P0",
+     "shape": "rect",
+     "x": 50,
+     "y": 162,
+     "w": 200,
+     "h": 112,
+     "r": 28,
+     "depth": 0,
+     "pattern": 0,
+     "label": "PL-01"
+    },
+    {
+     "id": "P1",
+     "shape": "circle",
+     "x": 84,
+     "y": 98,
+     "d": 132,
+     "depth": 1,
+     "pattern": 1,
+     "label": "PL-02"
+    },
+    {
+     "id": "P2",
+     "shape": "circle",
+     "x": 12,
+     "y": 122,
+     "d": 108,
+     "depth": 2,
+     "pattern": 2,
+     "label": "PL-03"
+    },
+    {
+     "id": "P3",
+     "shape": "circle",
+     "x": 180,
+     "y": 122,
+     "d": 108,
+     "depth": 2,
+     "pattern": 3,
+     "label": "PL-04"
+    },
+    {
+     "id": "P4",
+     "shape": "circle",
+     "x": 176,
+     "y": 146,
+     "d": 104,
+     "depth": 3,
+     "pattern": 0,
+     "label": "PL-05"
+    },
+    {
+     "id": "P5",
+     "shape": "circle",
+     "x": 20,
+     "y": 146,
+     "d": 104,
+     "depth": 3,
+     "pattern": 1,
+     "label": "PL-06"
+    },
+    {
+     "id": "P6",
+     "shape": "circle",
+     "x": 192,
+     "y": 30,
+     "d": 84,
+     "depth": 4,
+     "pattern": 2,
+     "label": "PL-07"
+    },
+    {
+     "id": "P7",
+     "shape": "circle",
+     "x": 24,
+     "y": 30,
+     "d": 84,
+     "depth": 4,
+     "pattern": 3,
+     "label": "PL-08"
+    },
+    {
+     "id": "P8",
+     "shape": "circle",
+     "x": 118,
+     "y": 110,
+     "d": 64,
+     "depth": 5,
+     "pattern": 0,
+     "label": "PL-09"
+    },
+    {
+     "id": "P9",
+     "shape": "circle",
+     "x": 114,
+     "y": 182,
+     "d": 72,
+     "depth": 5,
+     "pattern": 1,
+     "label": "PL-10"
+    },
+    {
+     "id": "P10",
+     "shape": "circle",
+     "x": 68,
+     "y": 26,
+     "d": 64,
+     "depth": 5,
+     "pattern": 2,
+     "label": "PL-11"
+    },
+    {
+     "id": "P11",
+     "shape": "circle",
+     "x": 168,
+     "y": 26,
+     "d": 64,
+     "depth": 5,
+     "pattern": 3,
+     "label": "PL-12"
+    }
+   ],
+   "screws": [
+    {
+     "id": "P0-0",
+     "panel": "P0",
+     "x": 74,
+     "y": 250
+    },
+    {
+     "id": "P0-1",
+     "panel": "P0",
+     "x": 226,
+     "y": 250
+    },
+    {
+     "id": "P1-0",
+     "panel": "P1",
+     "x": 104,
+     "y": 164
+    },
+    {
+     "id": "P1-1",
+     "panel": "P1",
+     "x": 196,
+     "y": 164
+    },
+    {
+     "id": "P2-0",
+     "panel": "P2",
+     "x": 66,
+     "y": 156
+    },
+    {
+     "id": "P2-1",
+     "panel": "P2",
+     "x": 32,
+     "y": 176
+    },
+    {
+     "id": "P2-2",
+     "panel": "P2",
+     "x": 66,
+     "y": 210
+    },
+    {
+     "id": "P3-0",
+     "panel": "P3",
+     "x": 234,
+     "y": 156
+    },
+    {
+     "id": "P3-1",
+     "panel": "P3",
+     "x": 268,
+     "y": 176
+    },
+    {
+     "id": "P3-2",
+     "panel": "P3",
+     "x": 234,
+     "y": 210
+    },
+    {
+     "id": "P4-0",
+     "panel": "P4",
+     "x": 190,
+     "y": 200
+    },
+    {
+     "id": "P5-0",
+     "panel": "P5",
+     "x": 110,
+     "y": 200
+    },
+    {
+     "id": "P6-0",
+     "panel": "P6",
+     "x": 234,
+     "y": 72
+    },
+    {
+     "id": "P7-0",
+     "panel": "P7",
+     "x": 66,
+     "y": 72
+    },
+    {
+     "id": "P8-0",
+     "panel": "P8",
+     "x": 150,
+     "y": 142
+    },
+    {
+     "id": "P9-0",
+     "panel": "P9",
+     "x": 150,
+     "y": 218
+    },
+    {
+     "id": "P10-0",
+     "panel": "P10",
+     "x": 100,
+     "y": 58
+    },
+    {
+     "id": "P11-0",
+     "panel": "P11",
+     "x": 200,
+     "y": 58
+    }
+   ],
+   "solution": [
+    "P10-0",
+    "P11-0",
+    "P6-0",
+    "P7-0",
+    "P8-0",
+    "P9-0",
+    "P4-0",
+    "P0-1",
+    "P3-0",
+    "P3-1",
+    "P3-2",
+    "P1-1",
+    "P5-0",
+    "P0-0",
+    "P2-0",
+    "P2-1",
+    "P2-2",
+    "P1-0"
+   ]
+  },
+  {
+   "id": 102,
+   "code": "DWG 102",
+   "chapter": 6,
+   "title": "Pinion",
+   "trayCapacity": 5,
+   "mechanics": [
+    "round_stack",
+    "circle_panel",
+    "multi_layer"
+   ],
+   "difficulty": 7,
+   "panels": [
+    {
+     "id": "P0",
+     "shape": "rect",
+     "x": 74,
+     "y": 20,
+     "w": 152,
+     "h": 224,
+     "r": 28,
+     "depth": 0,
+     "pattern": 0,
+     "label": "PL-01"
+    },
+    {
+     "id": "P1",
+     "shape": "circle",
+     "x": 104,
+     "y": 168,
+     "d": 92,
+     "depth": 1,
+     "pattern": 1,
+     "label": "PL-02"
+    },
+    {
+     "id": "P2",
+     "shape": "circle",
+     "x": 56,
+     "y": 24,
+     "d": 84,
+     "depth": 1,
+     "pattern": 2,
+     "label": "PL-03"
+    },
+    {
+     "id": "P3",
+     "shape": "circle",
+     "x": 160,
+     "y": 24,
+     "d": 84,
+     "depth": 1,
+     "pattern": 3,
+     "label": "PL-04"
+    },
+    {
+     "id": "P4",
+     "shape": "rect",
+     "x": 116,
+     "y": 56,
+     "w": 68,
+     "h": 220,
+     "r": 18,
+     "depth": 2,
+     "pattern": 0,
+     "label": "PL-05"
+    },
+    {
+     "id": "P5",
+     "shape": "circle",
+     "x": 24,
+     "y": 192,
+     "d": 84,
+     "depth": 2,
+     "pattern": 1,
+     "label": "PL-06"
+    },
+    {
+     "id": "P6",
+     "shape": "circle",
+     "x": 192,
+     "y": 192,
+     "d": 84,
+     "depth": 2,
+     "pattern": 2,
+     "label": "PL-07"
+    },
+    {
+     "id": "P7",
+     "shape": "circle",
+     "x": 48,
+     "y": 188,
+     "d": 92,
+     "depth": 3,
+     "pattern": 3,
+     "label": "PL-08"
+    },
+    {
+     "id": "P8",
+     "shape": "circle",
+     "x": 160,
+     "y": 188,
+     "d": 92,
+     "depth": 3,
+     "pattern": 0,
+     "label": "PL-09"
+    },
+    {
+     "id": "P9",
+     "shape": "circle",
+     "x": 160,
+     "y": 84,
+     "d": 72,
+     "depth": 4,
+     "pattern": 1,
+     "label": "PL-10"
+    },
+    {
+     "id": "P10",
+     "shape": "circle",
+     "x": 68,
+     "y": 84,
+     "d": 72,
+     "depth": 4,
+     "pattern": 2,
+     "label": "PL-11"
+    }
+   ],
+   "screws": [
+    {
+     "id": "P0-0",
+     "panel": "P0",
+     "x": 98,
+     "y": 95
+    },
+    {
+     "id": "P0-1",
+     "panel": "P0",
+     "x": 202,
+     "y": 95
+    },
+    {
+     "id": "P1-0",
+     "panel": "P1",
+     "x": 124,
+     "y": 214
+    },
+    {
+     "id": "P1-1",
+     "panel": "P1",
+     "x": 176,
+     "y": 214
+    },
+    {
+     "id": "P2-0",
+     "panel": "P2",
+     "x": 120,
+     "y": 58
+    },
+    {
+     "id": "P2-1",
+     "panel": "P2",
+     "x": 70,
+     "y": 68
+    },
+    {
+     "id": "P3-0",
+     "panel": "P3",
+     "x": 180,
+     "y": 58
+    },
+    {
+     "id": "P3-1",
+     "panel": "P3",
+     "x": 230,
+     "y": 68
+    },
+    {
+     "id": "P4-0",
+     "panel": "P4",
+     "x": 130,
+     "y": 120
+    },
+    {
+     "id": "P4-1",
+     "panel": "P4",
+     "x": 170,
+     "y": 120
+    },
+    {
+     "id": "P4-2",
+     "panel": "P4",
+     "x": 130,
+     "y": 260
+    },
+    {
+     "id": "P4-3",
+     "panel": "P4",
+     "x": 170,
+     "y": 260
+    },
+    {
+     "id": "P5-0",
+     "panel": "P5",
+     "x": 66,
+     "y": 234
+    },
+    {
+     "id": "P6-0",
+     "panel": "P6",
+     "x": 234,
+     "y": 234
+    },
+    {
+     "id": "P7-0",
+     "panel": "P7",
+     "x": 94,
+     "y": 260
+    },
+    {
+     "id": "P8-0",
+     "panel": "P8",
+     "x": 206,
+     "y": 260
+    },
+    {
+     "id": "P9-0",
+     "panel": "P9",
+     "x": 214,
+     "y": 138
+    },
+    {
+     "id": "P10-0",
+     "panel": "P10",
+     "x": 86,
+     "y": 138
+    }
+   ],
+   "solution": [
+    "P10-0",
+    "P2-1",
+    "P4-0",
+    "P7-0",
+    "P4-2",
+    "P5-0",
+    "P8-0",
+    "P4-3",
+    "P6-0",
+    "P9-0",
+    "P4-1",
+    "P1-0",
+    "P1-1",
+    "P2-0",
+    "P0-0",
+    "P3-0",
+    "P3-1",
+    "P0-1"
+   ]
+  },
+  {
+   "id": 103,
+   "code": "DWG 103",
+   "chapter": 6,
+   "title": "Ratchet",
+   "trayCapacity": 4,
+   "mechanics": [
+    "round_stack",
+    "circle_panel",
+    "multi_layer"
+   ],
+   "difficulty": 7,
+   "panels": [
+    {
+     "id": "P0",
+     "shape": "rect",
+     "x": 40,
+     "y": 36,
+     "w": 100,
+     "h": 220,
+     "r": 28,
+     "depth": 0,
+     "pattern": 0,
+     "label": "PL-01"
+    },
+    {
+     "id": "P1",
+     "shape": "rect",
+     "x": 160,
+     "y": 36,
+     "w": 100,
+     "h": 220,
+     "r": 28,
+     "depth": 0,
+     "pattern": 1,
+     "label": "PL-02"
+    },
+    {
+     "id": "P2",
+     "shape": "rect",
+     "x": 80,
+     "y": 20,
+     "w": 140,
+     "h": 212,
+     "r": 18,
+     "depth": 1,
+     "pattern": 2,
+     "label": "PL-03"
+    },
+    {
+     "id": "P3",
+     "shape": "circle",
+     "x": 20,
+     "y": 92,
+     "d": 108,
+     "depth": 2,
+     "pattern": 3,
+     "label": "PL-04"
+    },
+    {
+     "id": "P4",
+     "shape": "circle",
+     "x": 172,
+     "y": 92,
+     "d": 108,
+     "depth": 2,
+     "pattern": 0,
+     "label": "PL-05"
+    },
+    {
+     "id": "P5",
+     "shape": "circle",
+     "x": 110,
+     "y": 200,
+     "d": 80,
+     "depth": 3,
+     "pattern": 1,
+     "label": "PL-06"
+    },
+    {
+     "id": "P6",
+     "shape": "circle",
+     "x": 48,
+     "y": 36,
+     "d": 72,
+     "depth": 3,
+     "pattern": 2,
+     "label": "PL-07"
+    },
+    {
+     "id": "P7",
+     "shape": "circle",
+     "x": 180,
+     "y": 36,
+     "d": 72,
+     "depth": 3,
+     "pattern": 3,
+     "label": "PL-08"
+    },
+    {
+     "id": "P8",
+     "shape": "rect",
+     "x": 232,
+     "y": 68,
+     "w": 40,
+     "h": 180,
+     "r": 18,
+     "depth": 4,
+     "pattern": 0,
+     "label": "PL-09"
+    },
+    {
+     "id": "P9",
+     "shape": "rect",
+     "x": 28,
+     "y": 68,
+     "w": 40,
+     "h": 180,
+     "r": 18,
+     "depth": 4,
+     "pattern": 1,
+     "label": "PL-10"
+    }
+   ],
+   "screws": [
+    {
+     "id": "P0-0",
+     "panel": "P0",
+     "x": 90,
+     "y": 109
+    },
+    {
+     "id": "P0-1",
+     "panel": "P0",
+     "x": 116,
+     "y": 146
+    },
+    {
+     "id": "P0-2",
+     "panel": "P0",
+     "x": 116,
+     "y": 183
+    },
+    {
+     "id": "P1-0",
+     "panel": "P1",
+     "x": 210,
+     "y": 109
+    },
+    {
+     "id": "P1-1",
+     "panel": "P1",
+     "x": 184,
+     "y": 146
+    },
+    {
+     "id": "P1-2",
+     "panel": "P1",
+     "x": 184,
+     "y": 183
+    },
+    {
+     "id": "P2-0",
+     "panel": "P2",
+     "x": 150,
+     "y": 161
+    },
+    {
+     "id": "P2-1",
+     "panel": "P2",
+     "x": 150,
+     "y": 208
+    },
+    {
+     "id": "P3-0",
+     "panel": "P3",
+     "x": 40,
+     "y": 146
+    },
+    {
+     "id": "P3-1",
+     "panel": "P3",
+     "x": 74,
+     "y": 180
+    },
+    {
+     "id": "P4-0",
+     "panel": "P4",
+     "x": 260,
+     "y": 146
+    },
+    {
+     "id": "P4-1",
+     "panel": "P4",
+     "x": 226,
+     "y": 180
+    },
+    {
+     "id": "P5-0",
+     "panel": "P5",
+     "x": 124,
+     "y": 234
+    },
+    {
+     "id": "P5-1",
+     "panel": "P5",
+     "x": 176,
+     "y": 234
+    },
+    {
+     "id": "P6-0",
+     "panel": "P6",
+     "x": 102,
+     "y": 70
+    },
+    {
+     "id": "P6-1",
+     "panel": "P6",
+     "x": 62,
+     "y": 80
+    },
+    {
+     "id": "P7-0",
+     "panel": "P7",
+     "x": 198,
+     "y": 70
+    },
+    {
+     "id": "P7-1",
+     "panel": "P7",
+     "x": 238,
+     "y": 80
+    },
+    {
+     "id": "P8-0",
+     "panel": "P8",
+     "x": 252,
+     "y": 228
+    },
+    {
+     "id": "P9-0",
+     "panel": "P9",
+     "x": 48,
+     "y": 228
+    }
+   ],
+   "solution": [
+    "P2-0",
+    "P5-0",
+    "P5-1",
+    "P2-1",
+    "P6-0",
+    "P7-0",
+    "P8-0",
+    "P4-0",
+    "P4-1",
+    "P1-1",
+    "P7-1",
+    "P1-0",
+    "P1-2",
+    "P9-0",
+    "P3-0",
+    "P3-1",
+    "P0-1",
+    "P0-2",
+    "P6-1",
+    "P0-0"
+   ]
+  },
+  {
+   "id": 104,
+   "code": "DWG 104",
+   "chapter": 6,
+   "title": "Slow Tick",
+   "trayCapacity": 4,
+   "mechanics": [
+    "round_stack",
+    "circle_panel",
+    "multi_layer"
+   ],
+   "difficulty": 3,
+   "panels": [
+    {
+     "id": "P0",
+     "shape": "rect",
+     "x": 40,
+     "y": 60,
+     "w": 220,
+     "h": 80,
+     "r": 28,
+     "depth": 0,
+     "pattern": 0,
+     "label": "PL-01"
+    },
+    {
+     "id": "P1",
+     "shape": "rect",
+     "x": 52,
+     "y": 156,
+     "w": 196,
+     "h": 64,
+     "r": 28,
+     "depth": 0,
+     "pattern": 1,
+     "label": "PL-02"
+    },
+    {
+     "id": "P2",
+     "shape": "circle",
+     "x": 168,
+     "y": 64,
+     "d": 76,
+     "depth": 1,
+     "pattern": 2,
+     "label": "PL-03"
+    },
+    {
+     "id": "P3",
+     "shape": "circle",
+     "x": 56,
+     "y": 64,
+     "d": 76,
+     "depth": 1,
+     "pattern": 3,
+     "label": "PL-04"
+    },
+    {
+     "id": "P4",
+     "shape": "circle",
+     "x": 114,
+     "y": 92,
+     "d": 72,
+     "depth": 2,
+     "pattern": 0,
+     "label": "PL-05"
+    },
+    {
+     "id": "P5",
+     "shape": "circle",
+     "x": 68,
+     "y": 172,
+     "d": 68,
+     "depth": 2,
+     "pattern": 1,
+     "label": "PL-06"
+    },
+    {
+     "id": "P6",
+     "shape": "circle",
+     "x": 164,
+     "y": 172,
+     "d": 68,
+     "depth": 2,
+     "pattern": 2,
+     "label": "PL-07"
+    },
+    {
+     "id": "P7",
+     "shape": "rect",
+     "x": 74,
+     "y": 144,
+     "w": 152,
+     "h": 52,
+     "r": 18,
+     "depth": 3,
+     "pattern": 3,
+     "label": "PL-08"
+    },
+    {
+     "id": "P8",
+     "shape": "circle",
+     "x": 32,
+     "y": 68,
+     "d": 68,
+     "depth": 3,
+     "pattern": 0,
+     "label": "PL-09"
+    },
+    {
+     "id": "P9",
+     "shape": "circle",
+     "x": 200,
+     "y": 68,
+     "d": 68,
+     "depth": 3,
+     "pattern": 1,
+     "label": "PL-10"
+    }
+   ],
+   "screws": [
+    {
+     "id": "P0-0",
+     "panel": "P0",
+     "x": 64,
+     "y": 84
+    },
+    {
+     "id": "P0-1",
+     "panel": "P0",
+     "x": 236,
+     "y": 84
+    },
+    {
+     "id": "P0-2",
+     "panel": "P0",
+     "x": 150,
+     "y": 100
+    },
+    {
+     "id": "P1-0",
+     "panel": "P1",
+     "x": 117,
+     "y": 180
+    },
+    {
+     "id": "P1-1",
+     "panel": "P1",
+     "x": 183,
+     "y": 180
+    },
+    {
+     "id": "P2-0",
+     "panel": "P2",
+     "x": 202,
+     "y": 98
+    },
+    {
+     "id": "P3-0",
+     "panel": "P3",
+     "x": 98,
+     "y": 98
+    },
+    {
+     "id": "P4-0",
+     "panel": "P4",
+     "x": 128,
+     "y": 136
+    },
+    {
+     "id": "P4-1",
+     "panel": "P4",
+     "x": 172,
+     "y": 136
+    },
+    {
+     "id": "P5-0",
+     "panel": "P5",
+     "x": 102,
+     "y": 226
+    },
+    {
+     "id": "P6-0",
+     "panel": "P6",
+     "x": 198,
+     "y": 226
+    },
+    {
+     "id": "P7-0",
+     "panel": "P7",
+     "x": 88,
+     "y": 158
+    },
+    {
+     "id": "P7-1",
+     "panel": "P7",
+     "x": 212,
+     "y": 158
+    },
+    {
+     "id": "P8-0",
+     "panel": "P8",
+     "x": 66,
+     "y": 122
+    },
+    {
+     "id": "P9-0",
+     "panel": "P9",
+     "x": 234,
+     "y": 122
+    }
+   ],
+   "solution": [
+    "P5-0",
+    "P6-0",
+    "P7-0",
+    "P7-1",
+    "P1-0",
+    "P1-1",
+    "P4-0",
+    "P4-1",
+    "P0-2",
+    "P8-0",
+    "P3-0",
+    "P0-0",
+    "P9-0",
+    "P2-0",
+    "P0-1"
+   ]
+  },
+  {
+   "id": 105,
+   "code": "DWG 105",
+   "chapter": 6,
+   "title": "Gear Train",
+   "trayCapacity": 3,
+   "mechanics": [
+    "round_stack",
+    "circle_panel",
+    "multi_layer"
+   ],
+   "difficulty": 8,
+   "panels": [
+    {
+     "id": "P0",
+     "shape": "rect",
+     "x": 44,
+     "y": 86,
+     "w": 212,
+     "h": 156,
+     "r": 28,
+     "depth": 0,
+     "pattern": 0,
+     "label": "PL-01"
+    },
+    {
+     "id": "P1",
+     "shape": "circle",
+     "x": 88,
+     "y": 50,
+     "d": 124,
+     "depth": 1,
+     "pattern": 1,
+     "label": "PL-02"
+    },
+    {
+     "id": "P2",
+     "shape": "circle",
+     "x": 188,
+     "y": 198,
+     "d": 88,
+     "depth": 1,
+     "pattern": 2,
+     "label": "PL-03"
+    },
+    {
+     "id": "P3",
+     "shape": "circle",
+     "x": 24,
+     "y": 198,
+     "d": 88,
+     "depth": 1,
+     "pattern": 3,
+     "label": "PL-04"
+    },
+    {
+     "id": "P4",
+     "shape": "circle",
+     "x": 88,
+     "y": 138,
+     "d": 124,
+     "depth": 2,
+     "pattern": 0,
+     "label": "PL-05"
+    },
+    {
+     "id": "P5",
+     "shape": "rect",
+     "x": 62,
+     "y": 158,
+     "w": 176,
+     "h": 56,
+     "r": 18,
+     "depth": 3,
+     "pattern": 1,
+     "label": "PL-06"
+    },
+    {
+     "id": "P6",
+     "shape": "circle",
+     "x": 160,
+     "y": 14,
+     "d": 72,
+     "depth": 3,
+     "pattern": 2,
+     "label": "PL-07"
+    },
+    {
+     "id": "P7",
+     "shape": "circle",
+     "x": 68,
+     "y": 14,
+     "d": 72,
+     "depth": 3,
+     "pattern": 3,
+     "label": "PL-08"
+    },
+    {
+     "id": "P8",
+     "shape": "circle",
+     "x": 16,
+     "y": 198,
+     "d": 76,
+     "depth": 4,
+     "pattern": 0,
+     "label": "PL-09"
+    },
+    {
+     "id": "P9",
+     "shape": "circle",
+     "x": 208,
+     "y": 198,
+     "d": 76,
+     "depth": 4,
+     "pattern": 1,
+     "label": "PL-10"
+    },
+    {
+     "id": "P10",
+     "shape": "circle",
+     "x": 64,
+     "y": 94,
+     "d": 68,
+     "depth": 5,
+     "pattern": 2,
+     "label": "PL-11"
+    },
+    {
+     "id": "P11",
+     "shape": "circle",
+     "x": 168,
+     "y": 94,
+     "d": 68,
+     "depth": 5,
+     "pattern": 3,
+     "label": "PL-12"
+    }
+   ],
+   "screws": [
+    {
+     "id": "P0-0",
+     "panel": "P0",
+     "x": 115,
+     "y": 164
+    },
+    {
+     "id": "P0-1",
+     "panel": "P0",
+     "x": 185,
+     "y": 164
+    },
+    {
+     "id": "P1-0",
+     "panel": "P1",
+     "x": 108,
+     "y": 112
+    },
+    {
+     "id": "P1-1",
+     "panel": "P1",
+     "x": 192,
+     "y": 112
+    },
+    {
+     "id": "P1-2",
+     "panel": "P1",
+     "x": 150,
+     "y": 154
+    },
+    {
+     "id": "P2-0",
+     "panel": "P2",
+     "x": 232,
+     "y": 242
+    },
+    {
+     "id": "P3-0",
+     "panel": "P3",
+     "x": 68,
+     "y": 242
+    },
+    {
+     "id": "P4-0",
+     "panel": "P4",
+     "x": 108,
+     "y": 200
+    },
+    {
+     "id": "P4-1",
+     "panel": "P4",
+     "x": 192,
+     "y": 200
+    },
+    {
+     "id": "P4-2",
+     "panel": "P4",
+     "x": 150,
+     "y": 242
+    },
+    {
+     "id": "P5-0",
+     "panel": "P5",
+     "x": 76,
+     "y": 182
+    },
+    {
+     "id": "P5-1",
+     "panel": "P5",
+     "x": 224,
+     "y": 182
+    },
+    {
+     "id": "P5-2",
+     "panel": "P5",
+     "x": 150,
+     "y": 190
+    },
+    {
+     "id": "P6-0",
+     "panel": "P6",
+     "x": 196,
+     "y": 50
+    },
+    {
+     "id": "P7-0",
+     "panel": "P7",
+     "x": 104,
+     "y": 50
+    },
+    {
+     "id": "P8-0",
+     "panel": "P8",
+     "x": 30,
+     "y": 242
+    },
+    {
+     "id": "P9-0",
+     "panel": "P9",
+     "x": 270,
+     "y": 242
+    },
+    {
+     "id": "P10-0",
+     "panel": "P10",
+     "x": 78,
+     "y": 138
+    },
+    {
+     "id": "P11-0",
+     "panel": "P11",
+     "x": 222,
+     "y": 138
+    }
+   ],
+   "solution": [
+    "P10-0",
+    "P11-0",
+    "P5-0",
+    "P5-1",
+    "P5-2",
+    "P4-0",
+    "P4-1",
+    "P4-2",
+    "P1-0",
+    "P1-1",
+    "P1-2",
+    "P0-0",
+    "P0-1",
+    "P6-0",
+    "P7-0",
+    "P8-0",
+    "P3-0",
+    "P9-0",
+    "P2-0"
+   ]
+  },
+  {
+   "id": 106,
+   "code": "DWG 106",
+   "chapter": 6,
+   "title": "Flywheel",
+   "trayCapacity": 5,
+   "mechanics": [
+    "round_stack",
+    "circle_panel",
+    "multi_layer"
+   ],
+   "difficulty": 4,
+   "panels": [
+    {
+     "id": "P0",
+     "shape": "rect",
+     "x": 28,
+     "y": 98,
+     "w": 244,
+     "h": 40,
+     "r": 20,
+     "depth": 0,
+     "pattern": 0,
+     "label": "PL-01"
+    },
+    {
+     "id": "P1",
+     "shape": "rect",
+     "x": 58,
+     "y": 182,
+     "w": 184,
+     "h": 80,
+     "r": 28,
+     "depth": 0,
+     "pattern": 1,
+     "label": "PL-02"
+    },
+    {
+     "id": "P2",
+     "shape": "rect",
+     "x": 48,
+     "y": 18,
+     "w": 204,
+     "h": 64,
+     "r": 28,
+     "depth": 0,
+     "pattern": 2,
+     "label": "PL-03"
+    },
+    {
+     "id": "P3",
+     "shape": "circle",
+     "x": 96,
+     "y": 162,
+     "d": 108,
+     "depth": 1,
+     "pattern": 3,
+     "label": "PL-04"
+    },
+    {
+     "id": "P4",
+     "shape": "circle",
+     "x": 24,
+     "y": 34,
+     "d": 120,
+     "depth": 1,
+     "pattern": 0,
+     "label": "PL-05"
+    },
+    {
+     "id": "P5",
+     "shape": "circle",
+     "x": 156,
+     "y": 34,
+     "d": 120,
+     "depth": 1,
+     "pattern": 1,
+     "label": "PL-06"
+    },
+    {
+     "id": "P6",
+     "shape": "circle",
+     "x": 40,
+     "y": 114,
+     "d": 76,
+     "depth": 2,
+     "pattern": 2,
+     "label": "PL-07"
+    },
+    {
+     "id": "P7",
+     "shape": "circle",
+     "x": 184,
+     "y": 114,
+     "d": 76,
+     "depth": 2,
+     "pattern": 3,
+     "label": "PL-08"
+    },
+    {
+     "id": "P8",
+     "shape": "circle",
+     "x": 60,
+     "y": 198,
+     "d": 84,
+     "depth": 2,
+     "pattern": 0,
+     "label": "PL-09"
+    },
+    {
+     "id": "P9",
+     "shape": "circle",
+     "x": 156,
+     "y": 198,
+     "d": 84,
+     "depth": 2,
+     "pattern": 1,
+     "label": "PL-10"
+    },
+    {
+     "id": "P10",
+     "shape": "circle",
+     "x": 164,
+     "y": 110,
+     "d": 68,
+     "depth": 3,
+     "pattern": 2,
+     "label": "PL-11"
+    },
+    {
+     "id": "P11",
+     "shape": "circle",
+     "x": 68,
+     "y": 110,
+     "d": 68,
+     "depth": 3,
+     "pattern": 3,
+     "label": "PL-12"
+    }
+   ],
+   "screws": [
+    {
+     "id": "P0-0",
+     "panel": "P0",
+     "x": 48,
+     "y": 118
+    },
+    {
+     "id": "P0-1",
+     "panel": "P0",
+     "x": 252,
+     "y": 118
+    },
+    {
+     "id": "P0-2",
+     "panel": "P0",
+     "x": 92,
+     "y": 122
+    },
+    {
+     "id": "P0-3",
+     "panel": "P0",
+     "x": 208,
+     "y": 122
+    },
+    {
+     "id": "P1-0",
+     "panel": "P1",
+     "x": 119,
+     "y": 222
+    },
+    {
+     "id": "P1-1",
+     "panel": "P1",
+     "x": 181,
+     "y": 222
+    },
+    {
+     "id": "P2-0",
+     "panel": "P2",
+     "x": 116,
+     "y": 42
+    },
+    {
+     "id": "P2-1",
+     "panel": "P2",
+     "x": 184,
+     "y": 42
+    },
+    {
+     "id": "P3-0",
+     "panel": "P3",
+     "x": 150,
+     "y": 250
+    },
+    {
+     "id": "P4-0",
+     "panel": "P4",
+     "x": 56,
+     "y": 66
+    },
+    {
+     "id": "P4-1",
+     "panel": "P4",
+     "x": 124,
+     "y": 94
+    },
+    {
+     "id": "P5-0",
+     "panel": "P5",
+     "x": 244,
+     "y": 66
+    },
+    {
+     "id": "P5-1",
+     "panel": "P5",
+     "x": 176,
+     "y": 94
+    },
+    {
+     "id": "P6-0",
+     "panel": "P6",
+     "x": 74,
+     "y": 158
+    },
+    {
+     "id": "P7-0",
+     "panel": "P7",
+     "x": 226,
+     "y": 158
+    },
+    {
+     "id": "P8-0",
+     "panel": "P8",
+     "x": 74,
+     "y": 242
+    },
+    {
+     "id": "P8-1",
+     "panel": "P8",
+     "x": 114,
+     "y": 262
+    },
+    {
+     "id": "P9-0",
+     "panel": "P9",
+     "x": 226,
+     "y": 242
+    },
+    {
+     "id": "P9-1",
+     "panel": "P9",
+     "x": 186,
+     "y": 262
+    },
+    {
+     "id": "P10-0",
+     "panel": "P10",
+     "x": 178,
+     "y": 154
+    },
+    {
+     "id": "P11-0",
+     "panel": "P11",
+     "x": 122,
+     "y": 154
+    }
+   ],
+   "solution": [
+    "P10-0",
+    "P11-0",
+    "P4-0",
+    "P4-1",
+    "P2-0",
+    "P5-0",
+    "P5-1",
+    "P2-1",
+    "P6-0",
+    "P0-0",
+    "P0-2",
+    "P7-0",
+    "P0-1",
+    "P0-3",
+    "P8-0",
+    "P8-1",
+    "P9-0",
+    "P9-1",
+    "P3-0",
+    "P1-0",
+    "P1-1"
+   ]
+  },
+  {
+   "id": 107,
+   "code": "DWG 107",
+   "chapter": 6,
+   "title": "Idler Gear",
+   "trayCapacity": 4,
+   "mechanics": [
+    "round_stack",
+    "circle_panel",
+    "multi_layer"
+   ],
+   "difficulty": 7,
+   "panels": [
+    {
+     "id": "P0",
+     "shape": "rect",
+     "x": 70,
+     "y": 88,
+     "w": 160,
+     "h": 180,
+     "r": 28,
+     "depth": 0,
+     "pattern": 0,
+     "label": "PL-01"
+    },
+    {
+     "id": "P1",
+     "shape": "rect",
+     "x": 62,
+     "y": 140,
+     "w": 176,
+     "h": 48,
+     "r": 18,
+     "depth": 1,
+     "pattern": 1,
+     "label": "PL-02"
+    },
+    {
+     "id": "P2",
+     "shape": "circle",
+     "x": 102,
+     "y": 32,
+     "d": 96,
+     "depth": 1,
+     "pattern": 2,
+     "label": "PL-03"
+    },
+    {
+     "id": "P3",
+     "shape": "circle",
+     "x": 188,
+     "y": 84,
+     "d": 64,
+     "depth": 2,
+     "pattern": 3,
+     "label": "PL-04"
+    },
+    {
+     "id": "P4",
+     "shape": "circle",
+     "x": 48,
+     "y": 84,
+     "d": 64,
+     "depth": 2,
+     "pattern": 0,
+     "label": "PL-05"
+    },
+    {
+     "id": "P5",
+     "shape": "circle",
+     "x": 192,
+     "y": 172,
+     "d": 92,
+     "depth": 3,
+     "pattern": 1,
+     "label": "PL-06"
+    },
+    {
+     "id": "P6",
+     "shape": "circle",
+     "x": 16,
+     "y": 172,
+     "d": 92,
+     "depth": 3,
+     "pattern": 2,
+     "label": "PL-07"
+    },
+    {
+     "id": "P7",
+     "shape": "circle",
+     "x": 68,
+     "y": 92,
+     "d": 64,
+     "depth": 3,
+     "pattern": 3,
+     "label": "PL-08"
+    },
+    {
+     "id": "P8",
+     "shape": "circle",
+     "x": 168,
+     "y": 92,
+     "d": 64,
+     "depth": 3,
+     "pattern": 0,
+     "label": "PL-09"
+    },
+    {
+     "id": "P9",
+     "shape": "rect",
+     "x": 58,
+     "y": 60,
+     "w": 184,
+     "h": 56,
+     "r": 18,
+     "depth": 4,
+     "pattern": 1,
+     "label": "PL-10"
+    },
+    {
+     "id": "P10",
+     "shape": "circle",
+     "x": 16,
+     "y": 128,
+     "d": 68,
+     "depth": 4,
+     "pattern": 2,
+     "label": "PL-11"
+    },
+    {
+     "id": "P11",
+     "shape": "circle",
+     "x": 216,
+     "y": 128,
+     "d": 68,
+     "depth": 4,
+     "pattern": 3,
+     "label": "PL-12"
+    }
+   ],
+   "screws": [
+    {
+     "id": "P0-0",
+     "panel": "P0",
+     "x": 150,
+     "y": 178
+    },
+    {
+     "id": "P0-1",
+     "panel": "P0",
+     "x": 94,
+     "y": 208
+    },
+    {
+     "id": "P0-2",
+     "panel": "P0",
+     "x": 206,
+     "y": 208
+    },
+    {
+     "id": "P1-0",
+     "panel": "P1",
+     "x": 76,
+     "y": 154
+    },
+    {
+     "id": "P1-1",
+     "panel": "P1",
+     "x": 224,
+     "y": 154
+    },
+    {
+     "id": "P2-0",
+     "panel": "P2",
+     "x": 116,
+     "y": 66
+    },
+    {
+     "id": "P2-1",
+     "panel": "P2",
+     "x": 184,
+     "y": 66
+    },
+    {
+     "id": "P2-2",
+     "panel": "P2",
+     "x": 150,
+     "y": 80
+    },
+    {
+     "id": "P3-0",
+     "panel": "P3",
+     "x": 220,
+     "y": 116
+    },
+    {
+     "id": "P4-0",
+     "panel": "P4",
+     "x": 80,
+     "y": 116
+    },
+    {
+     "id": "P5-0",
+     "panel": "P5",
+     "x": 256,
+     "y": 236
+    },
+    {
+     "id": "P5-1",
+     "panel": "P5",
+     "x": 216,
+     "y": 246
+    },
+    {
+     "id": "P6-0",
+     "panel": "P6",
+     "x": 44,
+     "y": 236
+    },
+    {
+     "id": "P6-1",
+     "panel": "P6",
+     "x": 84,
+     "y": 246
+    },
+    {
+     "id": "P7-0",
+     "panel": "P7",
+     "x": 112,
+     "y": 136
+    },
+    {
+     "id": "P8-0",
+     "panel": "P8",
+     "x": 188,
+     "y": 136
+    },
+    {
+     "id": "P9-0",
+     "panel": "P9",
+     "x": 72,
+     "y": 74
+    },
+    {
+     "id": "P9-1",
+     "panel": "P9",
+     "x": 228,
+     "y": 74
+    },
+    {
+     "id": "P10-0",
+     "panel": "P10",
+     "x": 30,
+     "y": 172
+    },
+    {
+     "id": "P11-0",
+     "panel": "P11",
+     "x": 270,
+     "y": 172
+    }
+   ],
+   "solution": [
+    "P10-0",
+    "P11-0",
+    "P5-0",
+    "P5-1",
+    "P0-2",
+    "P6-0",
+    "P6-1",
+    "P0-1",
+    "P7-0",
+    "P8-0",
+    "P9-0",
+    "P9-1",
+    "P3-0",
+    "P1-1",
+    "P4-0",
+    "P1-0",
+    "P0-0",
+    "P2-0",
+    "P2-1",
+    "P2-2"
+   ]
+  },
+  {
+   "id": 108,
+   "code": "DWG 108",
+   "chapter": 6,
+   "title": "Balance Wheel",
+   "trayCapacity": 4,
+   "mechanics": [
+    "round_stack",
+    "circle_panel",
+    "multi_layer"
+   ],
+   "difficulty": 7,
+   "panels": [
+    {
+     "id": "P0",
+     "shape": "rect",
+     "x": 108,
+     "y": 74,
+     "w": 84,
+     "h": 208,
+     "r": 28,
+     "depth": 0,
+     "pattern": 0,
+     "label": "PL-01"
+    },
+    {
+     "id": "P1",
+     "shape": "rect",
+     "x": 212,
+     "y": 18,
+     "w": 64,
+     "h": 224,
+     "r": 28,
+     "depth": 0,
+     "pattern": 1,
+     "label": "PL-02"
+    },
+    {
+     "id": "P2",
+     "shape": "rect",
+     "x": 24,
+     "y": 18,
+     "w": 64,
+     "h": 224,
+     "r": 28,
+     "depth": 0,
+     "pattern": 2,
+     "label": "PL-03"
+    },
+    {
+     "id": "P3",
+     "shape": "circle",
+     "x": 24,
+     "y": 102,
+     "d": 116,
+     "depth": 1,
+     "pattern": 3,
+     "label": "PL-04"
+    },
+    {
+     "id": "P4",
+     "shape": "circle",
+     "x": 160,
+     "y": 102,
+     "d": 116,
+     "depth": 1,
+     "pattern": 0,
+     "label": "PL-05"
+    },
+    {
+     "id": "P5",
+     "shape": "circle",
+     "x": 94,
+     "y": 78,
+     "d": 112,
+     "depth": 2,
+     "pattern": 1,
+     "label": "PL-06"
+    },
+    {
+     "id": "P6",
+     "shape": "circle",
+     "x": 188,
+     "y": 198,
+     "d": 64,
+     "depth": 2,
+     "pattern": 2,
+     "label": "PL-07"
+    },
+    {
+     "id": "P7",
+     "shape": "circle",
+     "x": 48,
+     "y": 198,
+     "d": 64,
+     "depth": 2,
+     "pattern": 3,
+     "label": "PL-08"
+    },
+    {
+     "id": "P8",
+     "shape": "circle",
+     "x": 108,
+     "y": 18,
+     "d": 84,
+     "depth": 3,
+     "pattern": 0,
+     "label": "PL-09"
+    },
+    {
+     "id": "P9",
+     "shape": "circle",
+     "x": 168,
+     "y": 42,
+     "d": 72,
+     "depth": 4,
+     "pattern": 1,
+     "label": "PL-10"
+    },
+    {
+     "id": "P10",
+     "shape": "circle",
+     "x": 60,
+     "y": 42,
+     "d": 72,
+     "depth": 4,
+     "pattern": 2,
+     "label": "PL-11"
+    }
+   ],
+   "screws": [
+    {
+     "id": "P0-0",
+     "panel": "P0",
+     "x": 150,
+     "y": 213
+    },
+    {
+     "id": "P0-1",
+     "panel": "P0",
+     "x": 150,
+     "y": 258
+    },
+    {
+     "id": "P1-0",
+     "panel": "P1",
+     "x": 236,
+     "y": 130
+    },
+    {
+     "id": "P1-1",
+     "panel": "P1",
+     "x": 236,
+     "y": 167
+    },
+    {
+     "id": "P1-2",
+     "panel": "P1",
+     "x": 236,
+     "y": 218
+    },
+    {
+     "id": "P2-0",
+     "panel": "P2",
+     "x": 64,
+     "y": 130
+    },
+    {
+     "id": "P2-1",
+     "panel": "P2",
+     "x": 64,
+     "y": 167
+    },
+    {
+     "id": "P2-2",
+     "panel": "P2",
+     "x": 64,
+     "y": 218
+    },
+    {
+     "id": "P3-0",
+     "panel": "P3",
+     "x": 120,
+     "y": 160
+    },
+    {
+     "id": "P3-1",
+     "panel": "P3",
+     "x": 98,
+     "y": 196
+    },
+    {
+     "id": "P4-0",
+     "panel": "P4",
+     "x": 180,
+     "y": 160
+    },
+    {
+     "id": "P4-1",
+     "panel": "P4",
+     "x": 202,
+     "y": 196
+    },
+    {
+     "id": "P5-0",
+     "panel": "P5",
+     "x": 118,
+     "y": 112
+    },
+    {
+     "id": "P5-1",
+     "panel": "P5",
+     "x": 182,
+     "y": 112
+    },
+    {
+     "id": "P5-2",
+     "panel": "P5",
+     "x": 150,
+     "y": 134
+    },
+    {
+     "id": "P6-0",
+     "panel": "P6",
+     "x": 202,
+     "y": 232
+    },
+    {
+     "id": "P7-0",
+     "panel": "P7",
+     "x": 98,
+     "y": 232
+    },
+    {
+     "id": "P8-0",
+     "panel": "P8",
+     "x": 150,
+     "y": 60
+    },
+    {
+     "id": "P9-0",
+     "panel": "P9",
+     "x": 204,
+     "y": 78
+    },
+    {
+     "id": "P10-0",
+     "panel": "P10",
+     "x": 96,
+     "y": 78
+    }
+   ],
+   "solution": [
+    "P0-0",
+    "P0-1",
+    "P10-0",
+    "P5-0",
+    "P5-2",
+    "P6-0",
+    "P4-1",
+    "P7-0",
+    "P8-0",
+    "P9-0",
+    "P5-1",
+    "P3-0",
+    "P3-1",
+    "P2-0",
+    "P2-1",
+    "P2-2",
+    "P4-0",
+    "P1-0",
+    "P1-1",
+    "P1-2"
+   ]
+  },
+  {
+   "id": 109,
+   "code": "DWG 109",
+   "chapter": 6,
+   "title": "Idle Hour",
+   "trayCapacity": 4,
+   "mechanics": [
+    "round_stack",
+    "circle_panel",
+    "multi_layer"
+   ],
+   "difficulty": 5,
+   "panels": [
+    {
+     "id": "P0",
+     "shape": "rect",
+     "x": 52,
+     "y": 144,
+     "w": 196,
+     "h": 56,
+     "r": 28,
+     "depth": 0,
+     "pattern": 0,
+     "label": "PL-01"
+    },
+    {
+     "id": "P1",
+     "shape": "rect",
+     "x": 48,
+     "y": 32,
+     "w": 204,
+     "h": 44,
+     "r": 22,
+     "depth": 0,
+     "pattern": 1,
+     "label": "PL-02"
+    },
+    {
+     "id": "P2",
+     "shape": "rect",
+     "x": 176,
+     "y": 44,
+     "w": 68,
+     "h": 224,
+     "r": 18,
+     "depth": 1,
+     "pattern": 2,
+     "label": "PL-03"
+    },
+    {
+     "id": "P3",
+     "shape": "rect",
+     "x": 56,
+     "y": 44,
+     "w": 68,
+     "h": 224,
+     "r": 18,
+     "depth": 1,
+     "pattern": 3,
+     "label": "PL-04"
+    },
+    {
+     "id": "P4",
+     "shape": "circle",
+     "x": 106,
+     "y": 148,
+     "d": 88,
+     "depth": 2,
+     "pattern": 0,
+     "label": "PL-05"
+    },
+    {
+     "id": "P5",
+     "shape": "circle",
+     "x": 204,
+     "y": 196,
+     "d": 72,
+     "depth": 2,
+     "pattern": 1,
+     "label": "PL-06"
+    },
+    {
+     "id": "P6",
+     "shape": "circle",
+     "x": 24,
+     "y": 196,
+     "d": 72,
+     "depth": 2,
+     "pattern": 2,
+     "label": "PL-07"
+    },
+    {
+     "id": "P7",
+     "shape": "rect",
+     "x": 56,
+     "y": 124,
+     "w": 188,
+     "h": 56,
+     "r": 18,
+     "depth": 3,
+     "pattern": 3,
+     "label": "PL-08"
+    }
+   ],
+   "screws": [
+    {
+     "id": "P0-0",
+     "panel": "P0",
+     "x": 76,
+     "y": 172
+    },
+    {
+     "id": "P0-1",
+     "panel": "P0",
+     "x": 224,
+     "y": 172
+    },
+    {
+     "id": "P0-2",
+     "panel": "P0",
+     "x": 150,
+     "y": 176
+    },
+    {
+     "id": "P1-0",
+     "panel": "P1",
+     "x": 116,
+     "y": 54
+    },
+    {
+     "id": "P1-1",
+     "panel": "P1",
+     "x": 184,
+     "y": 54
+    },
+    {
+     "id": "P2-0",
+     "panel": "P2",
+     "x": 200,
+     "y": 119
+    },
+    {
+     "id": "P2-1",
+     "panel": "P2",
+     "x": 200,
+     "y": 244
+    },
+    {
+     "id": "P3-0",
+     "panel": "P3",
+     "x": 100,
+     "y": 119
+    },
+    {
+     "id": "P3-1",
+     "panel": "P3",
+     "x": 100,
+     "y": 244
+    },
+    {
+     "id": "P4-0",
+     "panel": "P4",
+     "x": 130,
+     "y": 212
+    },
+    {
+     "id": "P4-1",
+     "panel": "P4",
+     "x": 170,
+     "y": 212
+    },
+    {
+     "id": "P5-0",
+     "panel": "P5",
+     "x": 240,
+     "y": 232
+    },
+    {
+     "id": "P6-0",
+     "panel": "P6",
+     "x": 60,
+     "y": 232
+    },
+    {
+     "id": "P7-0",
+     "panel": "P7",
+     "x": 119,
+     "y": 152
+    },
+    {
+     "id": "P7-1",
+     "panel": "P7",
+     "x": 181,
+     "y": 152
+    }
+   ],
+   "solution": [
+    "P4-0",
+    "P4-1",
+    "P5-0",
+    "P2-1",
+    "P6-0",
+    "P3-1",
+    "P7-0",
+    "P7-1",
+    "P0-2",
+    "P2-0",
+    "P0-1",
+    "P3-0",
+    "P0-0",
+    "P1-0",
+    "P1-1"
+   ]
+  },
+  {
+   "id": 110,
+   "code": "DWG 110",
+   "chapter": 6,
+   "title": "Escapement",
+   "trayCapacity": 4,
+   "mechanics": [
+    "round_stack",
+    "circle_panel",
+    "multi_layer"
+   ],
+   "difficulty": 8,
+   "panels": [
+    {
+     "id": "P0",
+     "shape": "rect",
+     "x": 12,
+     "y": 96,
+     "w": 112,
+     "h": 184,
+     "r": 28,
+     "depth": 0,
+     "pattern": 0,
+     "label": "PL-01"
+    },
+    {
+     "id": "P1",
+     "shape": "rect",
+     "x": 176,
+     "y": 96,
+     "w": 112,
+     "h": 184,
+     "r": 28,
+     "depth": 0,
+     "pattern": 1,
+     "label": "PL-02"
+    },
+    {
+     "id": "P2",
+     "shape": "circle",
+     "x": 84,
+     "y": 48,
+     "d": 132,
+     "depth": 1,
+     "pattern": 2,
+     "label": "PL-03"
+    },
+    {
+     "id": "P3",
+     "shape": "circle",
+     "x": 56,
+     "y": 96,
+     "d": 72,
+     "depth": 2,
+     "pattern": 3,
+     "label": "PL-04"
+    },
+    {
+     "id": "P4",
+     "shape": "circle",
+     "x": 172,
+     "y": 96,
+     "d": 72,
+     "depth": 2,
+     "pattern": 0,
+     "label": "PL-05"
+    },
+    {
+     "id": "P5",
+     "shape": "circle",
+     "x": 180,
+     "y": 120,
+     "d": 88,
+     "depth": 3,
+     "pattern": 1,
+     "label": "PL-06"
+    },
+    {
+     "id": "P6",
+     "shape": "circle",
+     "x": 32,
+     "y": 120,
+     "d": 88,
+     "depth": 3,
+     "pattern": 2,
+     "label": "PL-07"
+    },
+    {
+     "id": "P7",
+     "shape": "circle",
+     "x": 28,
+     "y": 20,
+     "d": 76,
+     "depth": 3,
+     "pattern": 3,
+     "label": "PL-08"
+    },
+    {
+     "id": "P8",
+     "shape": "circle",
+     "x": 196,
+     "y": 20,
+     "d": 76,
+     "depth": 3,
+     "pattern": 0,
+     "label": "PL-09"
+    },
+    {
+     "id": "P9",
+     "shape": "circle",
+     "x": 196,
+     "y": 96,
+     "d": 88,
+     "depth": 4,
+     "pattern": 1,
+     "label": "PL-10"
+    },
+    {
+     "id": "P10",
+     "shape": "circle",
+     "x": 16,
+     "y": 96,
+     "d": 88,
+     "depth": 4,
+     "pattern": 2,
+     "label": "PL-11"
+    },
+    {
+     "id": "P11",
+     "shape": "rect",
+     "x": 24,
+     "y": 100,
+     "w": 48,
+     "h": 172,
+     "r": 18,
+     "depth": 5,
+     "pattern": 3,
+     "label": "PL-12"
+    },
+    {
+     "id": "P12",
+     "shape": "rect",
+     "x": 228,
+     "y": 100,
+     "w": 48,
+     "h": 172,
+     "r": 18,
+     "depth": 5,
+     "pattern": 0,
+     "label": "PL-13"
+    }
+   ],
+   "screws": [
+    {
+     "id": "P0-0",
+     "panel": "P0",
+     "x": 100,
+     "y": 157
+    },
+    {
+     "id": "P0-1",
+     "panel": "P0",
+     "x": 100,
+     "y": 256
+    },
+    {
+     "id": "P1-0",
+     "panel": "P1",
+     "x": 200,
+     "y": 157
+    },
+    {
+     "id": "P1-1",
+     "panel": "P1",
+     "x": 200,
+     "y": 256
+    },
+    {
+     "id": "P2-0",
+     "panel": "P2",
+     "x": 117,
+     "y": 81
+    },
+    {
+     "id": "P2-1",
+     "panel": "P2",
+     "x": 183,
+     "y": 81
+    },
+    {
+     "id": "P2-2",
+     "panel": "P2",
+     "x": 150,
+     "y": 114
+    },
+    {
+     "id": "P2-3",
+     "panel": "P2",
+     "x": 150,
+     "y": 160
+    },
+    {
+     "id": "P3-0",
+     "panel": "P3",
+     "x": 70,
+     "y": 130
+    },
+    {
+     "id": "P4-0",
+     "panel": "P4",
+     "x": 230,
+     "y": 130
+    },
+    {
+     "id": "P5-0",
+     "panel": "P5",
+     "x": 254,
+     "y": 164
+    },
+    {
+     "id": "P5-1",
+     "panel": "P5",
+     "x": 224,
+     "y": 184
+    },
+    {
+     "id": "P6-0",
+     "panel": "P6",
+     "x": 46,
+     "y": 164
+    },
+    {
+     "id": "P6-1",
+     "panel": "P6",
+     "x": 76,
+     "y": 184
+    },
+    {
+     "id": "P7-0",
+     "panel": "P7",
+     "x": 66,
+     "y": 58
+    },
+    {
+     "id": "P8-0",
+     "panel": "P8",
+     "x": 234,
+     "y": 58
+    },
+    {
+     "id": "P9-0",
+     "panel": "P9",
+     "x": 270,
+     "y": 130
+    },
+    {
+     "id": "P10-0",
+     "panel": "P10",
+     "x": 30,
+     "y": 130
+    },
+    {
+     "id": "P11-0",
+     "panel": "P11",
+     "x": 48,
+     "y": 215
+    },
+    {
+     "id": "P11-1",
+     "panel": "P11",
+     "x": 58,
+     "y": 254
+    },
+    {
+     "id": "P12-0",
+     "panel": "P12",
+     "x": 252,
+     "y": 215
+    },
+    {
+     "id": "P12-1",
+     "panel": "P12",
+     "x": 242,
+     "y": 254
+    }
+   ],
+   "solution": [
+    "P11-0",
+    "P11-1",
+    "P10-0",
+    "P12-0",
+    "P12-1",
+    "P2-0",
+    "P2-1",
+    "P2-2",
+    "P2-3",
+    "P0-1",
+    "P1-1",
+    "P6-0",
+    "P6-1",
+    "P3-0",
+    "P0-0",
+    "P7-0",
+    "P8-0",
+    "P9-0",
+    "P5-0",
+    "P5-1",
+    "P4-0",
+    "P1-0"
+   ]
+  },
+  {
+   "id": 111,
+   "code": "DWG 111",
+   "chapter": 6,
+   "title": "Ball Bearing",
+   "trayCapacity": 5,
+   "mechanics": [
+    "round_stack",
+    "circle_panel",
+    "multi_layer"
+   ],
+   "difficulty": 6,
+   "panels": [
+    {
+     "id": "P0",
+     "shape": "rect",
+     "x": 72,
+     "y": 34,
+     "w": 156,
+     "h": 232,
+     "r": 28,
+     "depth": 0,
+     "pattern": 0,
+     "label": "PL-01"
+    },
+    {
+     "id": "P1",
+     "shape": "rect",
+     "x": 240,
+     "y": 34,
+     "w": 44,
+     "h": 200,
+     "r": 22,
+     "depth": 0,
+     "pattern": 1,
+     "label": "PL-02"
+    },
+    {
+     "id": "P2",
+     "shape": "rect",
+     "x": 16,
+     "y": 34,
+     "w": 44,
+     "h": 200,
+     "r": 22,
+     "depth": 0,
+     "pattern": 2,
+     "label": "PL-03"
+    },
+    {
+     "id": "P3",
+     "shape": "rect",
+     "x": 52,
+     "y": 38,
+     "w": 196,
+     "h": 60,
+     "r": 18,
+     "depth": 1,
+     "pattern": 3,
+     "label": "PL-04"
+    },
+    {
+     "id": "P4",
+     "shape": "circle",
+     "x": 100,
+     "y": 150,
+     "d": 100,
+     "depth": 2,
+     "pattern": 0,
+     "label": "PL-05"
+    },
+    {
+     "id": "P5",
+     "shape": "circle",
+     "x": 56,
+     "y": 46,
+     "d": 80,
+     "depth": 2,
+     "pattern": 1,
+     "label": "PL-06"
+    },
+    {
+     "id": "P6",
+     "shape": "circle",
+     "x": 164,
+     "y": 46,
+     "d": 80,
+     "depth": 2,
+     "pattern": 2,
+     "label": "PL-07"
+    },
+    {
+     "id": "P7",
+     "shape": "circle",
+     "x": 110,
+     "y": 78,
+     "d": 80,
+     "depth": 3,
+     "pattern": 3,
+     "label": "PL-08"
+    },
+    {
+     "id": "P8",
+     "shape": "circle",
+     "x": 40,
+     "y": 174,
+     "d": 88,
+     "depth": 3,
+     "pattern": 0,
+     "label": "PL-09"
+    },
+    {
+     "id": "P9",
+     "shape": "circle",
+     "x": 172,
+     "y": 174,
+     "d": 88,
+     "depth": 3,
+     "pattern": 1,
+     "label": "PL-10"
+    },
+    {
+     "id": "P10",
+     "shape": "circle",
+     "x": 64,
+     "y": 114,
+     "d": 76,
+     "depth": 4,
+     "pattern": 2,
+     "label": "PL-11"
+    },
+    {
+     "id": "P11",
+     "shape": "circle",
+     "x": 160,
+     "y": 114,
+     "d": 76,
+     "depth": 4,
+     "pattern": 3,
+     "label": "PL-12"
+    },
+    {
+     "id": "P12",
+     "shape": "rect",
+     "x": 12,
+     "y": 98,
+     "w": 56,
+     "h": 156,
+     "r": 18,
+     "depth": 5,
+     "pattern": 0,
+     "label": "PL-13"
+    },
+    {
+     "id": "P13",
+     "shape": "rect",
+     "x": 232,
+     "y": 98,
+     "w": 56,
+     "h": 156,
+     "r": 18,
+     "depth": 5,
+     "pattern": 1,
+     "label": "PL-14"
+    }
+   ],
+   "screws": [
+    {
+     "id": "P0-0",
+     "panel": "P0",
+     "x": 96,
+     "y": 189
+    },
+    {
+     "id": "P0-1",
+     "panel": "P0",
+     "x": 204,
+     "y": 189
+    },
+    {
+     "id": "P1-0",
+     "panel": "P1",
+     "x": 262,
+     "y": 167
+    },
+    {
+     "id": "P1-1",
+     "panel": "P1",
+     "x": 262,
+     "y": 212
+    },
+    {
+     "id": "P2-0",
+     "panel": "P2",
+     "x": 38,
+     "y": 167
+    },
+    {
+     "id": "P2-1",
+     "panel": "P2",
+     "x": 38,
+     "y": 212
+    },
+    {
+     "id": "P3-0",
+     "panel": "P3",
+     "x": 76,
+     "y": 68
+    },
+    {
+     "id": "P3-1",
+     "panel": "P3",
+     "x": 117,
+     "y": 68
+    },
+    {
+     "id": "P3-2",
+     "panel": "P3",
+     "x": 183,
+     "y": 68
+    },
+    {
+     "id": "P3-3",
+     "panel": "P3",
+     "x": 224,
+     "y": 68
+    },
+    {
+     "id": "P4-0",
+     "panel": "P4",
+     "x": 150,
+     "y": 230
+    },
+    {
+     "id": "P5-0",
+     "panel": "P5",
+     "x": 90,
+     "y": 110
+    },
+    {
+     "id": "P6-0",
+     "panel": "P6",
+     "x": 210,
+     "y": 110
+    },
+    {
+     "id": "P7-0",
+     "panel": "P7",
+     "x": 150,
+     "y": 118
+    },
+    {
+     "id": "P8-0",
+     "panel": "P8",
+     "x": 114,
+     "y": 228
+    },
+    {
+     "id": "P8-1",
+     "panel": "P8",
+     "x": 64,
+     "y": 238
+    },
+    {
+     "id": "P9-0",
+     "panel": "P9",
+     "x": 186,
+     "y": 228
+    },
+    {
+     "id": "P9-1",
+     "panel": "P9",
+     "x": 236,
+     "y": 238
+    },
+    {
+     "id": "P10-0",
+     "panel": "P10",
+     "x": 102,
+     "y": 152
+    },
+    {
+     "id": "P11-0",
+     "panel": "P11",
+     "x": 198,
+     "y": 152
+    },
+    {
+     "id": "P12-0",
+     "panel": "P12",
+     "x": 26,
+     "y": 132
+    },
+    {
+     "id": "P13-0",
+     "panel": "P13",
+     "x": 274,
+     "y": 132
+    }
+   ],
+   "solution": [
+    "P10-0",
+    "P11-0",
+    "P12-0",
+    "P13-0",
+    "P1-0",
+    "P2-0",
+    "P4-0",
+    "P5-0",
+    "P3-0",
+    "P6-0",
+    "P7-0",
+    "P8-0",
+    "P8-1",
+    "P0-0",
+    "P2-1",
+    "P9-0",
+    "P9-1",
+    "P0-1",
+    "P1-1",
+    "P3-1",
+    "P3-2",
+    "P3-3"
+   ]
+  },
+  {
+   "id": 112,
+   "code": "DWG 112",
+   "chapter": 6,
+   "title": "Cam Lobe",
+   "trayCapacity": 4,
+   "mechanics": [
+    "round_stack",
+    "circle_panel",
+    "multi_layer"
+   ],
+   "difficulty": 7,
+   "panels": [
+    {
+     "id": "P0",
+     "shape": "rect",
+     "x": 70,
+     "y": 92,
+     "w": 160,
+     "h": 180,
+     "r": 28,
+     "depth": 0,
+     "pattern": 0,
+     "label": "PL-01"
+    },
+    {
+     "id": "P1",
+     "shape": "rect",
+     "x": 236,
+     "y": 72,
+     "w": 40,
+     "h": 208,
+     "r": 20,
+     "depth": 0,
+     "pattern": 1,
+     "label": "PL-02"
+    },
+    {
+     "id": "P2",
+     "shape": "rect",
+     "x": 24,
+     "y": 72,
+     "w": 40,
+     "h": 208,
+     "r": 20,
+     "depth": 0,
+     "pattern": 2,
+     "label": "PL-03"
+    },
+    {
+     "id": "P3",
+     "shape": "rect",
+     "x": 220,
+     "y": 52,
+     "w": 56,
+     "h": 212,
+     "r": 18,
+     "depth": 1,
+     "pattern": 3,
+     "label": "PL-04"
+    },
+    {
+     "id": "P4",
+     "shape": "rect",
+     "x": 24,
+     "y": 52,
+     "w": 56,
+     "h": 212,
+     "r": 18,
+     "depth": 1,
+     "pattern": 0,
+     "label": "PL-05"
+    },
+    {
+     "id": "P5",
+     "shape": "circle",
+     "x": 98,
+     "y": 120,
+     "d": 104,
+     "depth": 2,
+     "pattern": 1,
+     "label": "PL-06"
+    },
+    {
+     "id": "P6",
+     "shape": "circle",
+     "x": 164,
+     "y": 100,
+     "d": 92,
+     "depth": 3,
+     "pattern": 2,
+     "label": "PL-07"
+    },
+    {
+     "id": "P7",
+     "shape": "circle",
+     "x": 44,
+     "y": 100,
+     "d": 92,
+     "depth": 3,
+     "pattern": 3,
+     "label": "PL-08"
+    },
+    {
+     "id": "P8",
+     "shape": "circle",
+     "x": 40,
+     "y": 20,
+     "d": 68,
+     "depth": 4,
+     "pattern": 0,
+     "label": "PL-09"
+    },
+    {
+     "id": "P9",
+     "shape": "circle",
+     "x": 192,
+     "y": 20,
+     "d": 68,
+     "depth": 4,
+     "pattern": 1,
+     "label": "PL-10"
+    },
+    {
+     "id": "P10",
+     "shape": "circle",
+     "x": 44,
+     "y": 196,
+     "d": 72,
+     "depth": 5,
+     "pattern": 2,
+     "label": "PL-11"
+    },
+    {
+     "id": "P11",
+     "shape": "circle",
+     "x": 184,
+     "y": 196,
+     "d": 72,
+     "depth": 5,
+     "pattern": 3,
+     "label": "PL-12"
+    }
+   ],
+   "screws": [
+    {
+     "id": "P0-0",
+     "panel": "P0",
+     "x": 123,
+     "y": 182
+    },
+    {
+     "id": "P0-1",
+     "panel": "P0",
+     "x": 177,
+     "y": 182
+    },
+    {
+     "id": "P0-2",
+     "panel": "P0",
+     "x": 150,
+     "y": 212
+    },
+    {
+     "id": "P1-0",
+     "panel": "P1",
+     "x": 256,
+     "y": 141
+    },
+    {
+     "id": "P1-1",
+     "panel": "P1",
+     "x": 256,
+     "y": 211
+    },
+    {
+     "id": "P1-2",
+     "panel": "P1",
+     "x": 250,
+     "y": 256
+    },
+    {
+     "id": "P2-0",
+     "panel": "P2",
+     "x": 44,
+     "y": 141
+    },
+    {
+     "id": "P2-1",
+     "panel": "P2",
+     "x": 44,
+     "y": 211
+    },
+    {
+     "id": "P2-2",
+     "panel": "P2",
+     "x": 50,
+     "y": 256
+    },
+    {
+     "id": "P3-0",
+     "panel": "P3",
+     "x": 244,
+     "y": 106
+    },
+    {
+     "id": "P3-1",
+     "panel": "P3",
+     "x": 234,
+     "y": 176
+    },
+    {
+     "id": "P4-0",
+     "panel": "P4",
+     "x": 56,
+     "y": 106
+    },
+    {
+     "id": "P4-1",
+     "panel": "P4",
+     "x": 66,
+     "y": 176
+    },
+    {
+     "id": "P5-0",
+     "panel": "P5",
+     "x": 122,
+     "y": 144
+    },
+    {
+     "id": "P5-1",
+     "panel": "P5",
+     "x": 178,
+     "y": 144
+    },
+    {
+     "id": "P6-0",
+     "panel": "P6",
+     "x": 218,
+     "y": 134
+    },
+    {
+     "id": "P7-0",
+     "panel": "P7",
+     "x": 82,
+     "y": 134
+    },
+    {
+     "id": "P8-0",
+     "panel": "P8",
+     "x": 84,
+     "y": 74
+    },
+    {
+     "id": "P9-0",
+     "panel": "P9",
+     "x": 216,
+     "y": 74
+    },
+    {
+     "id": "P10-0",
+     "panel": "P10",
+     "x": 80,
+     "y": 232
+    },
+    {
+     "id": "P11-0",
+     "panel": "P11",
+     "x": 220,
+     "y": 232
+    }
+   ],
+   "solution": [
+    "P10-0",
+    "P11-0",
+    "P6-0",
+    "P3-0",
+    "P3-1",
+    "P1-0",
+    "P1-1",
+    "P1-2",
+    "P5-1",
+    "P7-0",
+    "P4-0",
+    "P4-1",
+    "P2-0",
+    "P2-1",
+    "P2-2",
+    "P5-0",
+    "P0-0",
+    "P0-1",
+    "P0-2",
+    "P8-0",
+    "P9-0"
+   ]
+  },
+  {
+   "id": 113,
+   "code": "DWG 113",
+   "chapter": 6,
+   "title": "Sprocket",
+   "trayCapacity": 4,
+   "mechanics": [
+    "round_stack",
+    "circle_panel",
+    "multi_layer"
+   ],
+   "difficulty": 7,
+   "panels": [
+    {
+     "id": "P0",
+     "shape": "rect",
+     "x": 76,
+     "y": 18,
+     "w": 148,
+     "h": 192,
+     "r": 28,
+     "depth": 0,
+     "pattern": 0,
+     "label": "PL-01"
+    },
+    {
+     "id": "P1",
+     "shape": "rect",
+     "x": 12,
+     "y": 62,
+     "w": 52,
+     "h": 224,
+     "r": 26,
+     "depth": 0,
+     "pattern": 1,
+     "label": "PL-02"
+    },
+    {
+     "id": "P2",
+     "shape": "rect",
+     "x": 236,
+     "y": 62,
+     "w": 52,
+     "h": 224,
+     "r": 26,
+     "depth": 0,
+     "pattern": 2,
+     "label": "PL-03"
+    },
+    {
+     "id": "P3",
+     "shape": "circle",
+     "x": 96,
+     "y": 90,
+     "d": 108,
+     "depth": 1,
+     "pattern": 3,
+     "label": "PL-04"
+    },
+    {
+     "id": "P4",
+     "shape": "circle",
+     "x": 220,
+     "y": 214,
+     "d": 64,
+     "depth": 1,
+     "pattern": 0,
+     "label": "PL-05"
+    },
+    {
+     "id": "P5",
+     "shape": "circle",
+     "x": 16,
+     "y": 214,
+     "d": 64,
+     "depth": 1,
+     "pattern": 1,
+     "label": "PL-06"
+    },
+    {
+     "id": "P6",
+     "shape": "rect",
+     "x": 12,
+     "y": 14,
+     "w": 60,
+     "h": 196,
+     "r": 18,
+     "depth": 2,
+     "pattern": 2,
+     "label": "PL-07"
+    },
+    {
+     "id": "P7",
+     "shape": "rect",
+     "x": 228,
+     "y": 14,
+     "w": 60,
+     "h": 196,
+     "r": 18,
+     "depth": 2,
+     "pattern": 3,
+     "label": "PL-08"
+    },
+    {
+     "id": "P8",
+     "shape": "rect",
+     "x": 84,
+     "y": 154,
+     "w": 132,
+     "h": 80,
+     "r": 18,
+     "depth": 2,
+     "pattern": 0,
+     "label": "PL-09"
+    },
+    {
+     "id": "P9",
+     "shape": "circle",
+     "x": 40,
+     "y": 190,
+     "d": 72,
+     "depth": 3,
+     "pattern": 1,
+     "label": "PL-10"
+    },
+    {
+     "id": "P10",
+     "shape": "circle",
+     "x": 188,
+     "y": 190,
+     "d": 72,
+     "depth": 3,
+     "pattern": 2,
+     "label": "PL-11"
+    }
+   ],
+   "screws": [
+    {
+     "id": "P0-0",
+     "panel": "P0",
+     "x": 150,
+     "y": 114
+    },
+    {
+     "id": "P0-1",
+     "panel": "P0",
+     "x": 150,
+     "y": 186
+    },
+    {
+     "id": "P1-0",
+     "panel": "P1",
+     "x": 38,
+     "y": 137
+    },
+    {
+     "id": "P1-1",
+     "panel": "P1",
+     "x": 40,
+     "y": 174
+    },
+    {
+     "id": "P1-2",
+     "panel": "P1",
+     "x": 36,
+     "y": 211
+    },
+    {
+     "id": "P2-0",
+     "panel": "P2",
+     "x": 262,
+     "y": 137
+    },
+    {
+     "id": "P2-1",
+     "panel": "P2",
+     "x": 260,
+     "y": 174
+    },
+    {
+     "id": "P2-2",
+     "panel": "P2",
+     "x": 264,
+     "y": 211
+    },
+    {
+     "id": "P3-0",
+     "panel": "P3",
+     "x": 130,
+     "y": 154
+    },
+    {
+     "id": "P3-1",
+     "panel": "P3",
+     "x": 170,
+     "y": 154
+    },
+    {
+     "id": "P4-0",
+     "panel": "P4",
+     "x": 252,
+     "y": 246
+    },
+    {
+     "id": "P5-0",
+     "panel": "P5",
+     "x": 48,
+     "y": 246
+    },
+    {
+     "id": "P6-0",
+     "panel": "P6",
+     "x": 26,
+     "y": 48
+    },
+    {
+     "id": "P6-1",
+     "panel": "P6",
+     "x": 26,
+     "y": 98
+    },
+    {
+     "id": "P7-0",
+     "panel": "P7",
+     "x": 274,
+     "y": 48
+    },
+    {
+     "id": "P7-1",
+     "panel": "P7",
+     "x": 274,
+     "y": 98
+    },
+    {
+     "id": "P8-0",
+     "panel": "P8",
+     "x": 108,
+     "y": 210
+    },
+    {
+     "id": "P8-1",
+     "panel": "P8",
+     "x": 192,
+     "y": 210
+    },
+    {
+     "id": "P9-0",
+     "panel": "P9",
+     "x": 84,
+     "y": 244
+    },
+    {
+     "id": "P10-0",
+     "panel": "P10",
+     "x": 216,
+     "y": 244
+    }
+   ],
+   "solution": [
+    "P10-0",
+    "P4-0",
+    "P6-0",
+    "P6-1",
+    "P1-0",
+    "P1-1",
+    "P7-0",
+    "P7-1",
+    "P2-0",
+    "P9-0",
+    "P5-0",
+    "P1-2",
+    "P2-1",
+    "P2-2",
+    "P8-0",
+    "P8-1",
+    "P3-0",
+    "P3-1",
+    "P0-0",
+    "P0-1"
+   ]
+  },
+  {
+   "id": 114,
+   "code": "DWG 114",
+   "chapter": 6,
+   "title": "Tea Break",
+   "trayCapacity": 5,
+   "mechanics": [
+    "round_stack",
+    "circle_panel",
+    "multi_layer"
+   ],
+   "difficulty": 4,
+   "panels": [
+    {
+     "id": "P0",
+     "shape": "rect",
+     "x": 26,
+     "y": 98,
+     "w": 248,
+     "h": 40,
+     "r": 20,
+     "depth": 0,
+     "pattern": 0,
+     "label": "PL-01"
+    },
+    {
+     "id": "P1",
+     "shape": "rect",
+     "x": 36,
+     "y": 162,
+     "w": 228,
+     "h": 116,
+     "r": 28,
+     "depth": 0,
+     "pattern": 1,
+     "label": "PL-02"
+    },
+    {
+     "id": "P2",
+     "shape": "circle",
+     "x": 98,
+     "y": 90,
+     "d": 104,
+     "depth": 1,
+     "pattern": 2,
+     "label": "PL-03"
+    },
+    {
+     "id": "P3",
+     "shape": "rect",
+     "x": 32,
+     "y": 66,
+     "w": 40,
+     "h": 204,
+     "r": 18,
+     "depth": 1,
+     "pattern": 3,
+     "label": "PL-04"
+    },
+    {
+     "id": "P4",
+     "shape": "rect",
+     "x": 228,
+     "y": 66,
+     "w": 40,
+     "h": 204,
+     "r": 18,
+     "depth": 1,
+     "pattern": 0,
+     "label": "PL-05"
+    },
+    {
+     "id": "P5",
+     "shape": "circle",
+     "x": 106,
+     "y": 142,
+     "d": 88,
+     "depth": 2,
+     "pattern": 1,
+     "label": "PL-06"
+    },
+    {
+     "id": "P6",
+     "shape": "rect",
+     "x": 124,
+     "y": 118,
+     "w": 52,
+     "h": 160,
+     "r": 18,
+     "depth": 3,
+     "pattern": 2,
+     "label": "PL-07"
+    },
+    {
+     "id": "P7",
+     "shape": "circle",
+     "x": 12,
+     "y": 22,
+     "d": 64,
+     "depth": 3,
+     "pattern": 3,
+     "label": "PL-08"
+    },
+    {
+     "id": "P8",
+     "shape": "circle",
+     "x": 224,
+     "y": 22,
+     "d": 64,
+     "depth": 3,
+     "pattern": 0,
+     "label": "PL-09"
+    }
+   ],
+   "screws": [
+    {
+     "id": "P0-0",
+     "panel": "P0",
+     "x": 100,
+     "y": 112
+    },
+    {
+     "id": "P0-1",
+     "panel": "P0",
+     "x": 200,
+     "y": 112
+    },
+    {
+     "id": "P0-2",
+     "panel": "P0",
+     "x": 46,
+     "y": 118
+    },
+    {
+     "id": "P0-3",
+     "panel": "P0",
+     "x": 254,
+     "y": 118
+    },
+    {
+     "id": "P1-0",
+     "panel": "P1",
+     "x": 60,
+     "y": 186
+    },
+    {
+     "id": "P1-1",
+     "panel": "P1",
+     "x": 240,
+     "y": 186
+    },
+    {
+     "id": "P2-0",
+     "panel": "P2",
+     "x": 150,
+     "y": 142
+    },
+    {
+     "id": "P3-0",
+     "panel": "P3",
+     "x": 52,
+     "y": 250
+    },
+    {
+     "id": "P4-0",
+     "panel": "P4",
+     "x": 248,
+     "y": 250
+    },
+    {
+     "id": "P5-0",
+     "panel": "P5",
+     "x": 120,
+     "y": 176
+    },
+    {
+     "id": "P5-1",
+     "panel": "P5",
+     "x": 180,
+     "y": 176
+    },
+    {
+     "id": "P5-2",
+     "panel": "P5",
+     "x": 150,
+     "y": 196
+    },
+    {
+     "id": "P6-0",
+     "panel": "P6",
+     "x": 150,
+     "y": 254
+    },
+    {
+     "id": "P7-0",
+     "panel": "P7",
+     "x": 44,
+     "y": 54
+    },
+    {
+     "id": "P8-0",
+     "panel": "P8",
+     "x": 256,
+     "y": 54
+    }
+   ],
+   "solution": [
+    "P3-0",
+    "P0-2",
+    "P1-0",
+    "P4-0",
+    "P0-3",
+    "P1-1",
+    "P6-0",
+    "P5-0",
+    "P5-1",
+    "P5-2",
+    "P2-0",
+    "P0-0",
+    "P0-1",
+    "P7-0",
+    "P8-0"
+   ]
+  },
+  {
+   "id": 115,
+   "code": "DWG 115",
+   "chapter": 6,
+   "title": "Planet Gears",
+   "trayCapacity": 4,
+   "mechanics": [
+    "round_stack",
+    "circle_panel",
+    "multi_layer"
+   ],
+   "difficulty": 8,
+   "panels": [
+    {
+     "id": "P0",
+     "shape": "rect",
+     "x": 44,
+     "y": 174,
+     "w": 212,
+     "h": 104,
+     "r": 28,
+     "depth": 0,
+     "pattern": 0,
+     "label": "PL-01"
+    },
+    {
+     "id": "P1",
+     "shape": "rect",
+     "x": 44,
+     "y": 38,
+     "w": 212,
+     "h": 100,
+     "r": 28,
+     "depth": 0,
+     "pattern": 1,
+     "label": "PL-02"
+    },
+    {
+     "id": "P2",
+     "shape": "circle",
+     "x": 36,
+     "y": 74,
+     "d": 100,
+     "depth": 1,
+     "pattern": 2,
+     "label": "PL-03"
+    },
+    {
+     "id": "P3",
+     "shape": "circle",
+     "x": 164,
+     "y": 74,
+     "d": 100,
+     "depth": 1,
+     "pattern": 3,
+     "label": "PL-04"
+    },
+    {
+     "id": "P4",
+     "shape": "rect",
+     "x": 68,
+     "y": 142,
+     "w": 164,
+     "h": 132,
+     "r": 18,
+     "depth": 2,
+     "pattern": 0,
+     "label": "PL-05"
+    },
+    {
+     "id": "P5",
+     "shape": "circle",
+     "x": 108,
+     "y": 22,
+     "d": 84,
+     "depth": 2,
+     "pattern": 1,
+     "label": "PL-06"
+    },
+    {
+     "id": "P6",
+     "shape": "circle",
+     "x": 60,
+     "y": 26,
+     "d": 64,
+     "depth": 3,
+     "pattern": 2,
+     "label": "PL-07"
+    },
+    {
+     "id": "P7",
+     "shape": "circle",
+     "x": 176,
+     "y": 26,
+     "d": 64,
+     "depth": 3,
+     "pattern": 3,
+     "label": "PL-08"
+    },
+    {
+     "id": "P8",
+     "shape": "circle",
+     "x": 12,
+     "y": 102,
+     "d": 84,
+     "depth": 4,
+     "pattern": 0,
+     "label": "PL-09"
+    },
+    {
+     "id": "P9",
+     "shape": "circle",
+     "x": 204,
+     "y": 102,
+     "d": 84,
+     "depth": 4,
+     "pattern": 1,
+     "label": "PL-10"
+    },
+    {
+     "id": "P10",
+     "shape": "circle",
+     "x": 20,
+     "y": 134,
+     "d": 72,
+     "depth": 5,
+     "pattern": 2,
+     "label": "PL-11"
+    },
+    {
+     "id": "P11",
+     "shape": "circle",
+     "x": 208,
+     "y": 134,
+     "d": 72,
+     "depth": 5,
+     "pattern": 3,
+     "label": "PL-12"
+    }
+   ],
+   "screws": [
+    {
+     "id": "P0-0",
+     "panel": "P0",
+     "x": 68,
+     "y": 254
+    },
+    {
+     "id": "P0-1",
+     "panel": "P0",
+     "x": 232,
+     "y": 254
+    },
+    {
+     "id": "P1-0",
+     "panel": "P1",
+     "x": 68,
+     "y": 114
+    },
+    {
+     "id": "P1-1",
+     "panel": "P1",
+     "x": 232,
+     "y": 114
+    },
+    {
+     "id": "P2-0",
+     "panel": "P2",
+     "x": 116,
+     "y": 124
+    },
+    {
+     "id": "P2-1",
+     "panel": "P2",
+     "x": 86,
+     "y": 154
+    },
+    {
+     "id": "P3-0",
+     "panel": "P3",
+     "x": 184,
+     "y": 124
+    },
+    {
+     "id": "P3-1",
+     "panel": "P3",
+     "x": 214,
+     "y": 154
+    },
+    {
+     "id": "P4-0",
+     "panel": "P4",
+     "x": 150,
+     "y": 208
+    },
+    {
+     "id": "P4-1",
+     "panel": "P4",
+     "x": 102,
+     "y": 236
+    },
+    {
+     "id": "P4-2",
+     "panel": "P4",
+     "x": 198,
+     "y": 236
+    },
+    {
+     "id": "P4-3",
+     "panel": "P4",
+     "x": 150,
+     "y": 250
+    },
+    {
+     "id": "P5-0",
+     "panel": "P5",
+     "x": 122,
+     "y": 66
+    },
+    {
+     "id": "P5-1",
+     "panel": "P5",
+     "x": 178,
+     "y": 66
+    },
+    {
+     "id": "P6-0",
+     "panel": "P6",
+     "x": 74,
+     "y": 60
+    },
+    {
+     "id": "P7-0",
+     "panel": "P7",
+     "x": 226,
+     "y": 60
+    },
+    {
+     "id": "P8-0",
+     "panel": "P8",
+     "x": 36,
+     "y": 146
+    },
+    {
+     "id": "P9-0",
+     "panel": "P9",
+     "x": 264,
+     "y": 146
+    },
+    {
+     "id": "P10-0",
+     "panel": "P10",
+     "x": 54,
+     "y": 188
+    },
+    {
+     "id": "P11-0",
+     "panel": "P11",
+     "x": 246,
+     "y": 188
+    }
+   ],
+   "solution": [
+    "P10-0",
+    "P11-0",
+    "P4-0",
+    "P4-1",
+    "P4-2",
+    "P4-3",
+    "P0-0",
+    "P0-1",
+    "P2-0",
+    "P3-0",
+    "P6-0",
+    "P5-0",
+    "P7-0",
+    "P5-1",
+    "P8-0",
+    "P2-1",
+    "P1-0",
+    "P9-0",
+    "P3-1",
+    "P1-1"
+   ]
+  },
+  {
+   "id": 116,
+   "code": "DWG 116",
+   "chapter": 6,
+   "title": "Dial Plate",
+   "trayCapacity": 4,
+   "mechanics": [
+    "round_stack",
+    "circle_panel",
+    "multi_layer"
+   ],
+   "difficulty": 6,
+   "panels": [
+    {
+     "id": "P0",
+     "shape": "rect",
+     "x": 46,
+     "y": 28,
+     "w": 208,
+     "h": 40,
+     "r": 20,
+     "depth": 0,
+     "pattern": 0,
+     "label": "PL-01"
+    },
+    {
+     "id": "P1",
+     "shape": "rect",
+     "x": 208,
+     "y": 88,
+     "w": 80,
+     "h": 180,
+     "r": 28,
+     "depth": 0,
+     "pattern": 1,
+     "label": "PL-02"
+    },
+    {
+     "id": "P2",
+     "shape": "rect",
+     "x": 12,
+     "y": 88,
+     "w": 80,
+     "h": 180,
+     "r": 28,
+     "depth": 0,
+     "pattern": 2,
+     "label": "PL-03"
+    },
+    {
+     "id": "P3",
+     "shape": "rect",
+     "x": 100,
+     "y": 88,
+     "w": 100,
+     "h": 196,
+     "r": 28,
+     "depth": 0,
+     "pattern": 3,
+     "label": "PL-04"
+    },
+    {
+     "id": "P4",
+     "shape": "rect",
+     "x": 56,
+     "y": 16,
+     "w": 188,
+     "h": 108,
+     "r": 18,
+     "depth": 1,
+     "pattern": 0,
+     "label": "PL-05"
+    },
+    {
+     "id": "P5",
+     "shape": "circle",
+     "x": 100,
+     "y": 184,
+     "d": 100,
+     "depth": 1,
+     "pattern": 1,
+     "label": "PL-06"
+    },
+    {
+     "id": "P6",
+     "shape": "circle",
+     "x": 12,
+     "y": 132,
+     "d": 72,
+     "depth": 1,
+     "pattern": 2,
+     "label": "PL-07"
+    },
+    {
+     "id": "P7",
+     "shape": "circle",
+     "x": 216,
+     "y": 132,
+     "d": 72,
+     "depth": 1,
+     "pattern": 3,
+     "label": "PL-08"
+    },
+    {
+     "id": "P8",
+     "shape": "rect",
+     "x": 106,
+     "y": 40,
+     "w": 88,
+     "h": 196,
+     "r": 18,
+     "depth": 2,
+     "pattern": 0,
+     "label": "PL-09"
+    },
+    {
+     "id": "P9",
+     "shape": "circle",
+     "x": 196,
+     "y": 64,
+     "d": 64,
+     "depth": 3,
+     "pattern": 1,
+     "label": "PL-10"
+    },
+    {
+     "id": "P10",
+     "shape": "circle",
+     "x": 40,
+     "y": 64,
+     "d": 64,
+     "depth": 3,
+     "pattern": 2,
+     "label": "PL-11"
+    }
+   ],
+   "screws": [
+    {
+     "id": "P0-0",
+     "panel": "P0",
+     "x": 115,
+     "y": 48
+    },
+    {
+     "id": "P0-1",
+     "panel": "P0",
+     "x": 185,
+     "y": 48
+    },
+    {
+     "id": "P1-0",
+     "panel": "P1",
+     "x": 232,
+     "y": 178
+    },
+    {
+     "id": "P1-1",
+     "panel": "P1",
+     "x": 264,
+     "y": 208
+    },
+    {
+     "id": "P2-0",
+     "panel": "P2",
+     "x": 68,
+     "y": 178
+    },
+    {
+     "id": "P2-1",
+     "panel": "P2",
+     "x": 36,
+     "y": 208
+    },
+    {
+     "id": "P3-0",
+     "panel": "P3",
+     "x": 150,
+     "y": 186
+    },
+    {
+     "id": "P3-1",
+     "panel": "P3",
+     "x": 124,
+     "y": 260
+    },
+    {
+     "id": "P3-2",
+     "panel": "P3",
+     "x": 176,
+     "y": 260
+    },
+    {
+     "id": "P4-0",
+     "panel": "P4",
+     "x": 80,
+     "y": 70
+    },
+    {
+     "id": "P4-1",
+     "panel": "P4",
+     "x": 220,
+     "y": 70
+    },
+    {
+     "id": "P5-0",
+     "panel": "P5",
+     "x": 114,
+     "y": 218
+    },
+    {
+     "id": "P5-1",
+     "panel": "P5",
+     "x": 186,
+     "y": 218
+    },
+    {
+     "id": "P5-2",
+     "panel": "P5",
+     "x": 150,
+     "y": 234
+    },
+    {
+     "id": "P6-0",
+     "panel": "P6",
+     "x": 26,
+     "y": 166
+    },
+    {
+     "id": "P7-0",
+     "panel": "P7",
+     "x": 274,
+     "y": 166
+    },
+    {
+     "id": "P8-0",
+     "panel": "P8",
+     "x": 150,
+     "y": 74
+    },
+    {
+     "id": "P8-1",
+     "panel": "P8",
+     "x": 150,
+     "y": 138
+    },
+    {
+     "id": "P9-0",
+     "panel": "P9",
+     "x": 210,
+     "y": 108
+    },
+    {
+     "id": "P10-0",
+     "panel": "P10",
+     "x": 90,
+     "y": 108
+    }
+   ],
+   "solution": [
+    "P10-0",
+    "P4-0",
+    "P6-0",
+    "P2-0",
+    "P2-1",
+    "P7-0",
+    "P1-0",
+    "P1-1",
+    "P8-0",
+    "P8-1",
+    "P5-0",
+    "P5-1",
+    "P5-2",
+    "P3-0",
+    "P3-1",
+    "P3-2",
+    "P9-0",
+    "P4-1",
+    "P0-0",
+    "P0-1"
+   ]
+  },
+  {
+   "id": 117,
+   "code": "DWG 117",
+   "chapter": 6,
+   "title": "Pulley",
+   "trayCapacity": 5,
+   "mechanics": [
+    "round_stack",
+    "circle_panel",
+    "multi_layer"
+   ],
+   "difficulty": 7,
+   "panels": [
+    {
+     "id": "P0",
+     "shape": "rect",
+     "x": 44,
+     "y": 24,
+     "w": 212,
+     "h": 136,
+     "r": 28,
+     "depth": 0,
+     "pattern": 0,
+     "label": "PL-01"
+    },
+    {
+     "id": "P1",
+     "shape": "rect",
+     "x": 48,
+     "y": 188,
+     "w": 204,
+     "h": 100,
+     "r": 28,
+     "depth": 0,
+     "pattern": 1,
+     "label": "PL-02"
+    },
+    {
+     "id": "P2",
+     "shape": "circle",
+     "x": 160,
+     "y": 88,
+     "d": 72,
+     "depth": 1,
+     "pattern": 2,
+     "label": "PL-03"
+    },
+    {
+     "id": "P3",
+     "shape": "circle",
+     "x": 68,
+     "y": 88,
+     "d": 72,
+     "depth": 1,
+     "pattern": 3,
+     "label": "PL-04"
+    },
+    {
+     "id": "P4",
+     "shape": "circle",
+     "x": 20,
+     "y": 100,
+     "d": 64,
+     "depth": 2,
+     "pattern": 0,
+     "label": "PL-05"
+    },
+    {
+     "id": "P5",
+     "shape": "circle",
+     "x": 216,
+     "y": 100,
+     "d": 64,
+     "depth": 2,
+     "pattern": 1,
+     "label": "PL-06"
+    },
+    {
+     "id": "P6",
+     "shape": "circle",
+     "x": 94,
+     "y": 148,
+     "d": 112,
+     "depth": 2,
+     "pattern": 2,
+     "label": "PL-07"
+    },
+    {
+     "id": "P7",
+     "shape": "rect",
+     "x": 76,
+     "y": 164,
+     "w": 148,
+     "h": 44,
+     "r": 18,
+     "depth": 3,
+     "pattern": 3,
+     "label": "PL-08"
+    },
+    {
+     "id": "P8",
+     "shape": "rect",
+     "x": 68,
+     "y": 12,
+     "w": 164,
+     "h": 40,
+     "r": 18,
+     "depth": 3,
+     "pattern": 0,
+     "label": "PL-09"
+    },
+    {
+     "id": "P9",
+     "shape": "rect",
+     "x": 60,
+     "y": 60,
+     "w": 180,
+     "h": 64,
+     "r": 18,
+     "depth": 3,
+     "pattern": 1,
+     "label": "PL-10"
+    },
+    {
+     "id": "P10",
+     "shape": "circle",
+     "x": 208,
+     "y": 216,
+     "d": 68,
+     "depth": 3,
+     "pattern": 2,
+     "label": "PL-11"
+    },
+    {
+     "id": "P11",
+     "shape": "circle",
+     "x": 24,
+     "y": 216,
+     "d": 68,
+     "depth": 3,
+     "pattern": 3,
+     "label": "PL-12"
+    },
+    {
+     "id": "P12",
+     "shape": "circle",
+     "x": 28,
+     "y": 32,
+     "d": 68,
+     "depth": 4,
+     "pattern": 0,
+     "label": "PL-13"
+    },
+    {
+     "id": "P13",
+     "shape": "circle",
+     "x": 204,
+     "y": 32,
+     "d": 68,
+     "depth": 4,
+     "pattern": 1,
+     "label": "PL-14"
+    }
+   ],
+   "screws": [
+    {
+     "id": "P0-0",
+     "panel": "P0",
+     "x": 88,
+     "y": 58
+    },
+    {
+     "id": "P0-1",
+     "panel": "P0",
+     "x": 212,
+     "y": 58
+    },
+    {
+     "id": "P0-2",
+     "panel": "P0",
+     "x": 115,
+     "y": 92
+    },
+    {
+     "id": "P0-3",
+     "panel": "P0",
+     "x": 185,
+     "y": 92
+    },
+    {
+     "id": "P1-0",
+     "panel": "P1",
+     "x": 116,
+     "y": 238
+    },
+    {
+     "id": "P1-1",
+     "panel": "P1",
+     "x": 184,
+     "y": 238
+    },
+    {
+     "id": "P1-2",
+     "panel": "P1",
+     "x": 72,
+     "y": 264
+    },
+    {
+     "id": "P1-3",
+     "panel": "P1",
+     "x": 228,
+     "y": 264
+    },
+    {
+     "id": "P2-0",
+     "panel": "P2",
+     "x": 184,
+     "y": 132
+    },
+    {
+     "id": "P3-0",
+     "panel": "P3",
+     "x": 116,
+     "y": 132
+    },
+    {
+     "id": "P4-0",
+     "panel": "P4",
+     "x": 64,
+     "y": 144
+    },
+    {
+     "id": "P5-0",
+     "panel": "P5",
+     "x": 236,
+     "y": 144
+    },
+    {
+     "id": "P6-0",
+     "panel": "P6",
+     "x": 125,
+     "y": 179
+    },
+    {
+     "id": "P6-1",
+     "panel": "P6",
+     "x": 175,
+     "y": 179
+    },
+    {
+     "id": "P7-0",
+     "panel": "P7",
+     "x": 90,
+     "y": 188
+    },
+    {
+     "id": "P7-1",
+     "panel": "P7",
+     "x": 210,
+     "y": 188
+    },
+    {
+     "id": "P8-0",
+     "panel": "P8",
+     "x": 112,
+     "y": 26
+    },
+    {
+     "id": "P8-1",
+     "panel": "P8",
+     "x": 188,
+     "y": 26
+    },
+    {
+     "id": "P9-0",
+     "panel": "P9",
+     "x": 74,
+     "y": 94
+    },
+    {
+     "id": "P9-1",
+     "panel": "P9",
+     "x": 226,
+     "y": 94
+    },
+    {
+     "id": "P10-0",
+     "panel": "P10",
+     "x": 262,
+     "y": 250
+    },
+    {
+     "id": "P11-0",
+     "panel": "P11",
+     "x": 38,
+     "y": 250
+    },
+    {
+     "id": "P12-0",
+     "panel": "P12",
+     "x": 42,
+     "y": 66
+    },
+    {
+     "id": "P13-0",
+     "panel": "P13",
+     "x": 258,
+     "y": 66
+    }
+   ],
+   "solution": [
+    "P10-0",
+    "P1-3",
+    "P11-0",
+    "P1-2",
+    "P12-0",
+    "P13-0",
+    "P4-0",
+    "P5-0",
+    "P7-0",
+    "P7-1",
+    "P6-0",
+    "P6-1",
+    "P1-0",
+    "P1-1",
+    "P8-0",
+    "P8-1",
+    "P9-0",
+    "P9-1",
+    "P0-0",
+    "P0-1",
+    "P2-0",
+    "P0-3",
+    "P3-0",
+    "P0-2"
+   ]
+  },
+  {
+   "id": 118,
+   "code": "DWG 118",
+   "chapter": 6,
+   "title": "Crown Wheel",
+   "trayCapacity": 4,
+   "mechanics": [
+    "round_stack",
+    "circle_panel",
+    "multi_layer"
+   ],
+   "difficulty": 7,
+   "panels": [
+    {
+     "id": "P0",
+     "shape": "rect",
+     "x": 122,
+     "y": 28,
+     "w": 56,
+     "h": 220,
+     "r": 28,
+     "depth": 0,
+     "pattern": 0,
+     "label": "PL-01"
+    },
+    {
+     "id": "P1",
+     "shape": "rect",
+     "x": 76,
+     "y": 36,
+     "w": 148,
+     "h": 204,
+     "r": 18,
+     "depth": 1,
+     "pattern": 1,
+     "label": "PL-02"
+    },
+    {
+     "id": "P2",
+     "shape": "circle",
+     "x": 96,
+     "y": 168,
+     "d": 108,
+     "depth": 2,
+     "pattern": 2,
+     "label": "PL-03"
+    },
+    {
+     "id": "P3",
+     "shape": "circle",
+     "x": 192,
+     "y": 56,
+     "d": 92,
+     "depth": 2,
+     "pattern": 3,
+     "label": "PL-04"
+    },
+    {
+     "id": "P4",
+     "shape": "circle",
+     "x": 16,
+     "y": 56,
+     "d": 92,
+     "depth": 2,
+     "pattern": 0,
+     "label": "PL-05"
+    },
+    {
+     "id": "P5",
+     "shape": "circle",
+     "x": 176,
+     "y": 200,
+     "d": 84,
+     "depth": 3,
+     "pattern": 1,
+     "label": "PL-06"
+    },
+    {
+     "id": "P6",
+     "shape": "circle",
+     "x": 40,
+     "y": 200,
+     "d": 84,
+     "depth": 3,
+     "pattern": 2,
+     "label": "PL-07"
+    },
+    {
+     "id": "P7",
+     "shape": "circle",
+     "x": 28,
+     "y": 172,
+     "d": 88,
+     "depth": 4,
+     "pattern": 3,
+     "label": "PL-08"
+    },
+    {
+     "id": "P8",
+     "shape": "circle",
+     "x": 184,
+     "y": 172,
+     "d": 88,
+     "depth": 4,
+     "pattern": 0,
+     "label": "PL-09"
+    },
+    {
+     "id": "P9",
+     "shape": "circle",
+     "x": 180,
+     "y": 132,
+     "d": 72,
+     "depth": 5,
+     "pattern": 1,
+     "label": "PL-10"
+    },
+    {
+     "id": "P10",
+     "shape": "circle",
+     "x": 48,
+     "y": 132,
+     "d": 72,
+     "depth": 5,
+     "pattern": 2,
+     "label": "PL-11"
+    },
+    {
+     "id": "P11",
+     "shape": "rect",
+     "x": 78,
+     "y": 16,
+     "w": 144,
+     "h": 60,
+     "r": 18,
+     "depth": 5,
+     "pattern": 3,
+     "label": "PL-12"
+    }
+   ],
+   "screws": [
+    {
+     "id": "P0-0",
+     "panel": "P0",
+     "x": 150,
+     "y": 101
+    },
+    {
+     "id": "P0-1",
+     "panel": "P0",
+     "x": 150,
+     "y": 138
+    },
+    {
+     "id": "P0-2",
+     "panel": "P0",
+     "x": 150,
+     "y": 175
+    },
+    {
+     "id": "P1-0",
+     "panel": "P1",
+     "x": 100,
+     "y": 104
+    },
+    {
+     "id": "P1-1",
+     "panel": "P1",
+     "x": 200,
+     "y": 104
+    },
+    {
+     "id": "P1-2",
+     "panel": "P1",
+     "x": 150,
+     "y": 216
+    },
+    {
+     "id": "P2-0",
+     "panel": "P2",
+     "x": 110,
+     "y": 232
+    },
+    {
+     "id": "P2-1",
+     "panel": "P2",
+     "x": 190,
+     "y": 232
+    },
+    {
+     "id": "P2-2",
+     "panel": "P2",
+     "x": 150,
+     "y": 256
+    },
+    {
+     "id": "P3-0",
+     "panel": "P3",
+     "x": 264,
+     "y": 102
+    },
+    {
+     "id": "P3-1",
+     "panel": "P3",
+     "x": 236,
+     "y": 130
+    },
+    {
+     "id": "P4-0",
+     "panel": "P4",
+     "x": 36,
+     "y": 102
+    },
+    {
+     "id": "P4-1",
+     "panel": "P4",
+     "x": 64,
+     "y": 130
+    },
+    {
+     "id": "P5-0",
+     "panel": "P5",
+     "x": 230,
+     "y": 244
+    },
+    {
+     "id": "P6-0",
+     "panel": "P6",
+     "x": 70,
+     "y": 244
+    },
+    {
+     "id": "P7-0",
+     "panel": "P7",
+     "x": 42,
+     "y": 206
+    },
+    {
+     "id": "P8-0",
+     "panel": "P8",
+     "x": 258,
+     "y": 206
+    },
+    {
+     "id": "P9-0",
+     "panel": "P9",
+     "x": 194,
+     "y": 166
+    },
+    {
+     "id": "P10-0",
+     "panel": "P10",
+     "x": 106,
+     "y": 166
+    },
+    {
+     "id": "P11-0",
+     "panel": "P11",
+     "x": 102,
+     "y": 52
+    },
+    {
+     "id": "P11-1",
+     "panel": "P11",
+     "x": 198,
+     "y": 52
+    }
+   ],
+   "solution": [
+    "P10-0",
+    "P11-0",
+    "P11-1",
+    "P2-2",
+    "P3-0",
+    "P4-0",
+    "P4-1",
+    "P1-0",
+    "P7-0",
+    "P6-0",
+    "P8-0",
+    "P5-0",
+    "P9-0",
+    "P3-1",
+    "P2-0",
+    "P2-1",
+    "P1-1",
+    "P1-2",
+    "P0-0",
+    "P0-1",
+    "P0-2"
+   ]
+  },
+  {
+   "id": 119,
+   "code": "DWG 119",
+   "chapter": 6,
+   "title": "Easy Winding",
+   "trayCapacity": 5,
+   "mechanics": [
+    "round_stack",
+    "circle_panel",
+    "multi_layer"
+   ],
+   "difficulty": 4,
+   "panels": [
+    {
+     "id": "P0",
+     "shape": "rect",
+     "x": 34,
+     "y": 144,
+     "w": 232,
+     "h": 84,
+     "r": 28,
+     "depth": 0,
+     "pattern": 0,
+     "label": "PL-01"
+    },
+    {
+     "id": "P1",
+     "shape": "rect",
+     "x": 52,
+     "y": 52,
+     "w": 196,
+     "h": 52,
+     "r": 26,
+     "depth": 0,
+     "pattern": 1,
+     "label": "PL-02"
+    },
+    {
+     "id": "P2",
+     "shape": "circle",
+     "x": 12,
+     "y": 160,
+     "d": 96,
+     "depth": 1,
+     "pattern": 2,
+     "label": "PL-03"
+    },
+    {
+     "id": "P3",
+     "shape": "circle",
+     "x": 192,
+     "y": 160,
+     "d": 96,
+     "depth": 1,
+     "pattern": 3,
+     "label": "PL-04"
+    },
+    {
+     "id": "P4",
+     "shape": "circle",
+     "x": 20,
+     "y": 44,
+     "d": 96,
+     "depth": 2,
+     "pattern": 0,
+     "label": "PL-05"
+    },
+    {
+     "id": "P5",
+     "shape": "circle",
+     "x": 184,
+     "y": 44,
+     "d": 96,
+     "depth": 2,
+     "pattern": 1,
+     "label": "PL-06"
+    },
+    {
+     "id": "P6",
+     "shape": "circle",
+     "x": 180,
+     "y": 100,
+     "d": 72,
+     "depth": 3,
+     "pattern": 2,
+     "label": "PL-07"
+    },
+    {
+     "id": "P7",
+     "shape": "circle",
+     "x": 48,
+     "y": 100,
+     "d": 72,
+     "depth": 3,
+     "pattern": 3,
+     "label": "PL-08"
+    }
+   ],
+   "screws": [
+    {
+     "id": "P0-0",
+     "panel": "P0",
+     "x": 58,
+     "y": 204
+    },
+    {
+     "id": "P0-1",
+     "panel": "P0",
+     "x": 242,
+     "y": 204
+    },
+    {
+     "id": "P1-0",
+     "panel": "P1",
+     "x": 76,
+     "y": 78
+    },
+    {
+     "id": "P1-1",
+     "panel": "P1",
+     "x": 224,
+     "y": 78
+    },
+    {
+     "id": "P1-2",
+     "panel": "P1",
+     "x": 117,
+     "y": 80
+    },
+    {
+     "id": "P1-3",
+     "panel": "P1",
+     "x": 183,
+     "y": 80
+    },
+    {
+     "id": "P2-0",
+     "panel": "P2",
+     "x": 26,
+     "y": 224
+    },
+    {
+     "id": "P2-1",
+     "panel": "P2",
+     "x": 86,
+     "y": 234
+    },
+    {
+     "id": "P3-0",
+     "panel": "P3",
+     "x": 274,
+     "y": 224
+    },
+    {
+     "id": "P3-1",
+     "panel": "P3",
+     "x": 214,
+     "y": 234
+    },
+    {
+     "id": "P4-0",
+     "panel": "P4",
+     "x": 48,
+     "y": 112
+    },
+    {
+     "id": "P4-1",
+     "panel": "P4",
+     "x": 88,
+     "y": 112
+    },
+    {
+     "id": "P5-0",
+     "panel": "P5",
+     "x": 212,
+     "y": 112
+    },
+    {
+     "id": "P5-1",
+     "panel": "P5",
+     "x": 252,
+     "y": 112
+    },
+    {
+     "id": "P6-0",
+     "panel": "P6",
+     "x": 214,
+     "y": 154
+    },
+    {
+     "id": "P7-0",
+     "panel": "P7",
+     "x": 86,
+     "y": 154
+    }
+   ],
+   "solution": [
+    "P2-0",
+    "P2-1",
+    "P0-0",
+    "P3-0",
+    "P3-1",
+    "P0-1",
+    "P6-0",
+    "P5-0",
+    "P5-1",
+    "P1-1",
+    "P1-3",
+    "P7-0",
+    "P4-0",
+    "P4-1",
+    "P1-0",
+    "P1-2"
+   ]
+  },
+  {
+   "id": 120,
+   "code": "DWG 120",
+   "chapter": 6,
+   "title": "Grand Movement",
+   "trayCapacity": 4,
+   "mechanics": [
+    "round_stack",
+    "circle_panel",
+    "multi_layer"
+   ],
+   "difficulty": 8,
+   "panels": [
+    {
+     "id": "P0",
+     "shape": "rect",
+     "x": 40,
+     "y": 26,
+     "w": 56,
+     "h": 200,
+     "r": 28,
+     "depth": 0,
+     "pattern": 0,
+     "label": "PL-01"
+    },
+    {
+     "id": "P1",
+     "shape": "rect",
+     "x": 204,
+     "y": 26,
+     "w": 56,
+     "h": 200,
+     "r": 28,
+     "depth": 0,
+     "pattern": 1,
+     "label": "PL-02"
+    },
+    {
+     "id": "P2",
+     "shape": "circle",
+     "x": 192,
+     "y": 122,
+     "d": 88,
+     "depth": 1,
+     "pattern": 2,
+     "label": "PL-03"
+    },
+    {
+     "id": "P3",
+     "shape": "circle",
+     "x": 20,
+     "y": 122,
+     "d": 88,
+     "depth": 1,
+     "pattern": 3,
+     "label": "PL-04"
+    },
+    {
+     "id": "P4",
+     "shape": "rect",
+     "x": 72,
+     "y": 146,
+     "w": 156,
+     "h": 60,
+     "r": 18,
+     "depth": 2,
+     "pattern": 0,
+     "label": "PL-05"
+    },
+    {
+     "id": "P5",
+     "shape": "circle",
+     "x": 12,
+     "y": 106,
+     "d": 96,
+     "depth": 3,
+     "pattern": 1,
+     "label": "PL-06"
+    },
+    {
+     "id": "P6",
+     "shape": "circle",
+     "x": 192,
+     "y": 106,
+     "d": 96,
+     "depth": 3,
+     "pattern": 2,
+     "label": "PL-07"
+    },
+    {
+     "id": "P7",
+     "shape": "rect",
+     "x": 118,
+     "y": 62,
+     "w": 64,
+     "h": 212,
+     "r": 18,
+     "depth": 3,
+     "pattern": 3,
+     "label": "PL-08"
+    },
+    {
+     "id": "P8",
+     "shape": "circle",
+     "x": 112,
+     "y": 170,
+     "d": 76,
+     "depth": 4,
+     "pattern": 0,
+     "label": "PL-09"
+    },
+    {
+     "id": "P9",
+     "shape": "circle",
+     "x": 188,
+     "y": 78,
+     "d": 72,
+     "depth": 4,
+     "pattern": 1,
+     "label": "PL-10"
+    },
+    {
+     "id": "P10",
+     "shape": "circle",
+     "x": 40,
+     "y": 78,
+     "d": 72,
+     "depth": 4,
+     "pattern": 2,
+     "label": "PL-11"
+    },
+    {
+     "id": "P11",
+     "shape": "circle",
+     "x": 16,
+     "y": 154,
+     "d": 64,
+     "depth": 5,
+     "pattern": 3,
+     "label": "PL-12"
+    },
+    {
+     "id": "P12",
+     "shape": "circle",
+     "x": 220,
+     "y": 154,
+     "d": 64,
+     "depth": 5,
+     "pattern": 0,
+     "label": "PL-13"
+    }
+   ],
+   "screws": [
+    {
+     "id": "P0-0",
+     "panel": "P0",
+     "x": 54,
+     "y": 60
+    },
+    {
+     "id": "P0-1",
+     "panel": "P0",
+     "x": 64,
+     "y": 126
+    },
+    {
+     "id": "P0-2",
+     "panel": "P0",
+     "x": 72,
+     "y": 202
+    },
+    {
+     "id": "P1-0",
+     "panel": "P1",
+     "x": 246,
+     "y": 60
+    },
+    {
+     "id": "P1-1",
+     "panel": "P1",
+     "x": 236,
+     "y": 126
+    },
+    {
+     "id": "P1-2",
+     "panel": "P1",
+     "x": 228,
+     "y": 202
+    },
+    {
+     "id": "P2-0",
+     "panel": "P2",
+     "x": 236,
+     "y": 166
+    },
+    {
+     "id": "P3-0",
+     "panel": "P3",
+     "x": 64,
+     "y": 166
+    },
+    {
+     "id": "P4-0",
+     "panel": "P4",
+     "x": 150,
+     "y": 182
+    },
+    {
+     "id": "P5-0",
+     "panel": "P5",
+     "x": 26,
+     "y": 160
+    },
+    {
+     "id": "P6-0",
+     "panel": "P6",
+     "x": 274,
+     "y": 160
+    },
+    {
+     "id": "P7-0",
+     "panel": "P7",
+     "x": 132,
+     "y": 96
+    },
+    {
+     "id": "P7-1",
+     "panel": "P7",
+     "x": 168,
+     "y": 96
+    },
+    {
+     "id": "P7-2",
+     "panel": "P7",
+     "x": 150,
+     "y": 133
+    },
+    {
+     "id": "P7-3",
+     "panel": "P7",
+     "x": 150,
+     "y": 250
+    },
+    {
+     "id": "P8-0",
+     "panel": "P8",
+     "x": 126,
+     "y": 214
+    },
+    {
+     "id": "P8-1",
+     "panel": "P8",
+     "x": 174,
+     "y": 214
+    },
+    {
+     "id": "P9-0",
+     "panel": "P9",
+     "x": 202,
+     "y": 112
+    },
+    {
+     "id": "P10-0",
+     "panel": "P10",
+     "x": 98,
+     "y": 112
+    },
+    {
+     "id": "P11-0",
+     "panel": "P11",
+     "x": 30,
+     "y": 198
+    },
+    {
+     "id": "P12-0",
+     "panel": "P12",
+     "x": 270,
+     "y": 198
+    }
+   ],
+   "solution": [
+    "P10-0",
+    "P11-0",
+    "P12-0",
+    "P5-0",
+    "P6-0",
+    "P7-0",
+    "P7-1",
+    "P8-0",
+    "P8-1",
+    "P7-2",
+    "P7-3",
+    "P0-0",
+    "P1-0",
+    "P4-0",
+    "P2-0",
+    "P1-2",
+    "P3-0",
+    "P9-0",
+    "P1-1",
+    "P0-1",
+    "P0-2"
+   ]
+  }
+ ]
+}

@@ -21,6 +21,10 @@ final class LevelSpec {
     this.minTraps = 0,
     this.minBlocked = 0,
     this.mirror = 0.5,
+    this.plateScale = 1,
+    this.maxHidden,
+    this.fineAnchors = false,
+    this.screwGap = kMinScrewSpacing + 2,
   });
 
   /// Depth levels (min, max).
@@ -49,6 +53,23 @@ final class LevelSpec {
 
   /// Chance of a left/right mirrored (symmetric) layout.
   final double mirror;
+
+  /// Shrinks the largest plates (1 = full size). Sheets with many plates
+  /// need smaller ones to stay readable and to fit side by side.
+  final double plateScale;
+
+  /// Most screws that may start entirely out of sight under a plate; null =
+  /// any number.
+  final int? maxHidden;
+
+  /// Also try screw positions between the usual corner / edge / centre ones
+  /// when those are taken. Crowded sheets rarely lay out without it.
+  final bool fineAnchors;
+
+  /// Smallest centre distance between two screws. From 36 up, a tap on any
+  /// part of a visible head lands on that screw, never on a neighbour's
+  /// larger touch circle (22 units around its centre).
+  final double screwGap;
 }
 
 final class GeneratedLevel {
@@ -101,6 +122,8 @@ final class LevelGenerator {
           if (board.blockers[s].isNotEmpty) s,
       ];
       if (blocked.length < spec.minBlocked) continue;
+      final maxHidden = spec.maxHidden;
+      if (maxHidden != null && hiddenScrews(draft) > maxHidden) continue;
 
       // Smallest tray that still solves it.
       int? cMin;
@@ -196,6 +219,11 @@ final class LevelGenerator {
       final p = placed[i];
       final anchors = _anchors(p, rng);
       rng.shuffle(anchors);
+      if (spec.fineAnchors) {
+        final extra = _fineAnchors(p);
+        rng.shuffle(extra);
+        anchors.addAll(extra);
+      }
       final want = rng.range(spec.screwsPerPanel.$1, spec.screwsPerPanel.$2);
       final chosen = <(double, double)>[];
       final twin = p.twin;
@@ -203,7 +231,7 @@ final class LevelGenerator {
       if (twinScrews != null) {
         // Mirror image of the twin's screws keeps symmetric boards symmetric.
         final mirrored = [for (final t in twinScrews) (kBoardUnits - t.$1, t.$2)];
-        if (mirrored.every((a) => _screwOk(a, p, placed, [...all, ...mirrored.where((m) => m != a)]))) {
+        if (mirrored.every((a) => _screwOk(a, p, placed, [...all, ...mirrored.where((m) => m != a)], spec.screwGap))) {
           chosen.addAll(mirrored);
           all.addAll(mirrored);
         }
@@ -217,13 +245,13 @@ final class LevelGenerator {
           if (a.$1 > kBoardUnits / 2) continue; // pick from the left half
           final m = (kBoardUnits - a.$1, a.$2);
           if (chosen.length + 2 > want + 1) continue;
-          if (_screwOk(a, p, placed, all) && _screwOk(m, p, placed, [...all, a])) {
+          if (_screwOk(a, p, placed, all, spec.screwGap) && _screwOk(m, p, placed, [...all, a], spec.screwGap)) {
             chosen.addAll([a, m]);
             all.addAll([a, m]);
           }
           continue;
         }
-        if (_screwOk(a, p, placed, all)) {
+        if (_screwOk(a, p, placed, all, spec.screwGap)) {
           chosen.add(a);
           all.add(a);
         }
@@ -293,15 +321,15 @@ final class LevelGenerator {
     final circle = depth > 0 && rng.chance(spec.circleChance);
     _P p;
     if (circle) {
-      final dMax = (176 - 96 * t).round();
+      final dMax = ((176 - 96 * t) * spec.plateScale).round();
       final d = rng.snapped(64, math.max(68, dMax), 4).toDouble();
       final x = rng.snapped(12, (288 - d).round(), 4).toDouble();
       final y = rng.snapped(12, (288 - d).round(), 4).toDouble();
       p = _P(x, y, d, d, d / 2, depth, circle: true);
     } else {
       final wide = rng.chance(0.5);
-      final long = rng.snapped((200 - 80 * t).round(), (276 - 60 * t).round(), 4);
-      final short = rng.snapped(40, math.max(44, (200 - 130 * t).round()), 4);
+      final long = rng.snapped(((200 - 80 * t) * spec.plateScale).round(), ((276 - 60 * t) * spec.plateScale).round(), 4);
+      final short = rng.snapped(40, math.max(44, ((200 - 130 * t) * spec.plateScale).round()), 4);
       final w = (wide ? long : short).toDouble();
       final h = (wide ? short : long).toDouble();
       final x = rng.snapped(12, (288 - w).round(), 4).toDouble();
@@ -394,11 +422,18 @@ final class LevelGenerator {
     return out;
   }
 
+  /// A 10-unit grid over the plate, tried after the tidy [_anchors].
+  List<(double, double)> _fineAnchors(_P p) => [
+    for (var x = p.x + 14; x <= p.x + p.w - 14; x += 10)
+      for (var y = p.y + 14; y <= p.y + p.h - 14; y += 10) (x, y),
+  ];
+
   bool _screwOk(
     (double, double) a,
     _P own,
     List<_P> placed,
     List<(double, double)> existing,
+    double gap,
   ) {
     final (x, y) = a;
     final ownPanel = own.toPanel();
@@ -409,7 +444,7 @@ final class LevelGenerator {
     for (final e in existing) {
       final dx = e.$1 - x;
       final dy = e.$2 - y;
-      if (dx * dx + dy * dy < (kMinScrewSpacing + 2) * (kMinScrewSpacing + 2)) {
+      if (dx * dx + dy * dy < gap * gap) {
         return false;
       }
     }
@@ -436,6 +471,12 @@ final class LevelGenerator {
     return true;
   }
 }
+
+/// Screws whose whole head sits under a higher plate at the start.
+int hiddenScrews(Level level) => level.screws.where((s) {
+  final depth = level.panelById(s.panelId).depth;
+  return level.panels.any((p) => p.depth > depth && p.visualSignedDistance(s.x, s.y) <= -kScrewOverlapRadius);
+}).length;
 
 /// 1 … 10, from size and how punishing random play is.
 int rateDifficulty(SolverAnalysis a, int screws) {

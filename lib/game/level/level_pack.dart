@@ -1,7 +1,7 @@
 import '../domain/level.dart';
 
 /// One chapter's worth of sheets - the unit bundled in assets and served by
-/// the API for chapters beyond the bundled five.
+/// the API for chapters beyond the bundled ones.
 final class LevelPack {
   const LevelPack({
     required this.chapter,

@@ -10,8 +10,8 @@ import '../game/generator/daily.dart';
 import '../game/level/level_pack.dart';
 import '../game/level/validator.dart';
 
-/// Source of every sheet: the five bundled chapter packs (identical on every
-/// install), packs downloaded from the API for chapter 6+, and the daily
+/// Source of every sheet: the bundled chapter packs (identical on every
+/// install), packs downloaded from the API for later chapters, and the daily
 /// sheet generated from the date.
 class LevelRepository {
   LevelRepository(this._db, {AssetBundle? bundle}) : _bundle = bundle ?? rootBundle;
@@ -29,6 +29,9 @@ class LevelRepository {
       _packs[c] = LevelPack.fromJson((jsonDecode(raw) as Map).cast());
     }
     for (final row in await _db.select(_db.levelPacks).get()) {
+      // A chapter that used to be a download may ship in the app later; the
+      // bundled sheets win, so every install plays the same ones.
+      if (row.chapter <= kBundledChapters) continue;
       try {
         _packs[row.chapter] = LevelPack.fromJson((jsonDecode(row.json) as Map).cast());
       } on Object {

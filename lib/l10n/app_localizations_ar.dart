@@ -299,9 +299,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get fiveChapters => 'خمسة فصول';
-
-  @override
   String get chaptersTitle => 'الفصول';
 
   @override
@@ -363,6 +360,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dailySheet => 'الورقة اليومية';
+
+  @override
+  String get dailyInviteBody => 'ورقة واحدة كل يوم، نفسها للجميع.';
+
+  @override
+  String dailyStreakDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'سلسلة $days يوم',
+      many: 'سلسلة $days يومًا',
+      few: 'سلسلة $days أيام',
+      two: 'سلسلة يومين',
+      one: 'سلسلة يوم واحد',
+      zero: 'لا سلسلة',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get dailyTitle => 'العنوان';
@@ -888,6 +903,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get badgeChiefEngineer => 'كبير المهندسين';
 
   @override
+  String get badgeMasterOfTheShop => 'سيد الورشة';
+
+  @override
   String get badgeCleanWork => 'عمل نظيف';
 
   @override
@@ -1292,6 +1310,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chapterName5 => 'البنّاء الماهر';
 
   @override
+  String get chapterName6 => 'آلية الساعة';
+
+  @override
+  String get chapterName7 => 'ورشة المرايا';
+
+  @override
+  String get chapterName8 => 'التجميع الكبير';
+
+  @override
   String get chapterGoal1 => 'اضغط، فُك، حرّر';
 
   @override
@@ -1307,6 +1334,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chapterGoal5 => 'كل شيء، بإنصاف';
 
   @override
+  String get chapterGoal6 => 'عجلات فوق عجلات';
+
+  @override
+  String get chapterGoal7 => 'نصفان وخطة واحدة';
+
+  @override
+  String get chapterGoal8 => 'أكبر الأوراق حتى الآن';
+
+  @override
   String get chapterPitch1 => 'اضغط برغيًا. أسقط لوحًا. هذه هي القاعدة كلها.';
 
   @override
@@ -1320,6 +1356,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get chapterPitch5 => 'أكوام عميقة، وكل الأفكار معًا. خذ وقتك.';
+
+  @override
+  String get chapterPitch6 =>
+      'ألواح دائرية مكدّسة كالتروس. أوراق أطول بالهدوء نفسه.';
+
+  @override
+  String get chapterPitch7 =>
+      'اليسار يطابق اليمين. اعمل على جانب واحد في كل مرة.';
+
+  @override
+  String get chapterPitch8 =>
+      'أكوام عالية وألواح كثيرة. لا عجلة: طبقة واحدة في كل مرة.';
 
   @override
   String chapterNameDrawingSet(String number) {
@@ -1351,6 +1399,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mechanicSupports => 'الدعامات';
 
   @override
+  String get mechanicRoundStacks => 'أكوام دائرية';
+
+  @override
+  String get mechanicMirrored => 'تناظر';
+
+  @override
+  String get mechanicTallStacks => 'أكوام عالية';
+
+  @override
   String get sheetObjective004 => 'ارفع اللوح العلوي لتصل إلى البرغي تحته';
 
   @override
@@ -1380,6 +1437,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sheetObjective081 => 'كل ما تعلمته. خذ وقتك';
+
+  @override
+  String get sheetObjective101 => 'عجلات فوق عجلات. ابدأ بالعليا';
+
+  @override
+  String get sheetObjective121 =>
+      'الجانبان متطابقان. اعمل على جانب واحد في كل مرة';
+
+  @override
+  String get sheetObjective141 => 'كومة عالية. فكّكها طبقة تلو الأخرى';
 
   @override
   String get themeNameBlueprint => 'المخطط النظيف';
@@ -1703,4 +1770,184 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sheetTitle100 => 'التوقيع النهائي';
+
+  @override
+  String get sheetTitle101 => 'النابض الرئيسي';
+
+  @override
+  String get sheetTitle102 => 'الترس الصغير';
+
+  @override
+  String get sheetTitle103 => 'السقاطة';
+
+  @override
+  String get sheetTitle104 => 'دقّات هادئة';
+
+  @override
+  String get sheetTitle105 => 'سلسلة التروس';
+
+  @override
+  String get sheetTitle106 => 'الحدّافة';
+
+  @override
+  String get sheetTitle107 => 'الترس الوسيط';
+
+  @override
+  String get sheetTitle108 => 'عجلة الاتزان';
+
+  @override
+  String get sheetTitle109 => 'ساعة فراغ';
+
+  @override
+  String get sheetTitle110 => 'ميزان الساعة';
+
+  @override
+  String get sheetTitle111 => 'محمل الكريات';
+
+  @override
+  String get sheetTitle112 => 'نتوء الكامة';
+
+  @override
+  String get sheetTitle113 => 'ترس السلسلة';
+
+  @override
+  String get sheetTitle114 => 'استراحة شاي';
+
+  @override
+  String get sheetTitle115 => 'التروس الكوكبية';
+
+  @override
+  String get sheetTitle116 => 'لوح الميناء';
+
+  @override
+  String get sheetTitle117 => 'البكرة';
+
+  @override
+  String get sheetTitle118 => 'عجلة التاج';
+
+  @override
+  String get sheetTitle119 => 'تعبئة سهلة';
+
+  @override
+  String get sheetTitle120 => 'الحركة الكبرى';
+
+  @override
+  String get sheetTitle121 => 'خط المنتصف';
+
+  @override
+  String get sheetTitle122 => 'يسار ويمين';
+
+  @override
+  String get sheetTitle123 => 'زوج متطابق';
+
+  @override
+  String get sheetTitle124 => 'ماء ساكن';
+
+  @override
+  String get sheetTitle125 => 'صفحتان متقابلتان';
+
+  @override
+  String get sheetTitle126 => 'عارضتان توأم';
+
+  @override
+  String get sheetTitle127 => 'مفصلة الفراشة';
+
+  @override
+  String get sheetTitle128 => 'باب بمصراعين';
+
+  @override
+  String get sheetTitle129 => 'صدى هادئ';
+
+  @override
+  String get sheetTitle130 => 'عارضة التوازن';
+
+  @override
+  String get sheetTitle131 => 'النظير';
+
+  @override
+  String get sheetTitle132 => 'العمود المشقوق';
+
+  @override
+  String get sheetTitle133 => 'المسطرة القابلة للطي';
+
+  @override
+  String get sheetTitle134 => 'نصف يوم';
+
+  @override
+  String get sheetTitle135 => 'القنطرة';
+
+  @override
+  String get sheetTitle136 => 'أعمدة مزدوجة';
+
+  @override
+  String get sheetTitle137 => 'حامل النشر';
+
+  @override
+  String get sheetTitle138 => 'الانعكاس';
+
+  @override
+  String get sheetTitle139 => 'طيّة ناعمة';
+
+  @override
+  String get sheetTitle140 => 'تناظر تام';
+
+  @override
+  String get sheetTitle141 => 'حجر الأساس';
+
+  @override
+  String get sheetTitle142 => 'السقالة';
+
+  @override
+  String get sheetTitle143 => 'ذراع الرافعة';
+
+  @override
+  String get sheetTitle144 => 'أرض مستوية';
+
+  @override
+  String get sheetTitle145 => 'العارضة الكبرى';
+
+  @override
+  String get sheetTitle146 => 'صفيحة المرجل';
+
+  @override
+  String get sheetTitle147 => 'التوربين';
+
+  @override
+  String get sheetTitle148 => 'الجسر المتحرك';
+
+  @override
+  String get sheetTitle149 => 'صافرة الغداء';
+
+  @override
+  String get sheetTitle150 => 'بوابة الهويس';
+
+  @override
+  String get sheetTitle151 => 'الحوض الجاف';
+
+  @override
+  String get sheetTitle152 => 'قطاع الهيكل';
+
+  @override
+  String get sheetTitle153 => 'المنارة';
+
+  @override
+  String get sheetTitle154 => 'عطلة طويلة';
+
+  @override
+  String get sheetTitle155 => 'المرصد';
+
+  @override
+  String get sheetTitle156 => 'القاطرة';
+
+  @override
+  String get sheetTitle157 => 'حظيرة القاطرات';
+
+  @override
+  String get sheetTitle158 => 'برج الساعة';
+
+  @override
+  String get sheetTitle159 => 'اللمعة الأخيرة';
+
+  @override
+  String get sheetTitle160 => 'الافتتاح الكبير';
 }

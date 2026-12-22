@@ -35,6 +35,7 @@ final class GameplayCallbacks {
     this.secondaryLabel,
     this.onSecondary,
     this.onShare,
+    this.dailyInvite,
   });
 
   /// Pause → EXIT TO SHEETS, result → SHEETS.
@@ -47,6 +48,10 @@ final class GameplayCallbacks {
 
   /// Daily sheets: share the result (the rect anchors the iPad popover).
   final void Function(LevelResult result, Rect? origin)? onShare;
+
+  /// Today's daily sheet, offered as a quiet row on the result card (null:
+  /// not now, see DailyInvite).
+  final Widget? dailyInvite;
 }
 
 /// 07 Gameplay (+ 08 feedback states, 09 pause, 10 stuck, 11 complete,
@@ -515,6 +520,7 @@ class _GameplayScreenState extends State<GameplayScreen>
           onReplay: widget.callbacks.onReplay,
           onSheets: widget.callbacks.onSecondary ?? widget.callbacks.onExit,
           onShare: widget.callbacks.onShare == null ? null : (origin) => widget.callbacks.onShare!(result, origin),
+          dailyInvite: widget.callbacks.dailyInvite,
           onCoinsCounted: () {
             widget.feedback.coins();
             if (mounted) setState(() => _coinsCounted = true);

@@ -446,10 +446,6 @@
       }
     }
   },
-  "fiveChapters": "Five chapters",
-  "@fiveChapters": {
-    "description": "Title of the campaign screen when exactly five chapters exist."
-  },
   "chaptersTitle": "Chapters",
   "@chaptersTitle": {
     "description": "Title of the campaign screen when more chapters were downloaded."
@@ -533,6 +529,19 @@
   "dailySheet": "DAILY SHEET",
   "@dailySheet": {
     "description": "Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Small caption at the top of the daily screen."
+  },
+  "dailyInviteBody": "One sheet a day, the same for everyone.",
+  "@dailyInviteBody": {
+    "description": "Shown under the name of today's daily sheet on the result card, once a day, to introduce the daily sheet. Calm and friendly, no pressure."
+  },
+  "dailyStreakDays": "{days, plural, =1{1-day streak} other{{days}-day streak}}",
+  "@dailyStreakDays": {
+    "description": "The current daily streak, 1 day or more. Shown under the name of today's daily sheet on the result card, and read by screen readers on the home screen.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
   },
   "dailyTitle": "TITLE",
   "@dailyTitle": {
@@ -1312,6 +1321,10 @@
   "@badgeChiefEngineer": {
     "description": "Badge name: 100 sheets cleared. Highest workshop rank."
   },
+  "badgeMasterOfTheShop": "Master of the Shop",
+  "@badgeMasterOfTheShop": {
+    "description": "Badge name: 160 sheets cleared (the whole campaign). One rank above Chief Engineer."
+  },
   "badgeCleanWork": "Clean Work",
   "@badgeCleanWork": {
     "description": "Badge name: mastery on 10 sheets (cleared without hints or restarts)."
@@ -1940,6 +1953,18 @@
   "@chapterName5": {
     "description": "Name of chapter 5 of the campaign. Shown as a title on the home screen, campaign card, chapter map and chapter complete screen (very large there, followed by a full stop). Also the name of the chapter 5 badge. Keep it short (max ~18 characters)."
   },
+  "chapterName6": "Clockwork",
+  "@chapterName6": {
+    "description": "Name of chapter 6 of the campaign. Shown as a title on the home screen, campaign card, chapter map and chapter complete screen (very large there, followed by a full stop). Also the name of the chapter 6 badge. Keep it short (max ~18 characters)."
+  },
+  "chapterName7": "Mirror Works",
+  "@chapterName7": {
+    "description": "Name of chapter 7 of the campaign. Shown as a title on the home screen, campaign card, chapter map and chapter complete screen (very large there, followed by a full stop). Also the name of the chapter 7 badge. Keep it short (max ~18 characters)."
+  },
+  "chapterName8": "Grand Assembly",
+  "@chapterName8": {
+    "description": "Name of chapter 8 of the campaign. Shown as a title on the home screen, campaign card, chapter map and chapter complete screen (very large there, followed by a full stop). Also the name of the chapter 8 badge. Keep it short (max ~18 characters)."
+  },
   "chapterGoal1": "Tap, remove, release",
   "@chapterGoal1": {
     "description": "One-line caption under the chapter 1 name (\"Workshop Basics\") on its campaign card. Max ~28 characters."
@@ -1960,6 +1985,18 @@
   "@chapterGoal5": {
     "description": "One-line caption under the chapter 5 name (\"Master Builder\") on its campaign card. Max ~28 characters."
   },
+  "chapterGoal6": "Wheels upon wheels",
+  "@chapterGoal6": {
+    "description": "One-line caption under the chapter 6 name (\"Clockwork\") on its campaign card. Max ~28 characters."
+  },
+  "chapterGoal7": "Two halves, one plan",
+  "@chapterGoal7": {
+    "description": "One-line caption under the chapter 7 name (\"Mirror Works\") on its campaign card. Max ~28 characters."
+  },
+  "chapterGoal8": "The biggest sheets yet",
+  "@chapterGoal8": {
+    "description": "One-line caption under the chapter 8 name (\"Grand Assembly\") on its campaign card. Max ~28 characters."
+  },
   "chapterPitch1": "Tap a screw. Drop a plate. That is the whole rule.",
   "@chapterPitch1": {
     "description": "One-line teaser for chapter 1 (\"Workshop Basics\"), shown on the previous chapter's completion screen."
@@ -1979,6 +2016,18 @@
   "chapterPitch5": "Deep stacks, every idea at once. Take your time.",
   "@chapterPitch5": {
     "description": "One-line teaser for chapter 5 (\"Master Builder\"), shown on the previous chapter's completion screen."
+  },
+  "chapterPitch6": "Round plates, stacked like gears. Longer sheets, same calm.",
+  "@chapterPitch6": {
+    "description": "One-line teaser for chapter 6 (\"Clockwork\"), shown on the previous chapter's completion screen."
+  },
+  "chapterPitch7": "Left matches right. Work one side at a time.",
+  "@chapterPitch7": {
+    "description": "One-line teaser for chapter 7 (\"Mirror Works\"), shown on the previous chapter's completion screen."
+  },
+  "chapterPitch8": "Tall stacks, many plates. No rush: one layer at a time.",
+  "@chapterPitch8": {
+    "description": "One-line teaser for chapter 8 (\"Grand Assembly\"), shown on the previous chapter's completion screen."
   },
   "chapterNameDrawingSet": "Drawing Set {number}",
   "@chapterNameDrawingSet": {
@@ -2023,6 +2072,18 @@
   "@mechanicSupports": {
     "description": "Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Short tag for a puzzle mechanic (one plate holds down others), shown as \"NEW: ...\" on the chapter map. Max ~14 characters."
   },
+  "mechanicRoundStacks": "ROUND STACKS",
+  "@mechanicRoundStacks": {
+    "description": "Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Mechanic tag used inside \"NEW: ...\" on the chapter map: sheets built from round plates stacked on each other. Very short."
+  },
+  "mechanicMirrored": "MIRRORED",
+  "@mechanicMirrored": {
+    "description": "Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Mechanic tag used inside \"NEW: ...\" on the chapter map: sheets whose left and right halves match. Very short."
+  },
+  "mechanicTallStacks": "TALL STACKS",
+  "@mechanicTallStacks": {
+    "description": "Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Mechanic tag used inside \"NEW: ...\" on the chapter map: sheets with many layers. Very short."
+  },
   "sheetObjective004": "LIFT THE TOP PLATE TO REACH THE SCREW BELOW",
   "@sheetObjective004": {
     "description": "Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Objective chip shown above the board on sheet 4 until the first move (the app adds an arrow in front). Plate tags like PL-04 must stay as is. Max ~48 characters."
@@ -2062,6 +2123,18 @@
   "sheetObjective081": "EVERYTHING YOU HAVE LEARNED. TAKE YOUR TIME",
   "@sheetObjective081": {
     "description": "Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Objective chip shown above the board on sheet 81 until the first move (the app adds an arrow in front). Plate tags like PL-04 must stay as is. Max ~48 characters."
+  },
+  "sheetObjective101": "WHEELS UPON WHEELS. START WITH THE TOP ONE",
+  "@sheetObjective101": {
+    "description": "Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Objective chip shown above the board on sheet 101 until the first move (the app adds an arrow in front). Max ~48 characters."
+  },
+  "sheetObjective121": "BOTH SIDES MATCH. WORK ONE SIDE AT A TIME",
+  "@sheetObjective121": {
+    "description": "Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Objective chip shown above the board on sheet 121 until the first move (the app adds an arrow in front). Max ~48 characters."
+  },
+  "sheetObjective141": "A TALL STACK. TAKE IT ONE LAYER AT A TIME",
+  "@sheetObjective141": {
+    "description": "Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Objective chip shown above the board on sheet 141 until the first move (the app adds an arrow in front). Max ~48 characters."
   },
   "themeNameBlueprint": "Clean Blueprint",
   "@themeNameBlueprint": {
@@ -2497,5 +2570,245 @@
   "sheetTitle100": "Sign Off",
   "@sheetTitle100": {
     "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 100 (chapter 5), also used for daily sheets. Workshop and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header, chapter map and daily card. Max ~18 characters."
+  },
+  "sheetTitle101": "Mainspring",
+  "@sheetTitle101": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 101 (chapter 6). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle102": "Pinion",
+  "@sheetTitle102": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 102 (chapter 6). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle103": "Ratchet",
+  "@sheetTitle103": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 103 (chapter 6). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle104": "Slow Tick",
+  "@sheetTitle104": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 104 (chapter 6). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle105": "Gear Train",
+  "@sheetTitle105": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 105 (chapter 6). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle106": "Flywheel",
+  "@sheetTitle106": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 106 (chapter 6). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle107": "Idler Gear",
+  "@sheetTitle107": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 107 (chapter 6). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle108": "Balance Wheel",
+  "@sheetTitle108": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 108 (chapter 6). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle109": "Idle Hour",
+  "@sheetTitle109": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 109 (chapter 6). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle110": "Escapement",
+  "@sheetTitle110": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 110 (chapter 6). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle111": "Ball Bearing",
+  "@sheetTitle111": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 111 (chapter 6). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle112": "Cam Lobe",
+  "@sheetTitle112": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 112 (chapter 6). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle113": "Sprocket",
+  "@sheetTitle113": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 113 (chapter 6). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle114": "Tea Break",
+  "@sheetTitle114": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 114 (chapter 6). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle115": "Planet Gears",
+  "@sheetTitle115": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 115 (chapter 6). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle116": "Dial Plate",
+  "@sheetTitle116": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 116 (chapter 6). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle117": "Pulley",
+  "@sheetTitle117": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 117 (chapter 6). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle118": "Crown Wheel",
+  "@sheetTitle118": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 118 (chapter 6). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle119": "Easy Winding",
+  "@sheetTitle119": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 119 (chapter 6). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle120": "Grand Movement",
+  "@sheetTitle120": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 120 (chapter 6). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle121": "Center Line",
+  "@sheetTitle121": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 121 (chapter 7). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle122": "Left and Right",
+  "@sheetTitle122": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 122 (chapter 7). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle123": "Matched Pair",
+  "@sheetTitle123": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 123 (chapter 7). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle124": "Still Water",
+  "@sheetTitle124": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 124 (chapter 7). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle125": "Book Match",
+  "@sheetTitle125": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 125 (chapter 7). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle126": "Twin Beams",
+  "@sheetTitle126": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 126 (chapter 7). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle127": "Butterfly Hinge",
+  "@sheetTitle127": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 127 (chapter 7). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle128": "Double Doors",
+  "@sheetTitle128": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 128 (chapter 7). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle129": "Quiet Echo",
+  "@sheetTitle129": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 129 (chapter 7). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle130": "Balance Beam",
+  "@sheetTitle130": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 130 (chapter 7). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle131": "Counterpart",
+  "@sheetTitle131": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 131 (chapter 7). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle132": "Split Shaft",
+  "@sheetTitle132": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 132 (chapter 7). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle133": "Folding Rule",
+  "@sheetTitle133": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 133 (chapter 7). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle134": "Half Day",
+  "@sheetTitle134": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 134 (chapter 7). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle135": "Archway",
+  "@sheetTitle135": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 135 (chapter 7). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle136": "Paired Columns",
+  "@sheetTitle136": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 136 (chapter 7). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle137": "Sawhorse",
+  "@sheetTitle137": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 137 (chapter 7). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle138": "Reflection",
+  "@sheetTitle138": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 138 (chapter 7). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle139": "Soft Fold",
+  "@sheetTitle139": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 139 (chapter 7). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle140": "True Symmetry",
+  "@sheetTitle140": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 140 (chapter 7). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle141": "First Stone",
+  "@sheetTitle141": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 141 (chapter 8). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle142": "Scaffold",
+  "@sheetTitle142": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 142 (chapter 8). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle143": "Crane Arm",
+  "@sheetTitle143": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 143 (chapter 8). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle144": "Level Ground",
+  "@sheetTitle144": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 144 (chapter 8). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle145": "Main Girder",
+  "@sheetTitle145": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 145 (chapter 8). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle146": "Boiler Plate",
+  "@sheetTitle146": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 146 (chapter 8). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle147": "Turbine",
+  "@sheetTitle147": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 147 (chapter 8). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle148": "Drawbridge",
+  "@sheetTitle148": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 148 (chapter 8). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle149": "Lunch Whistle",
+  "@sheetTitle149": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 149 (chapter 8). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle150": "Lock Gate",
+  "@sheetTitle150": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 150 (chapter 8). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle151": "Dry Dock",
+  "@sheetTitle151": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 151 (chapter 8). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle152": "Hull Section",
+  "@sheetTitle152": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 152 (chapter 8). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle153": "Lighthouse",
+  "@sheetTitle153": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 153 (chapter 8). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle154": "Long Weekend",
+  "@sheetTitle154": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 154 (chapter 8). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle155": "Observatory",
+  "@sheetTitle155": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 155 (chapter 8). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle156": "Locomotive",
+  "@sheetTitle156": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 156 (chapter 8). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle157": "Roundhouse",
+  "@sheetTitle157": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 157 (chapter 8). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle158": "Clock Tower",
+  "@sheetTitle158": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 158 (chapter 8). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle159": "Last Polish",
+  "@sheetTitle159": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 159 (chapter 8). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "sheetTitle160": "Grand Opening",
+  "@sheetTitle160": {
+    "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 160 (chapter 8). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
   }
 }

@@ -283,9 +283,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get fiveChapters => 'Fünf Kapitel';
-
-  @override
   String get chaptersTitle => 'Kapitel';
 
   @override
@@ -339,6 +336,20 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get dailySheet => 'TAGESBLATT';
+
+  @override
+  String get dailyInviteBody => 'Ein Blatt pro Tag, für alle dasselbe.';
+
+  @override
+  String dailyStreakDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days Tage in Folge',
+      one: '1 Tag in Folge',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get dailyTitle => 'TITEL';
@@ -842,6 +853,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get badgeChiefEngineer => 'Chefingenieur';
 
   @override
+  String get badgeMasterOfTheShop => 'Werkmeister';
+
+  @override
   String get badgeCleanWork => 'Saubere Arbeit';
 
   @override
@@ -1253,6 +1267,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get chapterName5 => 'Baumeister';
 
   @override
+  String get chapterName6 => 'Uhrwerk';
+
+  @override
+  String get chapterName7 => 'Spiegelwerk';
+
+  @override
+  String get chapterName8 => 'Große Montage';
+
+  @override
   String get chapterGoal1 => 'Tippen, lösen, freigeben';
 
   @override
@@ -1266,6 +1289,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get chapterGoal5 => 'Alles, und immer fair';
+
+  @override
+  String get chapterGoal6 => 'Räder über Räder';
+
+  @override
+  String get chapterGoal7 => 'Zwei Hälften, ein Plan';
+
+  @override
+  String get chapterGoal8 => 'Die größten Blätter bisher';
 
   @override
   String get chapterPitch1 =>
@@ -1286,6 +1318,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get chapterPitch5 =>
       'Tiefe Stapel, alle Ideen auf einmal. Lass dir Zeit.';
+
+  @override
+  String get chapterPitch6 =>
+      'Runde Platten, gestapelt wie Zahnräder. Längere Blätter, gleiche Ruhe.';
+
+  @override
+  String get chapterPitch7 =>
+      'Links gleicht rechts. Nimm dir eine Seite nach der anderen vor.';
+
+  @override
+  String get chapterPitch8 =>
+      'Hohe Stapel, viele Platten. Keine Eile: Schicht für Schicht.';
 
   @override
   String chapterNameDrawingSet(String number) {
@@ -1315,6 +1359,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get mechanicSupports => 'STÜTZEN';
+
+  @override
+  String get mechanicRoundStacks => 'RUNDE STAPEL';
+
+  @override
+  String get mechanicMirrored => 'GESPIEGELT';
+
+  @override
+  String get mechanicTallStacks => 'HOHE STAPEL';
 
   @override
   String get sheetObjective004 =>
@@ -1347,6 +1400,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sheetObjective081 => 'ALLES, WAS DU GELERNT HAST. LASS DIR ZEIT';
+
+  @override
+  String get sheetObjective101 => 'RÄDER ÜBER RÄDER. FANG GANZ OBEN AN';
+
+  @override
+  String get sheetObjective121 => 'BEIDE SEITEN GLEICH. EINE NACH DER ANDEREN';
+
+  @override
+  String get sheetObjective141 => 'EIN HOHER STAPEL. SCHICHT FÜR SCHICHT';
 
   @override
   String get themeNameBlueprint => 'Klare Blaupause';
@@ -1670,4 +1732,184 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sheetTitle100 => 'Freigabe';
+
+  @override
+  String get sheetTitle101 => 'Zugfeder';
+
+  @override
+  String get sheetTitle102 => 'Ritzel';
+
+  @override
+  String get sheetTitle103 => 'Ratsche';
+
+  @override
+  String get sheetTitle104 => 'Leises Ticken';
+
+  @override
+  String get sheetTitle105 => 'Räderwerk';
+
+  @override
+  String get sheetTitle106 => 'Schwungrad';
+
+  @override
+  String get sheetTitle107 => 'Zwischenrad';
+
+  @override
+  String get sheetTitle108 => 'Unruh';
+
+  @override
+  String get sheetTitle109 => 'Mußestunde';
+
+  @override
+  String get sheetTitle110 => 'Hemmung';
+
+  @override
+  String get sheetTitle111 => 'Kugellager';
+
+  @override
+  String get sheetTitle112 => 'Nocken';
+
+  @override
+  String get sheetTitle113 => 'Kettenrad';
+
+  @override
+  String get sheetTitle114 => 'Teepause';
+
+  @override
+  String get sheetTitle115 => 'Planetenräder';
+
+  @override
+  String get sheetTitle116 => 'Zifferblatt';
+
+  @override
+  String get sheetTitle117 => 'Riemenscheibe';
+
+  @override
+  String get sheetTitle118 => 'Kronrad';
+
+  @override
+  String get sheetTitle119 => 'Leicht aufgezogen';
+
+  @override
+  String get sheetTitle120 => 'Großes Uhrwerk';
+
+  @override
+  String get sheetTitle121 => 'Mittellinie';
+
+  @override
+  String get sheetTitle122 => 'Links und rechts';
+
+  @override
+  String get sheetTitle123 => 'Passendes Paar';
+
+  @override
+  String get sheetTitle124 => 'Stilles Wasser';
+
+  @override
+  String get sheetTitle125 => 'Aufgeklappt';
+
+  @override
+  String get sheetTitle126 => 'Zwillingsbalken';
+
+  @override
+  String get sheetTitle127 => 'Schmetterlingsband';
+
+  @override
+  String get sheetTitle128 => 'Flügeltür';
+
+  @override
+  String get sheetTitle129 => 'Leises Echo';
+
+  @override
+  String get sheetTitle130 => 'Schwebebalken';
+
+  @override
+  String get sheetTitle131 => 'Gegenstück';
+
+  @override
+  String get sheetTitle132 => 'Geteilte Welle';
+
+  @override
+  String get sheetTitle133 => 'Zollstock';
+
+  @override
+  String get sheetTitle134 => 'Halber Tag';
+
+  @override
+  String get sheetTitle135 => 'Torbogen';
+
+  @override
+  String get sheetTitle136 => 'Säulenpaar';
+
+  @override
+  String get sheetTitle137 => 'Sägebock';
+
+  @override
+  String get sheetTitle138 => 'Spiegelbild';
+
+  @override
+  String get sheetTitle139 => 'Sanfter Falz';
+
+  @override
+  String get sheetTitle140 => 'Echte Symmetrie';
+
+  @override
+  String get sheetTitle141 => 'Grundstein';
+
+  @override
+  String get sheetTitle142 => 'Gerüst';
+
+  @override
+  String get sheetTitle143 => 'Kranarm';
+
+  @override
+  String get sheetTitle144 => 'Ebener Grund';
+
+  @override
+  String get sheetTitle145 => 'Hauptträger';
+
+  @override
+  String get sheetTitle146 => 'Kesselblech';
+
+  @override
+  String get sheetTitle147 => 'Turbine';
+
+  @override
+  String get sheetTitle148 => 'Zugbrücke';
+
+  @override
+  String get sheetTitle149 => 'Mittagspfiff';
+
+  @override
+  String get sheetTitle150 => 'Schleusentor';
+
+  @override
+  String get sheetTitle151 => 'Trockendock';
+
+  @override
+  String get sheetTitle152 => 'Rumpfsektion';
+
+  @override
+  String get sheetTitle153 => 'Leuchtturm';
+
+  @override
+  String get sheetTitle154 => 'Langes Wochenende';
+
+  @override
+  String get sheetTitle155 => 'Sternwarte';
+
+  @override
+  String get sheetTitle156 => 'Lokomotive';
+
+  @override
+  String get sheetTitle157 => 'Lokschuppen';
+
+  @override
+  String get sheetTitle158 => 'Uhrturm';
+
+  @override
+  String get sheetTitle159 => 'Letzter Schliff';
+
+  @override
+  String get sheetTitle160 => 'Große Eröffnung';
 }

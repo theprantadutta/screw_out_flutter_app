@@ -283,9 +283,6 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get fiveChapters => 'पांच अध्याय';
-
-  @override
   String get chaptersTitle => 'अध्याय';
 
   @override
@@ -339,6 +336,20 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get dailySheet => 'रोज़ की शीट';
+
+  @override
+  String get dailyInviteBody => 'हर दिन एक शीट, सबके लिए वही।';
+
+  @override
+  String dailyStreakDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days दिन की स्ट्रीक',
+      one: '1 दिन की स्ट्रीक',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get dailyTitle => 'नाम';
@@ -837,6 +848,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get badgeChiefEngineer => 'चीफ़ इंजीनियर';
 
   @override
+  String get badgeMasterOfTheShop => 'वर्कशॉप के उस्ताद';
+
+  @override
   String get badgeCleanWork => 'साफ़ काम';
 
   @override
@@ -1241,6 +1255,15 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chapterName5 => 'मास्टर बिल्डर';
 
   @override
+  String get chapterName6 => 'घड़ीसाज़ी';
+
+  @override
+  String get chapterName7 => 'दर्पण वर्कशॉप';
+
+  @override
+  String get chapterName8 => 'महा असेंबली';
+
+  @override
   String get chapterGoal1 => 'टैप करें, निकालें, छुड़ाएं';
 
   @override
@@ -1254,6 +1277,15 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get chapterGoal5 => 'सब कुछ, निष्पक्ष ढंग से';
+
+  @override
+  String get chapterGoal6 => 'पहियों पर पहिये';
+
+  @override
+  String get chapterGoal7 => 'दो हिस्से, एक प्लान';
+
+  @override
+  String get chapterGoal8 => 'अब तक की सबसे बड़ी शीट';
 
   @override
   String get chapterPitch1 =>
@@ -1273,6 +1305,18 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get chapterPitch5 => 'गहरी परतें, सारे आइडिया एक साथ। आराम से खेलें।';
+
+  @override
+  String get chapterPitch6 =>
+      'गोल प्लेटें, गियर जैसी जमी हुईं। लंबी शीट, वही सुकून।';
+
+  @override
+  String get chapterPitch7 =>
+      'बायां और दायां एक जैसे हैं। एक बार में एक तरफ़ करें।';
+
+  @override
+  String get chapterPitch8 =>
+      'ऊंचे ढेर, ढेरों प्लेटें। जल्दी नहीं: एक बार में एक परत।';
 
   @override
   String chapterNameDrawingSet(String number) {
@@ -1302,6 +1346,15 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get mechanicSupports => 'सपोर्ट';
+
+  @override
+  String get mechanicRoundStacks => 'गोल ढेर';
+
+  @override
+  String get mechanicMirrored => 'सममित';
+
+  @override
+  String get mechanicTallStacks => 'ऊंचे ढेर';
 
   @override
   String get sheetObjective004 =>
@@ -1334,6 +1387,15 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get sheetObjective081 => 'अब तक का सब कुछ। आराम से खेलें';
+
+  @override
+  String get sheetObjective101 => 'पहियों पर पहिये। सबसे ऊपर से शुरू करें';
+
+  @override
+  String get sheetObjective121 => 'दोनों तरफ़ एक जैसी। एक बार में एक तरफ़ करें';
+
+  @override
+  String get sheetObjective141 => 'ऊंचा ढेर। एक बार में एक परत खोलें';
 
   @override
   String get themeNameBlueprint => 'साफ़ ब्लूप्रिंट';
@@ -1657,4 +1719,184 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get sheetTitle100 => 'मंज़ूरी';
+
+  @override
+  String get sheetTitle101 => 'मेनस्प्रिंग';
+
+  @override
+  String get sheetTitle102 => 'पिनियन';
+
+  @override
+  String get sheetTitle103 => 'रैचेट';
+
+  @override
+  String get sheetTitle104 => 'धीमी टिक-टिक';
+
+  @override
+  String get sheetTitle105 => 'गियर की कतार';
+
+  @override
+  String get sheetTitle106 => 'फ़्लाईव्हील';
+
+  @override
+  String get sheetTitle107 => 'आइडलर गियर';
+
+  @override
+  String get sheetTitle108 => 'बैलेंस व्हील';
+
+  @override
+  String get sheetTitle109 => 'फ़ुर्सत का घंटा';
+
+  @override
+  String get sheetTitle110 => 'एस्केपमेंट';
+
+  @override
+  String get sheetTitle111 => 'बॉल बेयरिंग';
+
+  @override
+  String get sheetTitle112 => 'कैम का उभार';
+
+  @override
+  String get sheetTitle113 => 'स्प्रोकेट';
+
+  @override
+  String get sheetTitle114 => 'चाय का ब्रेक';
+
+  @override
+  String get sheetTitle115 => 'ग्रह गियर';
+
+  @override
+  String get sheetTitle116 => 'डायल प्लेट';
+
+  @override
+  String get sheetTitle117 => 'घिरनी';
+
+  @override
+  String get sheetTitle118 => 'क्राउन व्हील';
+
+  @override
+  String get sheetTitle119 => 'आसान चाबी';
+
+  @override
+  String get sheetTitle120 => 'महा चाल';
+
+  @override
+  String get sheetTitle121 => 'मध्य रेखा';
+
+  @override
+  String get sheetTitle122 => 'बायां और दायां';
+
+  @override
+  String get sheetTitle123 => 'मिलती जोड़ी';
+
+  @override
+  String get sheetTitle124 => 'शांत पानी';
+
+  @override
+  String get sheetTitle125 => 'खुली किताब';
+
+  @override
+  String get sheetTitle126 => 'जुड़वां बीम';
+
+  @override
+  String get sheetTitle127 => 'तितली कब्ज़ा';
+
+  @override
+  String get sheetTitle128 => 'दोहरे दरवाज़े';
+
+  @override
+  String get sheetTitle129 => 'शांत गूंज';
+
+  @override
+  String get sheetTitle130 => 'बैलेंस बीम';
+
+  @override
+  String get sheetTitle131 => 'प्रतिरूप';
+
+  @override
+  String get sheetTitle132 => 'विभाजित शाफ़्ट';
+
+  @override
+  String get sheetTitle133 => 'फ़ोल्डिंग स्केल';
+
+  @override
+  String get sheetTitle134 => 'आधा दिन';
+
+  @override
+  String get sheetTitle135 => 'मेहराब';
+
+  @override
+  String get sheetTitle136 => 'जोड़ीदार खंभे';
+
+  @override
+  String get sheetTitle137 => 'आरी स्टैंड';
+
+  @override
+  String get sheetTitle138 => 'प्रतिबिंब';
+
+  @override
+  String get sheetTitle139 => 'हल्का मोड़';
+
+  @override
+  String get sheetTitle140 => 'सच्ची समरूपता';
+
+  @override
+  String get sheetTitle141 => 'पहला पत्थर';
+
+  @override
+  String get sheetTitle142 => 'मचान';
+
+  @override
+  String get sheetTitle143 => 'क्रेन की बांह';
+
+  @override
+  String get sheetTitle144 => 'समतल ज़मीन';
+
+  @override
+  String get sheetTitle145 => 'मुख्य गर्डर';
+
+  @override
+  String get sheetTitle146 => 'बॉयलर प्लेट';
+
+  @override
+  String get sheetTitle147 => 'टरबाइन';
+
+  @override
+  String get sheetTitle148 => 'उठाऊ पुल';
+
+  @override
+  String get sheetTitle149 => 'लंच की सीटी';
+
+  @override
+  String get sheetTitle150 => 'लॉक गेट';
+
+  @override
+  String get sheetTitle151 => 'सूखी गोदी';
+
+  @override
+  String get sheetTitle152 => 'जहाज़ का ढांचा';
+
+  @override
+  String get sheetTitle153 => 'प्रकाशस्तंभ';
+
+  @override
+  String get sheetTitle154 => 'लंबी छुट्टी';
+
+  @override
+  String get sheetTitle155 => 'वेधशाला';
+
+  @override
+  String get sheetTitle156 => 'रेल इंजन';
+
+  @override
+  String get sheetTitle157 => 'इंजन शेड';
+
+  @override
+  String get sheetTitle158 => 'घंटाघर';
+
+  @override
+  String get sheetTitle159 => 'आख़िरी पॉलिश';
+
+  @override
+  String get sheetTitle160 => 'भव्य उद्घाटन';
 }

@@ -35,7 +35,14 @@ class ChapterMapScreen extends StatefulWidget {
 
 class _ChapterMapScreenState extends State<ChapterMapScreen> {
   late int _chapter = widget.chapter;
+  ScrollController? _chips;
   int? _selected;
+
+  @override
+  void dispose() {
+    _chips?.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -53,6 +60,10 @@ class _ChapterMapScreenState extends State<ChapterMapScreen> {
     final selected = repo.level(selectedId);
     final theme = Cosmetics.resolve(progress.equippedTheme);
 
+    // Five chips fill the row; later chapters start scrolled into view.
+    final chipWidth = math.max((MediaQuery.sizeOf(context).width - 2 * BpSpace.screen - 24) / 5, 48.0);
+    final chips = _chips ??= ScrollController(initialScrollOffset: math.max(0, _chapter - 5) * (chipWidth + 6));
+
     return BpScreenScaffold(
       caption: l.chapterLabel(pad2(_chapter)),
       title: l.chapterName(_chapter, packName: info.name),
@@ -66,15 +77,15 @@ class _ChapterMapScreenState extends State<ChapterMapScreen> {
           SizedBox(
             height: 30,
             child: ListView.separated(
+              controller: chips,
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: BpSpace.screen),
               itemCount: repo.chapterCount,
               separatorBuilder: (_, _) => const SizedBox(width: 6),
               itemBuilder: (context, i) {
                 final c = repo.packs[i].chapter;
-                final width = (MediaQuery.sizeOf(context).width - 2 * BpSpace.screen - 24) / 5;
                 return _ChapterChip(
-                  width: math.max(width, 48),
+                  width: chipWidth,
                   label: pad2(c),
                   done: progress.clearedIn(c) == repo.packs[i].levels.length,
                   selected: c == _chapter,

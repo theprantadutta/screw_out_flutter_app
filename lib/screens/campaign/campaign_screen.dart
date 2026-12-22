@@ -17,7 +17,7 @@ import '../../widgets/bp/bp_buttons.dart';
 import '../../widgets/bp/bp_grid.dart';
 import '../../widgets/bp/bp_screen.dart';
 
-/// Downloads chapter packs past the bundled five. Null = not available yet
+/// Downloads chapter packs past the bundled ones. Null = not available yet
 /// (the card reads MORE SHEETS SOON).
 abstract interface class ChapterPacks {
   /// Chapters the server publishes that aren't installed (or are newer).
@@ -38,6 +38,7 @@ class CampaignScreen extends StatefulWidget {
 }
 
 class _CampaignScreenState extends State<CampaignScreen> {
+  final _currentCard = GlobalKey();
   bool _downloading = false;
   Set<int> _remote = const {};
   StreamSubscription<Set<int>>? _sub;
@@ -45,6 +46,11 @@ class _CampaignScreenState extends State<CampaignScreen> {
   @override
   void initState() {
     super.initState();
+    // Eight chapters don't fit one phone screen: start at the current one.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final card = _currentCard.currentContext;
+      if (card != null) unawaited(Scrollable.ensureVisible(card, alignment: .5));
+    });
     final packs = widget.packs;
     if (packs != null) {
       _sub = packs.availableRemoteChapters.listen((s) {
@@ -72,7 +78,7 @@ class _CampaignScreenState extends State<CampaignScreen> {
 
     return BpScreenScaffold(
       caption: l.theCampaign,
-      title: packs.length == 5 ? l.fiveChapters : l.chaptersTitle,
+      title: l.chaptersTitle,
       trailing: Text(
         l.sheetsCount(progress.totalCleared, repo.totalLevels),
         style: BpType.label.copyWith(letterSpacing: 1.1, color: BpColor.textSecondary, fontFeatures: const [FontFeature.tabularFigures()]),
@@ -82,6 +88,7 @@ class _CampaignScreenState extends State<CampaignScreen> {
         children: [
           for (final pack in packs) ...[
             _ChapterCard(
+              key: pack.chapter == current ? _currentCard : null,
               number: pad2(pack.chapter),
               name: l.chapterName(pack.chapter, packName: pack.name),
               goal: l.chapterGoal(pack.chapter, packGoal: pack.goal),
@@ -168,6 +175,7 @@ class _NumberTile extends StatelessWidget {
 
 class _ChapterCard extends StatelessWidget {
   const _ChapterCard({
+    super.key,
     required this.number,
     required this.name,
     required this.goal,
@@ -247,7 +255,7 @@ class _ChapterCard extends StatelessWidget {
   }
 }
 
-/// Chapter 6+: downloadable drawing sets (or "MORE SHEETS SOON").
+/// Chapters past the bundled ones: downloadable drawing sets (or "MORE SHEETS SOON").
 class _MoreSheetsCard extends StatelessWidget {
   const _MoreSheetsCard({required this.number, required this.downloading, this.onDownload});
 

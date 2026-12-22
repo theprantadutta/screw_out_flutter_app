@@ -42,11 +42,14 @@ final class DailySheets {
     return 'D-${day.toString().padLeft(3, '0')}';
   }
 
+  /// The sheet's title, known without generating the sheet.
+  static String titleFor(DateTime date) => kSheetTitles[(dateKey(date) * 31 + 7) % kDailyTitles];
+
   Level sheetFor(DateTime date) {
     final key = dateKey(date);
     final seed = (key * 2246822519 + kDailyGeneratorVersion * 0x9E3779B1) &
         0x7FFFFFFF;
-    final title = kSheetTitles[(key * 31 + 7) % kSheetTitles.length];
+    final title = titleFor(date);
     final result = generator.generate(
       seed: seed,
       spec: spec,

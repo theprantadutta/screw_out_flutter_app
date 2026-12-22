@@ -216,9 +216,6 @@ class PseudoLongL10n extends AppLocalizationsEn {
   String sheetsCount(int done, int total) => stretch(super.sheetsCount(done, total));
 
   @override
-  String get fiveChapters => stretch(super.fiveChapters);
-
-  @override
   String get chaptersTitle => stretch(super.chaptersTitle);
 
   @override
@@ -253,6 +250,12 @@ class PseudoLongL10n extends AppLocalizationsEn {
 
   @override
   String get dailySheet => stretch(super.dailySheet);
+
+  @override
+  String get dailyInviteBody => stretch(super.dailyInviteBody);
+
+  @override
+  String dailyStreakDays(int days) => stretch(super.dailyStreakDays(days));
 
   @override
   String get dailyTitle => stretch(super.dailyTitle);
@@ -639,6 +642,9 @@ class PseudoLongL10n extends AppLocalizationsEn {
   String get badgeChiefEngineer => stretch(super.badgeChiefEngineer);
 
   @override
+  String get badgeMasterOfTheShop => stretch(super.badgeMasterOfTheShop);
+
+  @override
   String get badgeCleanWork => stretch(super.badgeCleanWork);
 
   @override
@@ -718,6 +724,33 @@ class PseudoLongL10n extends AppLocalizationsEn {
 
   @override
   String get updateReadyRestart => stretch(super.updateReadyRestart);
+
+  @override
+  String get updateAvailableTitle => stretch(super.updateAvailableTitle);
+
+  @override
+  String get updateOfferBody => stretch(super.updateOfferBody);
+
+  @override
+  String updateNoticeBody(String version) => stretch(super.updateNoticeBody(version));
+
+  @override
+  String get updateRequiredTitle => stretch(super.updateRequiredTitle);
+
+  @override
+  String get updateRequiredBody => stretch(super.updateRequiredBody);
+
+  @override
+  String get updateRequiredBodyPlay => stretch(super.updateRequiredBodyPlay);
+
+  @override
+  String get updateNow => stretch(super.updateNow);
+
+  @override
+  String get updateLater => stretch(super.updateLater);
+
+  @override
+  String get updateOpenStoreFailed => stretch(super.updateOpenStoreFailed);
 
   @override
   String get deleteSheetTitle => stretch(super.deleteSheetTitle);
@@ -942,6 +975,15 @@ class PseudoLongL10n extends AppLocalizationsEn {
   String get chapterName5 => stretch(super.chapterName5);
 
   @override
+  String get chapterName6 => stretch(super.chapterName6);
+
+  @override
+  String get chapterName7 => stretch(super.chapterName7);
+
+  @override
+  String get chapterName8 => stretch(super.chapterName8);
+
+  @override
   String get chapterGoal1 => stretch(super.chapterGoal1);
 
   @override
@@ -957,6 +999,15 @@ class PseudoLongL10n extends AppLocalizationsEn {
   String get chapterGoal5 => stretch(super.chapterGoal5);
 
   @override
+  String get chapterGoal6 => stretch(super.chapterGoal6);
+
+  @override
+  String get chapterGoal7 => stretch(super.chapterGoal7);
+
+  @override
+  String get chapterGoal8 => stretch(super.chapterGoal8);
+
+  @override
   String get chapterPitch1 => stretch(super.chapterPitch1);
 
   @override
@@ -970,6 +1021,15 @@ class PseudoLongL10n extends AppLocalizationsEn {
 
   @override
   String get chapterPitch5 => stretch(super.chapterPitch5);
+
+  @override
+  String get chapterPitch6 => stretch(super.chapterPitch6);
+
+  @override
+  String get chapterPitch7 => stretch(super.chapterPitch7);
+
+  @override
+  String get chapterPitch8 => stretch(super.chapterPitch8);
 
   @override
   String chapterNameDrawingSet(String number) => stretch(super.chapterNameDrawingSet(number));
@@ -997,6 +1057,15 @@ class PseudoLongL10n extends AppLocalizationsEn {
 
   @override
   String get mechanicSupports => stretch(super.mechanicSupports);
+
+  @override
+  String get mechanicRoundStacks => stretch(super.mechanicRoundStacks);
+
+  @override
+  String get mechanicMirrored => stretch(super.mechanicMirrored);
+
+  @override
+  String get mechanicTallStacks => stretch(super.mechanicTallStacks);
 
   @override
   String get sheetObjective004 => stretch(super.sheetObjective004);
@@ -1027,6 +1096,15 @@ class PseudoLongL10n extends AppLocalizationsEn {
 
   @override
   String get sheetObjective081 => stretch(super.sheetObjective081);
+
+  @override
+  String get sheetObjective101 => stretch(super.sheetObjective101);
+
+  @override
+  String get sheetObjective121 => stretch(super.sheetObjective121);
+
+  @override
+  String get sheetObjective141 => stretch(super.sheetObjective141);
 
   @override
   String get themeNameBlueprint => stretch(super.themeNameBlueprint);
@@ -1348,4 +1426,184 @@ class PseudoLongL10n extends AppLocalizationsEn {
 
   @override
   String get sheetTitle100 => stretch(super.sheetTitle100);
+
+  @override
+  String get sheetTitle101 => stretch(super.sheetTitle101);
+
+  @override
+  String get sheetTitle102 => stretch(super.sheetTitle102);
+
+  @override
+  String get sheetTitle103 => stretch(super.sheetTitle103);
+
+  @override
+  String get sheetTitle104 => stretch(super.sheetTitle104);
+
+  @override
+  String get sheetTitle105 => stretch(super.sheetTitle105);
+
+  @override
+  String get sheetTitle106 => stretch(super.sheetTitle106);
+
+  @override
+  String get sheetTitle107 => stretch(super.sheetTitle107);
+
+  @override
+  String get sheetTitle108 => stretch(super.sheetTitle108);
+
+  @override
+  String get sheetTitle109 => stretch(super.sheetTitle109);
+
+  @override
+  String get sheetTitle110 => stretch(super.sheetTitle110);
+
+  @override
+  String get sheetTitle111 => stretch(super.sheetTitle111);
+
+  @override
+  String get sheetTitle112 => stretch(super.sheetTitle112);
+
+  @override
+  String get sheetTitle113 => stretch(super.sheetTitle113);
+
+  @override
+  String get sheetTitle114 => stretch(super.sheetTitle114);
+
+  @override
+  String get sheetTitle115 => stretch(super.sheetTitle115);
+
+  @override
+  String get sheetTitle116 => stretch(super.sheetTitle116);
+
+  @override
+  String get sheetTitle117 => stretch(super.sheetTitle117);
+
+  @override
+  String get sheetTitle118 => stretch(super.sheetTitle118);
+
+  @override
+  String get sheetTitle119 => stretch(super.sheetTitle119);
+
+  @override
+  String get sheetTitle120 => stretch(super.sheetTitle120);
+
+  @override
+  String get sheetTitle121 => stretch(super.sheetTitle121);
+
+  @override
+  String get sheetTitle122 => stretch(super.sheetTitle122);
+
+  @override
+  String get sheetTitle123 => stretch(super.sheetTitle123);
+
+  @override
+  String get sheetTitle124 => stretch(super.sheetTitle124);
+
+  @override
+  String get sheetTitle125 => stretch(super.sheetTitle125);
+
+  @override
+  String get sheetTitle126 => stretch(super.sheetTitle126);
+
+  @override
+  String get sheetTitle127 => stretch(super.sheetTitle127);
+
+  @override
+  String get sheetTitle128 => stretch(super.sheetTitle128);
+
+  @override
+  String get sheetTitle129 => stretch(super.sheetTitle129);
+
+  @override
+  String get sheetTitle130 => stretch(super.sheetTitle130);
+
+  @override
+  String get sheetTitle131 => stretch(super.sheetTitle131);
+
+  @override
+  String get sheetTitle132 => stretch(super.sheetTitle132);
+
+  @override
+  String get sheetTitle133 => stretch(super.sheetTitle133);
+
+  @override
+  String get sheetTitle134 => stretch(super.sheetTitle134);
+
+  @override
+  String get sheetTitle135 => stretch(super.sheetTitle135);
+
+  @override
+  String get sheetTitle136 => stretch(super.sheetTitle136);
+
+  @override
+  String get sheetTitle137 => stretch(super.sheetTitle137);
+
+  @override
+  String get sheetTitle138 => stretch(super.sheetTitle138);
+
+  @override
+  String get sheetTitle139 => stretch(super.sheetTitle139);
+
+  @override
+  String get sheetTitle140 => stretch(super.sheetTitle140);
+
+  @override
+  String get sheetTitle141 => stretch(super.sheetTitle141);
+
+  @override
+  String get sheetTitle142 => stretch(super.sheetTitle142);
+
+  @override
+  String get sheetTitle143 => stretch(super.sheetTitle143);
+
+  @override
+  String get sheetTitle144 => stretch(super.sheetTitle144);
+
+  @override
+  String get sheetTitle145 => stretch(super.sheetTitle145);
+
+  @override
+  String get sheetTitle146 => stretch(super.sheetTitle146);
+
+  @override
+  String get sheetTitle147 => stretch(super.sheetTitle147);
+
+  @override
+  String get sheetTitle148 => stretch(super.sheetTitle148);
+
+  @override
+  String get sheetTitle149 => stretch(super.sheetTitle149);
+
+  @override
+  String get sheetTitle150 => stretch(super.sheetTitle150);
+
+  @override
+  String get sheetTitle151 => stretch(super.sheetTitle151);
+
+  @override
+  String get sheetTitle152 => stretch(super.sheetTitle152);
+
+  @override
+  String get sheetTitle153 => stretch(super.sheetTitle153);
+
+  @override
+  String get sheetTitle154 => stretch(super.sheetTitle154);
+
+  @override
+  String get sheetTitle155 => stretch(super.sheetTitle155);
+
+  @override
+  String get sheetTitle156 => stretch(super.sheetTitle156);
+
+  @override
+  String get sheetTitle157 => stretch(super.sheetTitle157);
+
+  @override
+  String get sheetTitle158 => stretch(super.sheetTitle158);
+
+  @override
+  String get sheetTitle159 => stretch(super.sheetTitle159);
+
+  @override
+  String get sheetTitle160 => stretch(super.sheetTitle160);
 }

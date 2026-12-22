@@ -1,8 +1,11 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:screw_out/game/domain/board.dart';
+import 'package:screw_out/game/domain/level.dart';
+import 'package:screw_out/game/domain/move_result.dart';
 import 'package:screw_out/game/engine/engine.dart';
 import 'package:screw_out/game/engine/solver.dart';
 import 'package:screw_out/game/generator/curriculum.dart';
@@ -51,7 +54,7 @@ void main() {
     }
   });
 
-  test('bundled packs: 100 contiguous, valid sheets', () {
+  test('bundled packs: 160 contiguous, valid sheets', () {
     var expected = 1;
     for (var c = 1; c <= kBundledChapters; c++) {
       final pack = LevelPack.fromJson(
@@ -65,7 +68,99 @@ void main() {
         expect(level.id, expected++);
         expect(level.chapter, c);
         expect(validateLevel(level), isEmpty, reason: level.code);
+        expect(level.title, titleFor(level.id));
       }
+    }
+    expect(expected - 1, 160);
+  });
+
+  test('sheet titles: one per bundled sheet, never repeated', () {
+    expect(kSheetTitles, hasLength(kBundledChapters * kLevelsPerChapter));
+    expect(kSheetTitles.toSet(), hasLength(kSheetTitles.length));
+  });
+
+  test('daily titles are pinned: more campaign sheets never rename a daily', () {
+    // Recorded with the 100-title list the daily shipped with.
+    expect(kDailyTitles, 100);
+    expect(DailySheets.titleFor(DateTime(2026, 10, 15)), 'Saddle');
+    expect(DailySheets.titleFor(DateTime(2026, 12, 22)), 'Housing');
+    expect(DailySheets.titleFor(DateTime(2027, 1, 1)), 'Rosette');
+    expect(DailySheets.titleFor(DateTime(2027, 7, 4)), 'Collar');
+    expect(const DailySheets().sheetFor(DateTime(2026, 12, 22)).title, 'Housing');
+  });
+
+  LevelPack pack(int chapter) => LevelPack.fromJson(
+    (jsonDecode(File('assets/levels/ch${chapter.toString().padLeft(2, '0')}.json').readAsStringSync()) as Map).cast(),
+  );
+
+  test('chapters 6 to 8: longer each time, always a fair chance, easy to tap', () {
+    double avg(LevelPack p, num Function(Level l) f) => p.levels.map(f).reduce((a, b) => a + b) / p.levels.length;
+    for (var c = 6; c <= kBundledChapters; c++) {
+      final now = pack(c), before = pack(c - 1);
+      expect(avg(now, (l) => l.screws.length), greaterThan(avg(before, (l) => l.screws.length) + 2), reason: 'chapter $c screws');
+      expect(avg(now, (l) => l.panels.length), greaterThan(avg(before, (l) => l.panels.length)), reason: 'chapter $c plates');
+      for (final level in now.levels) {
+        final a = Solver(Board(level), capacity: level.trayCapacity).analyze();
+        // Hard by length, never one lucky path in a thousand.
+        expect(a.randomWinProbability, greaterThanOrEqualTo(0.003), reason: level.code);
+        if (level.id % 5 == 4) expect(a.randomWinProbability, greaterThanOrEqualTo(0.5), reason: '${level.code} is a breather');
+        // 36 units apart: any part of a visible head (radius 13) is outside
+        // every other screw's touch circle (radius 22).
+        for (final s in level.screws) {
+          for (final o in level.screws) {
+            if (identical(s, o)) continue;
+            expect(math.sqrt(math.pow(s.x - o.x, 2) + math.pow(s.y - o.y, 2)), greaterThanOrEqualTo(36), reason: '${level.code} ${s.id} ${o.id}');
+          }
+        }
+      }
+    }
+  });
+
+  test('hints on the longest sheets stay quick', () {
+    for (final level in [...pack(7).levels, ...pack(8).levels]) {
+      final engine = GameEngine(level);
+      // Worst case: hints asked for after every step of a random walk.
+      final rng = SeededRng(level.id);
+      final watch = Stopwatch();
+      while (engine.status == GameStatus.playing) {
+        final free = [
+          for (final s in level.screws)
+            if (!engine.isRemoved(s.id) && engine.blockerOf(s.id) == null) s.id,
+        ];
+        engine.tap(free[rng.nextInt(free.length)]);
+        watch
+          ..reset()
+          ..start();
+        engine.planHint();
+        watch.stop();
+        expect(watch.elapsedMilliseconds, lessThan(500), reason: level.code);
+      }
+    }
+  });
+
+  test('DWG 004 and 005: the covered screw peeks out, and old saves still fit', () {
+    for (final id in kScrewNudges.keys) {
+      final level = pack(1).levels.firstWhere((l) => l.id == id);
+      final plan = planFor(id);
+      final original = const LevelGenerator()
+          .generate(seed: seedFor(id), spec: plan.spec, id: id, code: codeFor(id), chapter: 1, title: titleFor(id))!
+          .level;
+      final board = Board(level), old = Board(original);
+      expect(board.blockers, old.blockers, reason: 'same rules as the sheet players know');
+      expect(hiddenScrews(level), 0, reason: level.code);
+      for (final MapEntry(key: screwId, value: _) in kScrewNudges[id]!.entries) {
+        final s = level.screws.firstWhere((s) => s.id == screwId);
+        final cover = board.blockers[board.screwIndex[screwId]!].map((p) => level.panels[p].visualSignedDistance(s.x, s.y)).reduce(math.min);
+        expect(cover, inInclusiveRange(1, kScrewOverlapRadius - kMinVisibleCover), reason: 'about half the head shows');
+      }
+      // A save made mid-sheet on the old layout resumes and can be finished.
+      final engine = GameEngine(original);
+      original.solution!.take(3).forEach(engine.tap);
+      final save = SavedGame.fromJson((jsonDecode(jsonEncode(engine.save().toJson())) as Map).cast());
+      expect(save.fits(level), isTrue);
+      final resumed = GameEngine.restore(level, save);
+      original.solution!.skip(3).forEach(resumed.tap);
+      expect(resumed.status, GameStatus.won);
     }
   });
 

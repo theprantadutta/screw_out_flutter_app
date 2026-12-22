@@ -137,6 +137,7 @@ known. GA's automatic `notification_open` has no type.
 |---|---|---|
 | `theme_bought_with_coins` | A theme bought with coins in the Themes screen | `theme_id`, `price` (coins) |
 | `streak_broken` | A daily sheet is cleared after one or more missed days (the break is only knowable then) | `previous_streak` (days in the streak that ended) |
+| `daily_entry` | The daily sheet's entry points: the row on the result card (`shown` at most once a day, `opened` when tapped) and the Home entry (`opened`) | `stage` (`shown` / `opened`), `placement` (`result_card` / `home`), `streak` (current streak in days, 0 = none) |
 | `purchase_started` | The store sheet opens for a product | `product_id`, `product_type` |
 | `purchase_completed` | A verified purchase (coin pack, theme pack, Pro) | `product_id`, `product_type` |
 | `remove_ads_purchase` | A verified Remove ads purchase | `product_id`, `product_type` |

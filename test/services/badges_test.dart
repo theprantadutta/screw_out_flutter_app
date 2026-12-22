@@ -39,6 +39,15 @@ void main() {
     expect(kBadges.map((b) => b.id).toSet(), hasLength(kBadges.length), reason: 'ids are unique');
   });
 
+  test('a player done with the old 100 sheets keeps every badge and has new ones to earn', () async {
+    await progress.debugMarkCleared(100);
+    final before = earned(await progress.snapshot());
+    expect(before, containsAll(['sheets_100', for (var c = 1; c <= 5; c++) 'chapter_$c']));
+    expect(before.intersection({'chapter_6', 'chapter_7', 'chapter_8', 'sheets_160'}), isEmpty);
+    await progress.debugMarkCleared(160);
+    expect(earned(await progress.snapshot()), containsAll(['chapter_6', 'chapter_7', 'chapter_8', 'sheets_160']));
+  });
+
   test('watcher toasts a badge earned in play, once; a bulk restore stays silent', () async {
     final stream = StreamController<ProgressSnapshot>();
     final toasts = <String>[];
