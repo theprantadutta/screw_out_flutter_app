@@ -11,10 +11,12 @@ import 'package:screw_out/screens/daily/daily_screen.dart';
 import 'package:screw_out/screens/gameplay/gameplay_screen.dart';
 import 'package:screw_out/screens/home/home_screen.dart';
 import 'package:screw_out/screens/leaderboard/leaderboard_screen.dart';
+import 'package:screw_out/screens/league/league_screen.dart';
 import 'package:screw_out/screens/settings/language_sheet.dart';
 import 'package:screw_out/screens/settings/settings_screen.dart';
 import 'package:screw_out/screens/themes/themes_screen.dart';
 import 'package:screw_out/services/leaderboard_service.dart';
+import 'package:screw_out/services/league_service.dart';
 
 import '../helpers/harness.dart';
 import '../helpers/pseudo_text.dart';
@@ -64,6 +66,20 @@ void main() {
         await pumpScreen(tester, screen, locale, env: () => ScreenEnv.create(dailyDone: {20261012, 20261013}));
         expect(tester.takeException(), isNull, reason: '$name ($dir)');
         expect(find.byWidget(screen), findsOneWidget, reason: name);
+      }
+    });
+
+    testWidgets('long text, $dir: league, its result and the strip on the boards', (tester) async {
+      final league = sampleLeague(result: sampleLeagueResult);
+      for (final (screen, fetch) in <(Widget, LeagueFetch)>[
+        (const LeagueScreen(), LeagueFetch(LeagueAccess.ready, league)),
+        (const LeagueScreen(), LeagueFetch(LeagueAccess.ready, sampleLeague(size: 1, me: 1))),
+        (const LeagueScreen(), const LeagueFetch(LeagueAccess.signedOut)),
+        (LeaderboardScreen(today: DateTime(2026, 10, 16)), LeagueFetch(LeagueAccess.ready, league)),
+      ]) {
+        await pumpScreen(tester, screen, locale, env: () async => (await ScreenEnv.create())..league = FakeLeague(fetch));
+        expect(tester.takeException(), isNull, reason: '$screen ($dir)');
+        await tester.pumpWidget(const SizedBox());
       }
     });
 

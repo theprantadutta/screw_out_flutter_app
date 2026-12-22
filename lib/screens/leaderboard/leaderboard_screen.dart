@@ -1,17 +1,23 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../core/theme/blueprint_tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../presentation/bloc/auth/auth_cubit.dart';
+import '../../router/routes.dart';
 import '../../services/leaderboard_service.dart';
+import '../../services/league_service.dart';
 import '../../widgets/bp/bp_buttons.dart';
 import '../../widgets/bp/bp_fit.dart';
-import '../../widgets/bp/bp_grid.dart';
 import '../../widgets/bp/bp_screen.dart';
 import '../../widgets/sign_in_buttons.dart';
 import '../../widgets/sync_notices.dart';
+import '../league/league_strip.dart';
+import 'board_widgets.dart';
 
 /// Leaderboards: SHEETS · DAILY · STREAK. Kept deliberately simple - one
 /// list, your row highlighted, your standing pinned at the bottom.
@@ -33,12 +39,28 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
   final Set<Board> _loading = {};
   final Set<Board> _failed = {};
 
+  /// Null until the server answered; the strip stays out of the way then.
+  LeagueFetch? _league;
+
   DateTime get _today => widget.today ?? DateTime.now();
 
   @override
   void initState() {
     super.initState();
     _load(_board);
+    _loadLeague();
+  }
+
+  Future<void> _loadLeague() async {
+    final next = await context.read<LeaguePort>().fetch();
+    if (!mounted) return;
+    if (next.access == LeagueAccess.offline && _league != null) return; // keep what is shown
+    setState(() => _league = next);
+  }
+
+  Future<void> _openLeague() async {
+    await context.push(AppRoutes.league);
+    if (mounted) await _loadLeague();
   }
 
   Future<void> _load(Board board, {bool force = false}) async {
@@ -77,6 +99,11 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const SizedBox(height: 10),
+          if (LeagueStrip.visibleFor(_league))
+            Padding(
+              padding: const EdgeInsets.fromLTRB(BpSpace.screen, 0, BpSpace.screen, 12),
+              child: LeagueStrip(fetch: _league, onTap: _openLeague),
+            ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: BpSpace.screen),
             child: _Tabs(
@@ -95,7 +122,10 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
             child: RefreshIndicator(
               color: BpColor.ink,
               backgroundColor: BpColor.action,
-              onRefresh: () => _load(_board, force: true),
+              onRefresh: () async {
+                unawaited(_loadLeague());
+                await _load(_board, force: true);
+              },
               child: _body(l, page),
             ),
           ),
@@ -119,7 +149,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
         padding: pad,
         children: [
           const SizedBox(height: 40),
-          _Message(icon: Symbols.cloud_off_sharp, text: l.boardOffline),
+          BoardMessage(icon: Symbols.cloud_off_sharp, text: l.boardOffline),
           const SizedBox(height: 16),
           BpOutlineButton(onPressed: () => _load(_board, force: true), child: Text(l.tryAgainCaps, style: BpType.monoSmallButton)),
         ],
@@ -130,13 +160,13 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
       return ListView(
         padding: pad,
         physics: const NeverScrollableScrollPhysics(),
-        children: [for (var i = 0; i < 8; i++) const _SkeletonRow()],
+        children: [for (var i = 0; i < 8; i++) const BoardSkeletonRow()],
       );
     }
     if (page.entries.isEmpty) {
       return ListView(
         padding: pad,
-        children: [const SizedBox(height: 40), _Message(icon: Symbols.flag_sharp, text: l.boardEmpty)],
+        children: [const SizedBox(height: 40), BoardMessage(icon: Symbols.flag_sharp, text: l.boardEmpty)],
       );
     }
     return ListView.builder(
@@ -194,8 +224,6 @@ class _Tabs extends StatelessWidget {
   );
 }
 
-String _pad(int n) => n.toString().padLeft(2, '0');
-
 String _time(int ms) {
   final s = ms ~/ 1000;
   return '${s ~/ 60}:${(s % 60).toString().padLeft(2, '0')}';
@@ -215,118 +243,8 @@ class _Row extends StatelessWidget {
       Board.daily => ('${entry.moves}', l.boardMovesDetail(entry.moves, _time(entry.timeMs))),
       Board.streak => ('${entry.currentStreak}', l.boardDaysDetail(entry.currentStreak, entry.bestStreak)),
     };
-    final me = entry.isMe;
-    return Container(
-      height: 56,
-      margin: const EdgeInsets.only(bottom: 6),
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      decoration: BoxDecoration(
-        color: me ? BpColor.card : BpColor.transparent,
-        border: Border.all(color: me ? BpColor.action : BpColor.divider, width: me ? BpSize.emphasis : BpSize.hairline),
-      ),
-      child: Row(
-        children: [
-          _RankBadge(rank: entry.rank),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Row(
-              children: [
-                Flexible(
-                  child: Text(
-                    entry.username,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: BpType.body.copyWith(color: BpColor.line),
-                  ),
-                ),
-                if (me) ...[
-                  const SizedBox(width: 8),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                    color: BpColor.action,
-                    child: Text(l.boardYou, style: BpType.slotTag.copyWith(fontSize: 9, color: BpColor.ink)),
-                  ),
-                ],
-              ],
-            ),
-          ),
-          Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(value, style: BpType.statValue.copyWith(fontSize: 17, color: BpColor.line)),
-              Text(detail, style: BpType.caption.copyWith(fontSize: 9, color: BpColor.textMuted)),
-            ],
-          ),
-        ],
-      ),
-    );
+    return BoardRow(rank: entry.rank, username: entry.username, isMe: entry.isMe, value: value, detail: detail);
   }
-}
-
-/// #1 in drafting yellow, #2–3 outlined, the rest plain mono numbers.
-class _RankBadge extends StatelessWidget {
-  const _RankBadge({required this.rank});
-
-  final int rank;
-
-  @override
-  Widget build(BuildContext context) {
-    final text = BpType.monoButtonBold.copyWith(
-      fontSize: 13,
-      letterSpacing: 0,
-      fontFeatures: const [FontFeature.tabularFigures()],
-    );
-    if (rank == 1) {
-      return Container(
-        width: 32,
-        height: 32,
-        alignment: Alignment.center,
-        color: BpColor.action,
-        child: Text(_pad(rank), style: text.copyWith(color: BpColor.ink)),
-      );
-    }
-    if (rank <= 3) {
-      return Container(
-        width: 32,
-        height: 32,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(border: Border.all(color: BpColor.line, width: BpSize.stroke)),
-        child: Text(_pad(rank), style: text.copyWith(color: BpColor.line)),
-      );
-    }
-    return SizedBox(
-      width: 32,
-      child: Text(_pad(rank), textAlign: TextAlign.center, style: text.copyWith(color: BpColor.textMuted)),
-    );
-  }
-}
-
-class _SkeletonRow extends StatelessWidget {
-  const _SkeletonRow();
-
-  @override
-  Widget build(BuildContext context) => Container(
-    height: 56,
-    margin: const EdgeInsets.only(bottom: 6),
-    child: const BpOutlined(color: BpColor.divider, width: BpSize.hairline, dashed: true, child: SizedBox.expand()),
-  );
-}
-
-class _Message extends StatelessWidget {
-  const _Message({required this.icon, required this.text});
-
-  final IconData icon;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      Icon(icon, size: 28, color: BpColor.textMuted),
-      const SizedBox(height: 12),
-      Text(text, textAlign: TextAlign.center, style: BpType.monoBody.copyWith(color: BpColor.textSecondary)),
-    ],
-  );
 }
 
 /// Your standing, pinned under the list. Guests get one clear way in.

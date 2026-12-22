@@ -727,6 +727,128 @@ class AppLocalizationsRu extends AppLocalizations {
   String get boardOffline => 'Сейчас не удаётся загрузить рейтинг.';
 
   @override
+  String get leagueTitle => 'Лига';
+
+  @override
+  String get leagueCaption => 'ЛИГА НЕДЕЛИ';
+
+  @override
+  String get leagueTierSketch => 'Эскиз';
+
+  @override
+  String get leagueTierDraft => 'Черновик';
+
+  @override
+  String get leagueTierBlueprint => 'Чертёж';
+
+  @override
+  String get leagueTierPrototype => 'Прототип';
+
+  @override
+  String get leagueTierMasterPlan => 'Генплан';
+
+  @override
+  String leagueLeftDays(int days, int hours) {
+    return 'ОСТАЛОСЬ $days Д $hours Ч';
+  }
+
+  @override
+  String leagueLeftHours(int hours, int minutes) {
+    return 'ОСТАЛОСЬ $hours Ч $minutes МИН';
+  }
+
+  @override
+  String get leagueStripJoin => 'ПРОЙДИТЕ ЛИСТ, ЧТОБЫ ВСТУПИТЬ';
+
+  @override
+  String get leagueStripSignIn => 'ВОЙДИТЕ, ЧТОБЫ ВСТУПИТЬ';
+
+  @override
+  String get leagueStripResult => 'ВАШ РЕЗУЛЬТАТ ГОТОВ';
+
+  @override
+  String get leagueStripSettling => 'ПРОВЕРЯЕМ ПРОШЛУЮ НЕДЕЛЮ';
+
+  @override
+  String get leagueZoneUp => 'ПОВЫШЕНИЕ';
+
+  @override
+  String get leagueZoneDown => 'ПОНИЖЕНИЕ';
+
+  @override
+  String get leagueHowTo =>
+      'Проходите новые листы, чтобы подняться. В конце недели лидеры группы переходят на ступень выше и получают монеты.';
+
+  @override
+  String get leagueNotJoined =>
+      'Пройдите новый лист на этой неделе, чтобы попасть в группу.';
+
+  @override
+  String get leaguePlay => 'СЫГРАТЬ ЛИСТ';
+
+  @override
+  String get leagueSolo =>
+      'Пока вы здесь первый игрок. Другие появятся, когда начнут играть. Если никто не придёт, ступень сохранится, а приза не будет.';
+
+  @override
+  String get leagueSettling =>
+      'Прошлая неделя ещё проверяется. Загляните через несколько минут.';
+
+  @override
+  String get leagueGuest =>
+      'Войдите, чтобы попасть в группу недели. Прогресс сохранится.';
+
+  @override
+  String get leagueResultCaption => 'РЕЗУЛЬТАТ ЛИГИ';
+
+  @override
+  String leagueResultUp(String tier) {
+    return 'Повышение: $tier';
+  }
+
+  @override
+  String leagueResultStay(String tier) {
+    return 'Без изменений: $tier';
+  }
+
+  @override
+  String leagueResultDown(String tier) {
+    return 'Понижение: $tier';
+  }
+
+  @override
+  String leagueResultLine(int rank, int size, int sheets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sheets,
+      locale: localeName,
+      other: '$sheets листа',
+      many: '$sheets листов',
+      few: '$sheets листа',
+      one: '$sheets лист',
+    );
+    return 'Место $rank из $size · $_temp0';
+  }
+
+  @override
+  String get leagueResultSolo =>
+      'Больше никто не вступил в вашу группу, поэтому ступень не меняется.';
+
+  @override
+  String get leagueCollect => 'ЗАБРАТЬ';
+
+  @override
+  String get leagueContinue => 'ДАЛЕЕ';
+
+  @override
+  String get leagueCollectFailed =>
+      'Сейчас не удалось забрать. Проверьте соединение и попробуйте ещё раз.';
+
+  @override
+  String leagueCollected(int coins) {
+    return '+$coins монет';
+  }
+
+  @override
   String get tryAgainCaps => 'ПОВТОРИТЬ';
 
   @override

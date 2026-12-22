@@ -1215,6 +1215,192 @@ abstract class AppLocalizations {
   /// **'Can\'t reach the leaderboard right now.'**
   String get boardOffline;
 
+  /// Title of the weekly league screen.
+  ///
+  /// In en, this message translates to:
+  /// **'League'**
+  String get leagueTitle;
+
+  /// Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Name of the weekly league: small groups of players compete for a week.
+  ///
+  /// In en, this message translates to:
+  /// **'WEEKLY LEAGUE'**
+  String get leagueCaption;
+
+  /// Weekly league tier 1 of 5. The tiers follow a workshop drawing from rough to finished: sketch, draft, blueprint, prototype, master plan. Max ~16 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Sketch'**
+  String get leagueTierSketch;
+
+  /// Weekly league tier 2 of 5. The tiers follow a workshop drawing from rough to finished: sketch, draft, blueprint, prototype, master plan. Max ~16 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get leagueTierDraft;
+
+  /// Weekly league tier 3 of 5. The tiers follow a workshop drawing from rough to finished: sketch, draft, blueprint, prototype, master plan. Max ~16 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Blueprint'**
+  String get leagueTierBlueprint;
+
+  /// Weekly league tier 4 of 5. The tiers follow a workshop drawing from rough to finished: sketch, draft, blueprint, prototype, master plan. Max ~16 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Prototype'**
+  String get leagueTierPrototype;
+
+  /// Weekly league tier 5 of 5. The tiers follow a workshop drawing from rough to finished: sketch, draft, blueprint, prototype, master plan. Max ~16 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Master Plan'**
+  String get leagueTierMasterPlan;
+
+  /// Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Time left in the league week, short units.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}D {hours}H LEFT'**
+  String leagueLeftDays(int days, int hours);
+
+  /// Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Time left in the league week on its last day, short units.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}H {minutes}M LEFT'**
+  String leagueLeftHours(int hours, int minutes);
+
+  /// Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Short status on the leaderboard screen: the player has no league group yet this week.
+  ///
+  /// In en, this message translates to:
+  /// **'CLEAR A SHEET TO JOIN'**
+  String get leagueStripJoin;
+
+  /// Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Short status on the leaderboard screen for a guest.
+  ///
+  /// In en, this message translates to:
+  /// **'SIGN IN TO JOIN'**
+  String get leagueStripSignIn;
+
+  /// Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Short status: last week's league result is waiting to be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'YOUR RESULT IS IN'**
+  String get leagueStripResult;
+
+  /// Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Short status in the minutes after a league week ends, while the results are counted.
+  ///
+  /// In en, this message translates to:
+  /// **'CHECKING LAST WEEK'**
+  String get leagueStripSettling;
+
+  /// Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Label on the line in the group list: players above it move up a tier when the week ends.
+  ///
+  /// In en, this message translates to:
+  /// **'MOVES UP'**
+  String get leagueZoneUp;
+
+  /// Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Label on the line in the group list: players below it move down a tier when the week ends.
+  ///
+  /// In en, this message translates to:
+  /// **'MOVES DOWN'**
+  String get leagueZoneDown;
+
+  /// One-line explanation of the weekly league. A "sheet" is one puzzle level.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear new sheets to climb. When the week ends, the top of the group moves up a tier and wins coins.'**
+  String get leagueHowTo;
+
+  /// The player has no group this week because they have not cleared a new sheet yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear a new sheet this week to join a group.'**
+  String get leagueNotJoined;
+
+  /// Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Button: go to the list of sheets to play one.
+  ///
+  /// In en, this message translates to:
+  /// **'PLAY A SHEET'**
+  String get leaguePlay;
+
+  /// Note when the player is alone in their league group.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re the first one here. Others join as they play. If nobody does, you keep your tier and there is no prize.'**
+  String get leagueSolo;
+
+  /// Shown in the minutes after a league week ends.
+  ///
+  /// In en, this message translates to:
+  /// **'Last week is being checked. Come back in a few minutes.'**
+  String get leagueSettling;
+
+  /// Note for a guest above the sign-in buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to join a weekly group. Your progress comes with you.'**
+  String get leagueGuest;
+
+  /// Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Small heading of the week result sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'LEAGUE RESULT'**
+  String get leagueResultCaption;
+
+  /// Week result: the player moved up a tier.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {tier}'**
+  String leagueResultUp(String tier);
+
+  /// Week result: the player keeps the tier.
+  ///
+  /// In en, this message translates to:
+  /// **'Still in {tier}'**
+  String leagueResultStay(String tier);
+
+  /// Week result: the player moved down a tier.
+  ///
+  /// In en, this message translates to:
+  /// **'Down to {tier}'**
+  String leagueResultDown(String tier);
+
+  /// Week result: place in the group and sheets cleared that week.
+  ///
+  /// In en, this message translates to:
+  /// **'Place {rank} of {size} · {sheets, plural, =1{1 sheet} other{{sheets} sheets}}'**
+  String leagueResultLine(int rank, int size, int sheets);
+
+  /// Week result when the player was alone in the group: no move, no prize.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody else joined your group, so your tier stays as it is.'**
+  String get leagueResultSolo;
+
+  /// Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Button: collect the coin prize.
+  ///
+  /// In en, this message translates to:
+  /// **'COLLECT'**
+  String get leagueCollect;
+
+  /// Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Button closing the result sheet when there is no prize.
+  ///
+  /// In en, this message translates to:
+  /// **'CONTINUE'**
+  String get leagueContinue;
+
+  /// Error in the result sheet: the prize could not be collected.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t collect it just now. Check your connection and try again.'**
+  String get leagueCollectFailed;
+
+  /// Toast after collecting the prize.
+  ///
+  /// In en, this message translates to:
+  /// **'+{coins} coins'**
+  String leagueCollected(int coins);
+
   /// Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Button/chip label: keep it short (about 12 characters max; longer text is scaled down). Retry button on the leaderboard.
   ///
   /// In en, this message translates to:

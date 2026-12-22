@@ -555,6 +555,99 @@ class PseudoLongL10n extends AppLocalizationsEn {
   String get boardOffline => stretch(super.boardOffline);
 
   @override
+  String get leagueTitle => stretch(super.leagueTitle);
+
+  @override
+  String get leagueCaption => stretch(super.leagueCaption);
+
+  @override
+  String get leagueTierSketch => stretch(super.leagueTierSketch);
+
+  @override
+  String get leagueTierDraft => stretch(super.leagueTierDraft);
+
+  @override
+  String get leagueTierBlueprint => stretch(super.leagueTierBlueprint);
+
+  @override
+  String get leagueTierPrototype => stretch(super.leagueTierPrototype);
+
+  @override
+  String get leagueTierMasterPlan => stretch(super.leagueTierMasterPlan);
+
+  @override
+  String leagueLeftDays(int days, int hours) => stretch(super.leagueLeftDays(days, hours));
+
+  @override
+  String leagueLeftHours(int hours, int minutes) => stretch(super.leagueLeftHours(hours, minutes));
+
+  @override
+  String get leagueStripJoin => stretch(super.leagueStripJoin);
+
+  @override
+  String get leagueStripSignIn => stretch(super.leagueStripSignIn);
+
+  @override
+  String get leagueStripResult => stretch(super.leagueStripResult);
+
+  @override
+  String get leagueStripSettling => stretch(super.leagueStripSettling);
+
+  @override
+  String get leagueZoneUp => stretch(super.leagueZoneUp);
+
+  @override
+  String get leagueZoneDown => stretch(super.leagueZoneDown);
+
+  @override
+  String get leagueHowTo => stretch(super.leagueHowTo);
+
+  @override
+  String get leagueNotJoined => stretch(super.leagueNotJoined);
+
+  @override
+  String get leaguePlay => stretch(super.leaguePlay);
+
+  @override
+  String get leagueSolo => stretch(super.leagueSolo);
+
+  @override
+  String get leagueSettling => stretch(super.leagueSettling);
+
+  @override
+  String get leagueGuest => stretch(super.leagueGuest);
+
+  @override
+  String get leagueResultCaption => stretch(super.leagueResultCaption);
+
+  @override
+  String leagueResultUp(String tier) => stretch(super.leagueResultUp(tier));
+
+  @override
+  String leagueResultStay(String tier) => stretch(super.leagueResultStay(tier));
+
+  @override
+  String leagueResultDown(String tier) => stretch(super.leagueResultDown(tier));
+
+  @override
+  String leagueResultLine(int rank, int size, int sheets) => stretch(super.leagueResultLine(rank, size, sheets));
+
+  @override
+  String get leagueResultSolo => stretch(super.leagueResultSolo);
+
+  @override
+  String get leagueCollect => stretch(super.leagueCollect);
+
+  @override
+  String get leagueContinue => stretch(super.leagueContinue);
+
+  @override
+  String get leagueCollectFailed => stretch(super.leagueCollectFailed);
+
+  @override
+  String leagueCollected(int coins) => stretch(super.leagueCollected(coins));
+
+  @override
   String get tryAgainCaps => stretch(super.tryAgainCaps);
 
   @override
@@ -718,6 +811,33 @@ class PseudoLongL10n extends AppLocalizationsEn {
 
   @override
   String get updateReadyRestart => stretch(super.updateReadyRestart);
+
+  @override
+  String get updateAvailableTitle => stretch(super.updateAvailableTitle);
+
+  @override
+  String get updateOfferBody => stretch(super.updateOfferBody);
+
+  @override
+  String updateNoticeBody(String version) => stretch(super.updateNoticeBody(version));
+
+  @override
+  String get updateRequiredTitle => stretch(super.updateRequiredTitle);
+
+  @override
+  String get updateRequiredBody => stretch(super.updateRequiredBody);
+
+  @override
+  String get updateRequiredBodyPlay => stretch(super.updateRequiredBodyPlay);
+
+  @override
+  String get updateNow => stretch(super.updateNow);
+
+  @override
+  String get updateLater => stretch(super.updateLater);
+
+  @override
+  String get updateOpenStoreFailed => stretch(super.updateOpenStoreFailed);
 
   @override
   String get deleteSheetTitle => stretch(super.deleteSheetTitle);

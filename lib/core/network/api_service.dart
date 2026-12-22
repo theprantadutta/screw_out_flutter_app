@@ -278,4 +278,13 @@ class ApiService {
 
   Future<ApiResult<Map<String, dynamic>>> myRank(String board, {String? date}) =>
       sendJson(method: 'GET', path: '/leaderboard/me?board=$board${date == null ? '' : '&date=$date'}');
+
+  /// GET /league: this week's league and any result to collect. Not
+  /// [authenticated] = only asks whether the server has leagues (401 yes,
+  /// 404 no).
+  Future<ApiResult<Map<String, dynamic>>> league({bool authenticated = true}) =>
+      sendJson(method: 'GET', path: '/league', authenticated: authenticated);
+
+  Future<ApiResult<Map<String, dynamic>>> claimLeague(String weekStart) =>
+      sendJson(method: 'POST', path: '/league/claim', body: {'week_start': weekStart});
 }

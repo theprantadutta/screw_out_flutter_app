@@ -71,6 +71,9 @@ void main() {
         ..pushOpened(pushType: 'daily_reminder', coldStart: true, ageMinutes: 5)
         ..themeBoughtWithCoins(themeId: 'graphite', price: 500)
         ..streakBroken(previousStreak: 4)
+        ..leagueViewed(status: 'active', tier: 2, rank: 3, groupSize: 7)
+        ..leagueResultShown(outcome: 'promoted', tier: 3, rank: 1, groupSize: 7, prizeCoins: 150)
+        ..leagueResultCollected(outcome: 'promoted', prizeCoins: 150)
         ..playUpdate(PlayUpdateStage.immediateResult, result: 'inAppUpdateFailed')
         ..iosUpdate(IosUpdateStage.requiredStore);
       const reserved = {
@@ -82,7 +85,7 @@ void main() {
         'notification_receive', 'os_update', 'session_start', 'session_start_with_rollout', 'user_engagement',
         'screen_view',
       };
-      expect(rec.events, hasLength(20));
+      expect(rec.events, hasLength(23));
       for (final ev in rec.events) {
         expect(ev.name.length, lessThanOrEqualTo(40), reason: ev.name);
         expect(RegExp(r'^[a-z][a-z0-9_]*$').hasMatch(ev.name), isTrue, reason: ev.name);

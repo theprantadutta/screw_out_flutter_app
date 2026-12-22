@@ -13,6 +13,7 @@ import 'presentation/bloc/premium/premium_cubit.dart';
 import 'presentation/bloc/progress/progress_cubit.dart';
 import 'presentation/bloc/settings/settings_cubit.dart';
 import 'services/leaderboard_service.dart';
+import 'services/league_service.dart';
 import 'services/level_repository.dart';
 import 'services/ports.dart';
 import 'services/progress_service.dart';
@@ -39,6 +40,7 @@ class ScrewOutApp extends StatelessWidget {
       RepositoryProvider<PurchasesPort>.value(value: getIt<PurchasesPort>()),
       RepositoryProvider<SoundPort>.value(value: getIt<SoundPort>()),
       RepositoryProvider<LeaderboardPort>.value(value: getIt<LeaderboardPort>()),
+      RepositoryProvider<LeaguePort>.value(value: getIt<LeaguePort>()),
     ],
     child: MultiBlocProvider(
       providers: [

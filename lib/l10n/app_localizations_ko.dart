@@ -695,6 +695,120 @@ class AppLocalizationsKo extends AppLocalizations {
   String get boardOffline => '지금은 리더보드에 연결할 수 없습니다.';
 
   @override
+  String get leagueTitle => '리그';
+
+  @override
+  String get leagueCaption => '주간 리그';
+
+  @override
+  String get leagueTierSketch => '스케치';
+
+  @override
+  String get leagueTierDraft => '초안';
+
+  @override
+  String get leagueTierBlueprint => '설계도';
+
+  @override
+  String get leagueTierPrototype => '시제품';
+
+  @override
+  String get leagueTierMasterPlan => '마스터 플랜';
+
+  @override
+  String leagueLeftDays(int days, int hours) {
+    return '$days일 $hours시간 남음';
+  }
+
+  @override
+  String leagueLeftHours(int hours, int minutes) {
+    return '$hours시간 $minutes분 남음';
+  }
+
+  @override
+  String get leagueStripJoin => '시트를 클리어하고 참가';
+
+  @override
+  String get leagueStripSignIn => '로그인하고 참가';
+
+  @override
+  String get leagueStripResult => '결과가 나왔습니다';
+
+  @override
+  String get leagueStripSettling => '지난주 확인 중';
+
+  @override
+  String get leagueZoneUp => '승급';
+
+  @override
+  String get leagueZoneDown => '강등';
+
+  @override
+  String get leagueHowTo =>
+      '새 시트를 클리어해 올라가세요. 한 주가 끝나면 그룹 상위권이 한 단계 승급하고 코인을 받습니다.';
+
+  @override
+  String get leagueNotJoined => '이번 주에 새 시트를 클리어하면 그룹에 참가합니다.';
+
+  @override
+  String get leaguePlay => '시트 플레이';
+
+  @override
+  String get leagueSolo =>
+      '아직 혼자입니다. 다른 사람은 플레이하면 참가합니다. 아무도 없으면 등급은 유지되고 상품은 없습니다.';
+
+  @override
+  String get leagueSettling => '지난주 결과를 확인하고 있습니다. 몇 분 뒤에 다시 오세요.';
+
+  @override
+  String get leagueGuest => '로그인하면 주간 그룹에 참가할 수 있습니다. 진행 상황도 그대로 이어집니다.';
+
+  @override
+  String get leagueResultCaption => '리그 결과';
+
+  @override
+  String leagueResultUp(String tier) {
+    return '승급: $tier';
+  }
+
+  @override
+  String leagueResultStay(String tier) {
+    return '유지: $tier';
+  }
+
+  @override
+  String leagueResultDown(String tier) {
+    return '강등: $tier';
+  }
+
+  @override
+  String leagueResultLine(int rank, int size, int sheets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sheets,
+      locale: localeName,
+      other: '시트 $sheets개',
+    );
+    return '$size명 중 $rank위 · $_temp0';
+  }
+
+  @override
+  String get leagueResultSolo => '그룹에 다른 참가자가 없어 등급이 그대로 유지됩니다.';
+
+  @override
+  String get leagueCollect => '받기';
+
+  @override
+  String get leagueContinue => '계속';
+
+  @override
+  String get leagueCollectFailed => '지금은 받을 수 없습니다. 연결을 확인하고 다시 시도하세요.';
+
+  @override
+  String leagueCollected(int coins) {
+    return '코인 +$coins';
+  }
+
+  @override
   String get tryAgainCaps => '다시 시도';
 
   @override

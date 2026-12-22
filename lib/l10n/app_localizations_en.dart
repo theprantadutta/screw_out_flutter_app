@@ -706,6 +706,125 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boardOffline => 'Can\'t reach the leaderboard right now.';
 
   @override
+  String get leagueTitle => 'League';
+
+  @override
+  String get leagueCaption => 'WEEKLY LEAGUE';
+
+  @override
+  String get leagueTierSketch => 'Sketch';
+
+  @override
+  String get leagueTierDraft => 'Draft';
+
+  @override
+  String get leagueTierBlueprint => 'Blueprint';
+
+  @override
+  String get leagueTierPrototype => 'Prototype';
+
+  @override
+  String get leagueTierMasterPlan => 'Master Plan';
+
+  @override
+  String leagueLeftDays(int days, int hours) {
+    return '${days}D ${hours}H LEFT';
+  }
+
+  @override
+  String leagueLeftHours(int hours, int minutes) {
+    return '${hours}H ${minutes}M LEFT';
+  }
+
+  @override
+  String get leagueStripJoin => 'CLEAR A SHEET TO JOIN';
+
+  @override
+  String get leagueStripSignIn => 'SIGN IN TO JOIN';
+
+  @override
+  String get leagueStripResult => 'YOUR RESULT IS IN';
+
+  @override
+  String get leagueStripSettling => 'CHECKING LAST WEEK';
+
+  @override
+  String get leagueZoneUp => 'MOVES UP';
+
+  @override
+  String get leagueZoneDown => 'MOVES DOWN';
+
+  @override
+  String get leagueHowTo =>
+      'Clear new sheets to climb. When the week ends, the top of the group moves up a tier and wins coins.';
+
+  @override
+  String get leagueNotJoined => 'Clear a new sheet this week to join a group.';
+
+  @override
+  String get leaguePlay => 'PLAY A SHEET';
+
+  @override
+  String get leagueSolo =>
+      'You\'re the first one here. Others join as they play. If nobody does, you keep your tier and there is no prize.';
+
+  @override
+  String get leagueSettling =>
+      'Last week is being checked. Come back in a few minutes.';
+
+  @override
+  String get leagueGuest =>
+      'Sign in to join a weekly group. Your progress comes with you.';
+
+  @override
+  String get leagueResultCaption => 'LEAGUE RESULT';
+
+  @override
+  String leagueResultUp(String tier) {
+    return 'Up to $tier';
+  }
+
+  @override
+  String leagueResultStay(String tier) {
+    return 'Still in $tier';
+  }
+
+  @override
+  String leagueResultDown(String tier) {
+    return 'Down to $tier';
+  }
+
+  @override
+  String leagueResultLine(int rank, int size, int sheets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sheets,
+      locale: localeName,
+      other: '$sheets sheets',
+      one: '1 sheet',
+    );
+    return 'Place $rank of $size · $_temp0';
+  }
+
+  @override
+  String get leagueResultSolo =>
+      'Nobody else joined your group, so your tier stays as it is.';
+
+  @override
+  String get leagueCollect => 'COLLECT';
+
+  @override
+  String get leagueContinue => 'CONTINUE';
+
+  @override
+  String get leagueCollectFailed =>
+      'Couldn\'t collect it just now. Check your connection and try again.';
+
+  @override
+  String leagueCollected(int coins) {
+    return '+$coins coins';
+  }
+
+  @override
   String get tryAgainCaps => 'TRY AGAIN';
 
   @override

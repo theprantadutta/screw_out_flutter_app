@@ -1088,6 +1088,188 @@
   "@boardOffline": {
     "description": "Leaderboard message when it cannot load."
   },
+  "leagueTitle": "League",
+  "@leagueTitle": {
+    "description": "Title of the weekly league screen."
+  },
+  "leagueCaption": "WEEKLY LEAGUE",
+  "@leagueCaption": {
+    "description": "Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Name of the weekly league: small groups of players compete for a week."
+  },
+  "leagueTierSketch": "Sketch",
+  "@leagueTierSketch": {
+    "description": "Weekly league tier 1 of 5. The tiers follow a workshop drawing from rough to finished: sketch, draft, blueprint, prototype, master plan. Max ~16 characters."
+  },
+  "leagueTierDraft": "Draft",
+  "@leagueTierDraft": {
+    "description": "Weekly league tier 2 of 5. The tiers follow a workshop drawing from rough to finished: sketch, draft, blueprint, prototype, master plan. Max ~16 characters."
+  },
+  "leagueTierBlueprint": "Blueprint",
+  "@leagueTierBlueprint": {
+    "description": "Weekly league tier 3 of 5. The tiers follow a workshop drawing from rough to finished: sketch, draft, blueprint, prototype, master plan. Max ~16 characters."
+  },
+  "leagueTierPrototype": "Prototype",
+  "@leagueTierPrototype": {
+    "description": "Weekly league tier 4 of 5. The tiers follow a workshop drawing from rough to finished: sketch, draft, blueprint, prototype, master plan. Max ~16 characters."
+  },
+  "leagueTierMasterPlan": "Master Plan",
+  "@leagueTierMasterPlan": {
+    "description": "Weekly league tier 5 of 5. The tiers follow a workshop drawing from rough to finished: sketch, draft, blueprint, prototype, master plan. Max ~16 characters."
+  },
+  "leagueLeftDays": "{days}D {hours}H LEFT",
+  "@leagueLeftDays": {
+    "description": "Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Time left in the league week, short units.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "3"
+      },
+      "hours": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "leagueLeftHours": "{hours}H {minutes}M LEFT",
+  "@leagueLeftHours": {
+    "description": "Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Time left in the league week on its last day, short units.",
+    "placeholders": {
+      "hours": {
+        "type": "int",
+        "example": "5"
+      },
+      "minutes": {
+        "type": "int",
+        "example": "20"
+      }
+    }
+  },
+  "leagueStripJoin": "CLEAR A SHEET TO JOIN",
+  "@leagueStripJoin": {
+    "description": "Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Short status on the leaderboard screen: the player has no league group yet this week."
+  },
+  "leagueStripSignIn": "SIGN IN TO JOIN",
+  "@leagueStripSignIn": {
+    "description": "Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Short status on the leaderboard screen for a guest."
+  },
+  "leagueStripResult": "YOUR RESULT IS IN",
+  "@leagueStripResult": {
+    "description": "Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Short status: last week's league result is waiting to be opened."
+  },
+  "leagueStripSettling": "CHECKING LAST WEEK",
+  "@leagueStripSettling": {
+    "description": "Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Short status in the minutes after a league week ends, while the results are counted."
+  },
+  "leagueZoneUp": "MOVES UP",
+  "@leagueZoneUp": {
+    "description": "Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Label on the line in the group list: players above it move up a tier when the week ends."
+  },
+  "leagueZoneDown": "MOVES DOWN",
+  "@leagueZoneDown": {
+    "description": "Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Label on the line in the group list: players below it move down a tier when the week ends."
+  },
+  "leagueHowTo": "Clear new sheets to climb. When the week ends, the top of the group moves up a tier and wins coins.",
+  "@leagueHowTo": {
+    "description": "One-line explanation of the weekly league. A \"sheet\" is one puzzle level."
+  },
+  "leagueNotJoined": "Clear a new sheet this week to join a group.",
+  "@leagueNotJoined": {
+    "description": "The player has no group this week because they have not cleared a new sheet yet."
+  },
+  "leaguePlay": "PLAY A SHEET",
+  "@leaguePlay": {
+    "description": "Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Button: go to the list of sheets to play one."
+  },
+  "leagueSolo": "You're the first one here. Others join as they play. If nobody does, you keep your tier and there is no prize.",
+  "@leagueSolo": {
+    "description": "Note when the player is alone in their league group."
+  },
+  "leagueSettling": "Last week is being checked. Come back in a few minutes.",
+  "@leagueSettling": {
+    "description": "Shown in the minutes after a league week ends."
+  },
+  "leagueGuest": "Sign in to join a weekly group. Your progress comes with you.",
+  "@leagueGuest": {
+    "description": "Note for a guest above the sign-in buttons."
+  },
+  "leagueResultCaption": "LEAGUE RESULT",
+  "@leagueResultCaption": {
+    "description": "Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Small heading of the week result sheet."
+  },
+  "leagueResultUp": "Up to {tier}",
+  "@leagueResultUp": {
+    "description": "Week result: the player moved up a tier.",
+    "placeholders": {
+      "tier": {
+        "type": "String",
+        "example": "Blueprint"
+      }
+    }
+  },
+  "leagueResultStay": "Still in {tier}",
+  "@leagueResultStay": {
+    "description": "Week result: the player keeps the tier.",
+    "placeholders": {
+      "tier": {
+        "type": "String",
+        "example": "Blueprint"
+      }
+    }
+  },
+  "leagueResultDown": "Down to {tier}",
+  "@leagueResultDown": {
+    "description": "Week result: the player moved down a tier.",
+    "placeholders": {
+      "tier": {
+        "type": "String",
+        "example": "Blueprint"
+      }
+    }
+  },
+  "leagueResultLine": "Place {rank} of {size} · {sheets, plural, =1{1 sheet} other{{sheets} sheets}}",
+  "@leagueResultLine": {
+    "description": "Week result: place in the group and sheets cleared that week.",
+    "placeholders": {
+      "rank": {
+        "type": "int",
+        "example": "1"
+      },
+      "size": {
+        "type": "int",
+        "example": "7"
+      },
+      "sheets": {
+        "type": "int",
+        "example": "12"
+      }
+    }
+  },
+  "leagueResultSolo": "Nobody else joined your group, so your tier stays as it is.",
+  "@leagueResultSolo": {
+    "description": "Week result when the player was alone in the group: no move, no prize."
+  },
+  "leagueCollect": "COLLECT",
+  "@leagueCollect": {
+    "description": "Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Button: collect the coin prize."
+  },
+  "leagueContinue": "CONTINUE",
+  "@leagueContinue": {
+    "description": "Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Button closing the result sheet when there is no prize."
+  },
+  "leagueCollectFailed": "Couldn't collect it just now. Check your connection and try again.",
+  "@leagueCollectFailed": {
+    "description": "Error in the result sheet: the prize could not be collected."
+  },
+  "leagueCollected": "+{coins} coins",
+  "@leagueCollected": {
+    "description": "Toast after collecting the prize.",
+    "placeholders": {
+      "coins": {
+        "type": "int",
+        "example": "100"
+      }
+    }
+  },
   "tryAgainCaps": "TRY AGAIN",
   "@tryAgainCaps": {
     "description": "Shown in UPPERCASE in a monospace font; translate in capitals where the script has them. Button/chip label: keep it short (about 12 characters max; longer text is scaled down). Retry button on the leaderboard."
