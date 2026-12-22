@@ -17,3 +17,11 @@ The App Store listing is **not** the Play listing, and must stay different.
 Never copy Play titles, short descriptions or keywords into App Store Connect
 in any language. The App Store text, rules and checker for all 15 languages live
 in `store_listings/app-store-i18n/` (`SOURCE.md`, `listings.json`, `check.py`).
+
+## The blueprint look is protected
+The owner calls the visual identity iconic: never lose or dilute it, in the app
+or in store art. Use only the tokens in `lib/core/theme/blueprint_tokens.dart`;
+be bolder with size and contrast, not with gloss, gradients or new colours.
+
+## On a Mac
+Read `docs/MACOS_NOTES.md` first. "Start here" lists the next iOS release steps.

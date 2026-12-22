@@ -4,10 +4,72 @@ The Windows machine can build and run Android only. Everything below was
 written (or changed) there and still needs a check on an iPhone **and an
 iPad** from a Mac. Tick items off here as they are verified, with the date.
 
-## Start here: iOS status (2026-11-08)
+## Start here: next iOS release (2026-12-22)
 
-**iOS is not on sale, and the next build will likely be rejected until the
-blocker below is fixed.** Android is live with all six products and the trials.
+**iOS is live: 1.5.0 since 2026-12-08**, Apple id `6825659147`, named
+"Screw Out: Blueprint Puzzle". Android is on 1.5.2. The Windows session did
+its half of the work below; this is the iOS half, in order.
+
+1. [ ] **Pull `master`** and set up the machine ("Setting up the Mac" below).
+       Run `flutter analyze` and `flutter test`; re-record goldens if a UI
+       change is intended.
+2. [ ] **Test against production** without editing `.env`: run the debug build
+       with `--dart-define=API_BACKEND_URL=<production API URL>` (read in
+       `lib/core/network/api_service.dart`). Use an iPhone and an iPad.
+3. [ ] **Language list:** do the "Language list on the App Store" checks.
+4. [ ] **Icon 3** (approved by Pranta 2026-12-22). The iOS icon set was already
+       regenerated on Windows (`tools/launcher.py`, then
+       `dart run flutter_launcher_icons`). Check it on a home screen, in
+       Settings and in Spotlight before archiving.
+5. [ ] **Every feature merged since 1.5.0:** read `git log` from the 1.5.0
+       build and check each UI change on iPhone, iPad and in Arabic.
+6. [ ] **App Store text:** if new chapters shipped, "100 drawings in five
+       chapters" is out of date in all 15 languages. Update
+       `store_listings/app-store-i18n/` (`SOURCE.md`, `listings.json`), run
+       `check.py`, then paste into App Store Connect.
+7. [ ] **Build, upload, submit.** Pranta decides when to submit.
+8. [ ] **Only once the new version is live:** Dashboard > App releases > iOS,
+       set "latest version" to it. The row was enabled 2026-12-22 with the
+       real App Store URL, latest 1.5.0, minimum 1.0.0. Leave the minimum
+       alone: it blocks players from opening the game.
+
+### The blueprint look is protected
+
+Pranta, 2026-12-22: the visual identity is iconic, "never lose that no matter
+what". In the app and in store art, use only `BpColor` / `BpType` / `BpSize`
+(`lib/core/theme/blueprint_tokens.dart`): blue sheet, grid, white line work,
+small yellow accents. Make things bolder with size and contrast, never with
+gloss, gradients, cartoon outlines or new background colours. (Colourful
+screenshot backgrounds and a glossy gold icon were made and thrown away.)
+
+### New store art (`store_listings/play-graphics/`)
+
+- `options/`: `icon-3-512.png` is the approved icon; the feature graphic is
+  for Play. English screenshots, eight each: `screenshots/` (phone,
+  1080x1920), `screenshots-tablet-7in/` (1440x2560) and
+  `screenshots-tablet-10in/` (2560x1440).
+  `preview.png`: old and new side by side.
+- `tools/capture_test.dart` renders real game screens with no device:
+  `flutter test store_listings/play-graphics/tools/capture_test.dart`
+- `tools/art.py`, `shots.py`, `preview.py` draw the icon, feature graphic,
+  screenshots and preview with headless Chrome (needs Python and Pillow). On
+  a Mac set
+  `CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`.
+- [ ] **App Store screenshots** in the same style: copy `shots.py`, render at
+      the sizes App Store Connect asks for (iPhone and iPad), and take the
+      words from `store_listings/app-store-i18n/`, not from the Play set.
+      Apple rejected the app under 4.3(a) over screw-puzzle wording.
+- Google Play: icon 3, the feature graphic and all three screenshot sets are saved
+  as a DRAFT of the default (en-US) listing. They go to review together with
+  the next AAB, not before.
+- Do not plan on A/B tests yet, on either store. Play said it would need
+  8,173 install clicks at its loosest setting; the app gets about 31 a month.
+  Change the art, then compare conversion before and after.
+
+## History: iOS status on 2026-11-08 (1.0.2 rejected, since resolved)
+
+Kept for the reasons behind the guest purchase design. Later versions passed
+review, so check App Store Connect for current product states.
 
 ### Blocker: Apple rejected 1.0.2 under Guideline 5.1.1(v)
 
@@ -119,6 +181,20 @@ no real purchase on either platform.
       Hindi, Arabic, Japanese, Korean and Chinese must render with the
       bundled Noto fallback fonts (no empty boxes).
 
+## Language list on the App Store (2026-12-22)
+
+iOS is live (1.5.0, https://apps.apple.com/app/id6825659147), but Apple lists
+it as **English only** even though the app has 14 languages. Every language now
+has a `Runner/<lang>.lproj/InfoPlist.strings` in the Xcode project (it holds
+the translated tracking prompt). This was written on Windows and has **not**
+been built with Xcode yet:
+- [ ] The project opens, and Runner > Info > Localizations shows 14 languages.
+- [ ] The archive contains all 14 `.lproj` folders, and the tracking prompt
+      shows in the device language (check German and Arabic).
+- [ ] After release, the App Store page lists all the languages.
+- Keep the App Store name and wording: the text in
+  `store_listings/play-graphics/` is for Google Play only.
+
 ## App update prompts (2026-12-11, first shipped in 1.5.2+15)
 
 1.5.2+15 is the first build with these prompts (Android AAB built
@@ -126,8 +202,8 @@ no real purchase on either platform.
 so iPhone players get the prompts too.
 
 iOS reads the dashboard's App releases row for `ios` (no iTunes lookup).
-The row ships disabled with a placeholder store URL: set the real App Store
-URL first (Dashboard > App releases > iOS).
+The row was enabled on 2026-12-22 with the real App Store URL (latest 1.5.0,
+minimum 1.0.0). Raise "latest" only after a new version is live.
 - [ ] **Notice:** with the row enabled and `latest_version` above the build,
       Home shows "A new version is ready" once; UPDATE NOW opens the App
       Store, LATER (or the scrim) hides it for 24 h. Never over a sheet in
