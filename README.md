@@ -42,10 +42,10 @@ All 24 full-resolution captures (phone 1080×2340, tablet 800×1340) are in
 
 ## Features
 
-- **100 hand-tuned sheets in 5 chapters**: Workshop Basics, Layer by Layer,
-  Make Room, Interlocking and Master Builder. Every sheet is solver-validated
-  to be solvable, and more chapter packs download from the backend past
-  sheet 100.
+- **160 sheets in 8 chapters**: Workshop Basics, Layer by Layer, Make Room,
+  Interlocking, Master Builder, Clockwork, Mirror Works and Grand Assembly.
+  Every sheet is solver-validated to be solvable, and more chapter packs can
+  download from the backend past sheet 160.
 - **Daily sheet**: the same deterministic sheet for everyone each day, with
   a week strip, streaks and a daily leaderboard. Missing a day costs nothing.
 - **Hints and undo**: hints point at the next useful screw and never block

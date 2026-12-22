@@ -7,7 +7,7 @@ import 'app_log.dart';
 import 'level_repository.dart';
 import '../screens/campaign/campaign_screen.dart' show ChapterPacks;
 
-/// Chapters past the bundled five come from the API in packs of 20
+/// Chapters past the bundled ones come from the API in packs of 20
 /// (API_CONTRACT §6). Every downloaded sheet passes the fairness validator
 /// before it is stored ([LevelRepository.installPack]).
 class LevelPackService implements ChapterPacks {

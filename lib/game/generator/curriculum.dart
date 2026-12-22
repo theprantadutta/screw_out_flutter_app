@@ -1,3 +1,4 @@
+import '../domain/level.dart';
 import 'generator.dart';
 
 /// Campaign plan: chapter metadata and the generator spec for every sheet.
@@ -22,7 +23,7 @@ final class ChapterInfo {
 }
 
 const kLevelsPerChapter = 20;
-const kBundledChapters = 5;
+const kBundledChapters = 8;
 
 /// English source text. The UI shows `chapterNameN` / `chapterGoalN` /
 /// `chapterPitchN` from the ARB instead (ContentL10n); keep both in step.
@@ -32,9 +33,12 @@ const kChapters = <ChapterInfo>[
   ChapterInfo(3, 'Make Room', 'Plan around a tight tray', 'TIGHT TRAYS', 'Tighter trays. Plan which screws to pull first.'),
   ChapterInfo(4, 'Interlocking', 'Shared supports', 'SHARED SUPPORTS', 'One plate pins several. Find the key piece.'),
   ChapterInfo(5, 'Master Builder', 'Everything, fairly', 'DEEP STACKS', 'Deep stacks, every idea at once. Take your time.'),
+  ChapterInfo(6, 'Clockwork', 'Wheels upon wheels', 'ROUND STACKS', 'Round plates, stacked like gears. Longer sheets, same calm.'),
+  ChapterInfo(7, 'Mirror Works', 'Two halves, one plan', 'MIRRORED', 'Left matches right. Work one side at a time.'),
+  ChapterInfo(8, 'Grand Assembly', 'The biggest sheets yet', 'TALL STACKS', 'Tall stacks, many plates. No rush: one layer at a time.'),
 ];
 
-/// Info for any chapter, including downloaded ones past the bundled five.
+/// Info for any chapter, including downloaded ones past the bundled ones.
 ChapterInfo chapterInfo(int chapter, {String? name, String? goal}) =>
     chapter >= 1 && chapter <= kChapters.length
     ? kChapters[chapter - 1]
@@ -49,6 +53,9 @@ const kMechanicLabels = {
   'circle_panel': 'CIRCLES',
   'trap': 'TRAPS',
   'dependency': 'SUPPORTS',
+  'round_stack': 'ROUND STACKS',
+  'mirror': 'MIRRORED',
+  'tall_stack': 'TALL STACKS',
 };
 
 /// Sheets taken verbatim from the design bundle.
@@ -74,6 +81,9 @@ SheetPlan planFor(int id) {
     2 => _layerByLayer(slot, ramp, objective),
     3 => _makeRoom(slot, ramp, objective),
     4 => _interlocking(slot, ramp, objective),
+    6 => _clockwork(slot, ramp, objective),
+    7 => _mirrorWorks(slot, ramp, objective),
+    8 => _grandAssembly(slot, ramp, objective),
     _ => _masterBuilder(slot, ramp, objective, chapter),
   };
 }
@@ -83,6 +93,9 @@ const _objectives = <int, String>{
   41: '→ TIGHT TRAY. FREE A PLATE BEFORE IT FILLS',
   61: '→ ONE PLATE CAN HOLD DOWN SEVERAL OTHERS',
   81: '→ EVERYTHING YOU HAVE LEARNED. TAKE YOUR TIME',
+  101: '→ WHEELS UPON WHEELS. START WITH THE TOP ONE',
+  121: '→ BOTH SIDES MATCH. WORK ONE SIDE AT A TIME',
+  141: '→ A TALL STACK. TAKE IT ONE LAYER AT A TIME',
 };
 
 // Difficulty bands on "chance a random tapper wins" (lower = harder).
@@ -151,7 +164,7 @@ SheetPlan _interlocking(int slot, double ramp, String? objective) => SheetPlan(
   objective: objective,
 );
 
-/// Chapter 5 and every downloaded chapter after it.
+/// Chapter 5 and every downloaded chapter past the bundled ones.
 SheetPlan _masterBuilder(
   int slot,
   double ramp,
@@ -177,6 +190,133 @@ SheetPlan _masterBuilder(
     ),
     mechanics: ['multi_layer', 'dependency', 'tray', 'circle_panel'],
     objective: objective,
+  );
+}
+
+// Chapters 6 to 8: long, layered sheets. They are harder by *length* (more
+// plates and screws, more order to work out), not by hiding one lucky path:
+// every random-win band has a floor, and all but the challenge sheets give
+// one tray slot more than the sheet strictly needs (chapter 8, the longest,
+// always does).
+SheetPlan _longSheet({
+  required int slot,
+  required double ramp,
+  required (int, int) layers,
+  required (int, int) panels,
+  required (int, int) screws,
+  required double circles,
+  required double mirror,
+  required double scale,
+  required List<String> mechanics,
+  String? objective,
+  bool spareSlotAlways = false,
+}) {
+  final breather = slot == 3;
+  final challenge = slot == 4;
+  // Up to three more screws by the end of the chapter; breathers are shorter.
+  final grow = breather ? -4 : (3 * ramp).round();
+  return SheetPlan(
+    LevelSpec(
+      layers: breather ? (layers.$1 - 1, layers.$1) : layers,
+      panels: breather ? (panels.$1 - 2, panels.$1) : panels,
+      screwsPerPanel: (2, 3),
+      totalScrews: (screws.$1 + grow, screws.$2 + grow),
+      circleChance: circles,
+      extraTray: challenge && !spareSlotAlways ? 0 : 1,
+      minTray: 3,
+      maxTray: 5,
+      randomWin: switch (slot) {
+        0 => (0.25, 0.95),
+        3 => (0.5, 1.0),
+        4 => (0.003, 0.1),
+        _ => (0.06, 0.4 - 0.1 * ramp),
+      },
+      minBlocked: screws.$1 ~/ 2,
+      minTraps: challenge && !spareSlotAlways ? 1 : 0,
+      mirror: mirror,
+      plateScale: scale,
+      maxHidden: screws.$1 ~/ 2,
+      fineAnchors: true,
+      screwGap: 36,
+    ),
+    mechanics: mechanics,
+    objective: objective,
+  );
+}
+
+/// Chapter 6: round plates stacked on round plates.
+SheetPlan _clockwork(int slot, double ramp, String? objective) => _longSheet(
+  slot: slot,
+  ramp: ramp,
+  layers: (4, 6),
+  panels: (8, 11),
+  screws: (18, 21),
+  circles: 0.85,
+  mirror: 0.15,
+  scale: 0.9,
+  mechanics: ['round_stack', 'circle_panel', 'multi_layer'],
+  objective: objective,
+);
+
+/// Chapter 7: every sheet is symmetric, left and right match.
+SheetPlan _mirrorWorks(int slot, double ramp, String? objective) => _longSheet(
+  slot: slot,
+  ramp: ramp,
+  layers: (5, 6),
+  panels: (9, 13),
+  screws: (21, 24),
+  circles: 0.3,
+  mirror: 1,
+  scale: 0.8,
+  mechanics: ['mirror', 'dependency', 'multi_layer'],
+  objective: objective,
+);
+
+/// Chapter 8: the most plates, screws and layers in the campaign.
+SheetPlan _grandAssembly(int slot, double ramp, String? objective) => _longSheet(
+  slot: slot,
+  ramp: ramp,
+  layers: (6, 7),
+  panels: (12, 15),
+  screws: (24, 28),
+  circles: 0.4,
+  mirror: 0.6,
+  scale: 0.9,
+  spareSlotAlways: true,
+  mechanics: ['tall_stack', 'multi_layer', 'dependency', 'tray'],
+  objective: objective,
+);
+
+/// Hand moves applied to a generated sheet, by screw id. Both sheets below
+/// hid the screw that explains why the bottom plate stays up, so new players
+/// undid moves and asked for hints. The screw now peeks out, about half
+/// covered. Blocking is unchanged, so a saved game still resumes.
+const kScrewNudges = <int, Map<String, (double, double)>>{
+  4: {'P0-0': (214, 108)},
+  5: {'P0-0': (58, 84), 'P0-1': (242, 84)},
+};
+
+/// [level] with its [kScrewNudges] applied.
+Level applyNudges(Level level) {
+  final moves = kScrewNudges[level.id];
+  if (moves == null) return level;
+  return Level(
+    id: level.id,
+    code: level.code,
+    chapter: level.chapter,
+    title: level.title,
+    trayCapacity: level.trayCapacity,
+    panels: level.panels,
+    screws: [
+      for (final s in level.screws)
+        if (moves[s.id] case (final x, final y)) Screw(id: s.id, panelId: s.panelId, x: x, y: y) else s,
+    ],
+    mechanics: level.mechanics,
+    tutorial: level.tutorial,
+    objective: level.objective,
+    solution: level.solution,
+    trap: level.trap,
+    difficulty: level.difficulty,
   );
 }
 
@@ -290,7 +430,23 @@ const kSheetTitles = <String>[
   'Jig', 'Fixture', 'Calm Bench', 'Gearbox', 'Housing',
   'Chassis', 'Panel Bay', 'Cover Set', 'Easy Torque', 'Engine Mount',
   'Switchgear', 'Control Box', 'Drafting Table', 'Final Inspection', 'Sign Off',
+  'Mainspring', 'Pinion', 'Ratchet', 'Slow Tick', 'Gear Train',
+  'Flywheel', 'Idler Gear', 'Balance Wheel', 'Idle Hour', 'Escapement',
+  'Ball Bearing', 'Cam Lobe', 'Sprocket', 'Tea Break', 'Planet Gears',
+  'Dial Plate', 'Pulley', 'Crown Wheel', 'Easy Winding', 'Grand Movement',
+  'Center Line', 'Left and Right', 'Matched Pair', 'Still Water', 'Book Match',
+  'Twin Beams', 'Butterfly Hinge', 'Double Doors', 'Quiet Echo', 'Balance Beam',
+  'Counterpart', 'Split Shaft', 'Folding Rule', 'Half Day', 'Archway',
+  'Paired Columns', 'Sawhorse', 'Reflection', 'Soft Fold', 'True Symmetry',
+  'First Stone', 'Scaffold', 'Crane Arm', 'Level Ground', 'Main Girder',
+  'Boiler Plate', 'Turbine', 'Drawbridge', 'Lunch Whistle', 'Lock Gate',
+  'Dry Dock', 'Hull Section', 'Lighthouse', 'Long Weekend', 'Observatory',
+  'Locomotive', 'Roundhouse', 'Clock Tower', 'Last Polish', 'Grand Opening',
 ];
+
+/// Daily sheets draw their title from the first [kDailyTitles] entries only.
+/// Pinned: growing [kSheetTitles] must not rename any daily sheet.
+const kDailyTitles = 100;
 
 String titleFor(int id) {
   final base = kSheetTitles[(id - 1) % kSheetTitles.length];

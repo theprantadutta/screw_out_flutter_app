@@ -10,11 +10,11 @@ import 'app_localizations.dart';
 /// curriculum, [Cosmetics]); the UI never shows that text directly but asks
 /// this extension, which maps the id to an ARB key:
 ///
-/// * sheet titles: index in [kSheetTitles] -> `sheetTitle001` ... `sheetTitle100`
-///   (daily sheets draw from the same list; downloaded packs fall back to
+/// * sheet titles: index in [kSheetTitles] -> `sheetTitle001` ... `sheetTitle160`
+///   (daily sheets draw from the first 100; downloaded packs fall back to
 ///   their own text),
 /// * objectives: sheet id -> `sheetObjectiveNNN`,
-/// * chapters 1-5: `chapterNameN`, `chapterGoalN`, `chapterPitchN`,
+/// * chapters 1-8: `chapterNameN`, `chapterGoalN`, `chapterPitchN`,
 /// * mechanic tags and theme ids: one key each.
 extension ContentL10n on AppLocalizations {
   /// Display title of [level].
@@ -48,6 +48,9 @@ extension ContentL10n on AppLocalizations {
     3 => chapterName3,
     4 => chapterName4,
     5 => chapterName5,
+    6 => chapterName6,
+    7 => chapterName7,
+    8 => chapterName8,
     _ => packName == null || packName == chapterInfo(chapter).name
         ? chapterNameDrawingSet(chapter.toString().padLeft(2, '0'))
         : packName,
@@ -59,6 +62,9 @@ extension ContentL10n on AppLocalizations {
     3 => chapterGoal3,
     4 => chapterGoal4,
     5 => chapterGoal5,
+    6 => chapterGoal6,
+    7 => chapterGoal7,
+    8 => chapterGoal8,
     _ => packGoal == null || packGoal == chapterInfo(chapter).goal ? chapterGoalDownloaded : packGoal,
   };
 
@@ -68,6 +74,9 @@ extension ContentL10n on AppLocalizations {
     3 => chapterPitch3,
     4 => chapterPitch4,
     5 => chapterPitch5,
+    6 => chapterPitch6,
+    7 => chapterPitch7,
+    8 => chapterPitch8,
     _ => chapterPitchDownloaded,
   };
 
@@ -79,6 +88,9 @@ extension ContentL10n on AppLocalizations {
     'circle_panel' => mechanicCircles,
     'trap' => mechanicTraps,
     'dependency' => mechanicSupports,
+    'round_stack' => mechanicRoundStacks,
+    'mirror' => mechanicMirrored,
+    'tall_stack' => mechanicTallStacks,
     _ => null,
   };
 
@@ -103,6 +115,9 @@ extension ContentL10n on AppLocalizations {
     41 => sheetObjective041,
     61 => sheetObjective061,
     81 => sheetObjective081,
+    101 => sheetObjective101,
+    121 => sheetObjective121,
+    141 => sheetObjective141,
     _ => null,
   };
 
@@ -207,6 +222,66 @@ extension ContentL10n on AppLocalizations {
     97 => sheetTitle098,
     98 => sheetTitle099,
     99 => sheetTitle100,
+    100 => sheetTitle101,
+    101 => sheetTitle102,
+    102 => sheetTitle103,
+    103 => sheetTitle104,
+    104 => sheetTitle105,
+    105 => sheetTitle106,
+    106 => sheetTitle107,
+    107 => sheetTitle108,
+    108 => sheetTitle109,
+    109 => sheetTitle110,
+    110 => sheetTitle111,
+    111 => sheetTitle112,
+    112 => sheetTitle113,
+    113 => sheetTitle114,
+    114 => sheetTitle115,
+    115 => sheetTitle116,
+    116 => sheetTitle117,
+    117 => sheetTitle118,
+    118 => sheetTitle119,
+    119 => sheetTitle120,
+    120 => sheetTitle121,
+    121 => sheetTitle122,
+    122 => sheetTitle123,
+    123 => sheetTitle124,
+    124 => sheetTitle125,
+    125 => sheetTitle126,
+    126 => sheetTitle127,
+    127 => sheetTitle128,
+    128 => sheetTitle129,
+    129 => sheetTitle130,
+    130 => sheetTitle131,
+    131 => sheetTitle132,
+    132 => sheetTitle133,
+    133 => sheetTitle134,
+    134 => sheetTitle135,
+    135 => sheetTitle136,
+    136 => sheetTitle137,
+    137 => sheetTitle138,
+    138 => sheetTitle139,
+    139 => sheetTitle140,
+    140 => sheetTitle141,
+    141 => sheetTitle142,
+    142 => sheetTitle143,
+    143 => sheetTitle144,
+    144 => sheetTitle145,
+    145 => sheetTitle146,
+    146 => sheetTitle147,
+    147 => sheetTitle148,
+    148 => sheetTitle149,
+    149 => sheetTitle150,
+    150 => sheetTitle151,
+    151 => sheetTitle152,
+    152 => sheetTitle153,
+    153 => sheetTitle154,
+    154 => sheetTitle155,
+    155 => sheetTitle156,
+    156 => sheetTitle157,
+    157 => sheetTitle158,
+    158 => sheetTitle159,
+    159 => sheetTitle160,
     _ => kSheetTitles[index],
   };
 }

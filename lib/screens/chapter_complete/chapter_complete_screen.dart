@@ -155,7 +155,9 @@ class _ChapterCompleteScreenState extends State<ChapterCompleteScreen> with Sing
                     children: [
                       Expanded(
                         child: Container(
-                          decoration: const BoxDecoration(border: BorderDirectional(end: BorderSide(color: BpColor.lineDefault, width: BpSize.stroke))),
+                          decoration: theme == null
+                              ? null
+                              : const BoxDecoration(border: BorderDirectional(end: BorderSide(color: BpColor.lineDefault, width: BpSize.stroke))),
                           padding: const EdgeInsets.all(16),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -173,28 +175,27 @@ class _ChapterCompleteScreenState extends State<ChapterCompleteScreen> with Sing
                           ),
                         ),
                       ),
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(l.themeUnlocked, style: small),
-                              const SizedBox(height: 8),
-                              if (theme != null)
+                      // Chapters 6 on unlock no theme: the bonus stands alone.
+                      if (theme != null)
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(l.themeUnlocked, style: small),
+                                const SizedBox(height: 8),
                                 Row(
                                   children: [
                                     ThemeSwatch(theme: theme, size: 40),
                                     const SizedBox(width: 10),
                                     Expanded(child: Text(l.themeName(theme), style: BpType.body.copyWith(fontWeight: FontWeight.w700, fontVariations: const [FontVariation('wght', 700)], height: 1.2, color: BpColor.line))),
                                   ],
-                                )
-                              else
-                                Text('-', style: BpType.body.copyWith(color: BpColor.textMuted)),
-                            ],
+                                ),
+                              ],
+                            ),
                           ),
                         ),
-                      ),
                     ],
                   ),
                 ),

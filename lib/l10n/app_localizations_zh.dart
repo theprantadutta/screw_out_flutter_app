@@ -277,9 +277,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get fiveChapters => '五個章節';
-
-  @override
   String get chaptersTitle => '章節';
 
   @override
@@ -330,6 +327,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dailySheet => '每日圖紙';
+
+  @override
+  String get dailyInviteBody => '一天一張圖紙，人人相同。';
+
+  @override
+  String dailyStreakDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '已連續 $days 天',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get dailyTitle => '名稱';
@@ -812,6 +822,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get badgeChiefEngineer => '總工程師';
 
   @override
+  String get badgeMasterOfTheShop => '工坊宗師';
+
+  @override
   String get badgeCleanWork => '乾淨俐落';
 
   @override
@@ -1199,6 +1212,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chapterName5 => '建造大師';
 
   @override
+  String get chapterName6 => '鐘錶機芯';
+
+  @override
+  String get chapterName7 => '鏡像工坊';
+
+  @override
+  String get chapterName8 => '大型總裝';
+
+  @override
   String get chapterGoal1 => '點擊、取下、鬆開';
 
   @override
@@ -1214,6 +1236,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chapterGoal5 => '集大成，公平依舊';
 
   @override
+  String get chapterGoal6 => '輪上有輪';
+
+  @override
+  String get chapterGoal7 => '左右兩半，一個計畫';
+
+  @override
+  String get chapterGoal8 => '至今最大的圖紙';
+
+  @override
   String get chapterPitch1 => '點一下螺絲，讓板子落下。規則就這麼簡單。';
 
   @override
@@ -1227,6 +1258,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get chapterPitch5 => '層層深疊，所有概念一次登場。慢慢來。';
+
+  @override
+  String get chapterPitch6 => '圓形板子像齒輪般層層相疊。圖紙更長，依然悠閒。';
+
+  @override
+  String get chapterPitch7 => '左邊和右邊一模一樣。一次處理一邊。';
+
+  @override
+  String get chapterPitch8 => '高高堆疊，板子眾多。不用急：一次一層。';
 
   @override
   String chapterNameDrawingSet(String number) {
@@ -1258,6 +1298,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mechanicSupports => '支撐';
 
   @override
+  String get mechanicRoundStacks => '圓形堆疊';
+
+  @override
+  String get mechanicMirrored => '左右對稱';
+
+  @override
+  String get mechanicTallStacks => '高層堆疊';
+
+  @override
   String get sheetObjective004 => '拿起上層板子，就能碰到下面的螺絲';
 
   @override
@@ -1286,6 +1335,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sheetObjective081 => '學過的一切全都用上。慢慢來';
+
+  @override
+  String get sheetObjective101 => '輪上有輪。從最上面開始';
+
+  @override
+  String get sheetObjective121 => '兩邊一模一樣。一次處理一邊';
+
+  @override
+  String get sheetObjective141 => '高高堆疊。一次拆一層';
 
   @override
   String get themeNameBlueprint => '簡潔藍圖';
@@ -1609,6 +1667,186 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sheetTitle100 => '簽核';
+
+  @override
+  String get sheetTitle101 => '主發條';
+
+  @override
+  String get sheetTitle102 => '小齒輪';
+
+  @override
+  String get sheetTitle103 => '棘輪';
+
+  @override
+  String get sheetTitle104 => '慢慢滴答';
+
+  @override
+  String get sheetTitle105 => '齒輪系';
+
+  @override
+  String get sheetTitle106 => '飛輪';
+
+  @override
+  String get sheetTitle107 => '惰輪';
+
+  @override
+  String get sheetTitle108 => '擺輪';
+
+  @override
+  String get sheetTitle109 => '閒暇時光';
+
+  @override
+  String get sheetTitle110 => '擒縱機構';
+
+  @override
+  String get sheetTitle111 => '滾珠軸承';
+
+  @override
+  String get sheetTitle112 => '凸輪';
+
+  @override
+  String get sheetTitle113 => '鏈輪';
+
+  @override
+  String get sheetTitle114 => '午茶時間';
+
+  @override
+  String get sheetTitle115 => '行星齒輪';
+
+  @override
+  String get sheetTitle116 => '錶盤';
+
+  @override
+  String get sheetTitle117 => '滑輪';
+
+  @override
+  String get sheetTitle118 => '冠狀輪';
+
+  @override
+  String get sheetTitle119 => '輕輕上鏈';
+
+  @override
+  String get sheetTitle120 => '大型機芯';
+
+  @override
+  String get sheetTitle121 => '中心線';
+
+  @override
+  String get sheetTitle122 => '左與右';
+
+  @override
+  String get sheetTitle123 => '配成一對';
+
+  @override
+  String get sheetTitle124 => '靜水';
+
+  @override
+  String get sheetTitle125 => '攤開的書';
+
+  @override
+  String get sheetTitle126 => '雙生樑';
+
+  @override
+  String get sheetTitle127 => '蝴蝶鉸鏈';
+
+  @override
+  String get sheetTitle128 => '雙開門';
+
+  @override
+  String get sheetTitle129 => '靜靜回聲';
+
+  @override
+  String get sheetTitle130 => '平衡木';
+
+  @override
+  String get sheetTitle131 => '對應件';
+
+  @override
+  String get sheetTitle132 => '對開軸';
+
+  @override
+  String get sheetTitle133 => '摺尺';
+
+  @override
+  String get sheetTitle134 => '半天班';
+
+  @override
+  String get sheetTitle135 => '拱門';
+
+  @override
+  String get sheetTitle136 => '成對立柱';
+
+  @override
+  String get sheetTitle137 => '鋸木架';
+
+  @override
+  String get sheetTitle138 => '倒影';
+
+  @override
+  String get sheetTitle139 => '輕輕對摺';
+
+  @override
+  String get sheetTitle140 => '完美對稱';
+
+  @override
+  String get sheetTitle141 => '奠基石';
+
+  @override
+  String get sheetTitle142 => '鷹架';
+
+  @override
+  String get sheetTitle143 => '起重機臂';
+
+  @override
+  String get sheetTitle144 => '平坦地面';
+
+  @override
+  String get sheetTitle145 => '主樑';
+
+  @override
+  String get sheetTitle146 => '鍋爐鋼板';
+
+  @override
+  String get sheetTitle147 => '渦輪機';
+
+  @override
+  String get sheetTitle148 => '吊橋';
+
+  @override
+  String get sheetTitle149 => '午休哨聲';
+
+  @override
+  String get sheetTitle150 => '水閘門';
+
+  @override
+  String get sheetTitle151 => '乾船塢';
+
+  @override
+  String get sheetTitle152 => '船體分段';
+
+  @override
+  String get sheetTitle153 => '燈塔';
+
+  @override
+  String get sheetTitle154 => '連續假期';
+
+  @override
+  String get sheetTitle155 => '天文台';
+
+  @override
+  String get sheetTitle156 => '火車頭';
+
+  @override
+  String get sheetTitle157 => '扇形車庫';
+
+  @override
+  String get sheetTitle158 => '鐘塔';
+
+  @override
+  String get sheetTitle159 => '最後拋光';
+
+  @override
+  String get sheetTitle160 => '盛大開幕';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).

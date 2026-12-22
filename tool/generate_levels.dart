@@ -1,10 +1,10 @@
 // Generates campaign chapter packs (assets/levels/chNN.json).
 //
-//   dart run tool/generate_levels.dart                  # chapters 1–5 → assets/levels
-//   dart run tool/generate_levels.dart --from 6 --to 8 --out build/packs
+//   dart run tool/generate_levels.dart                  # every bundled chapter → assets/levels
+//   dart run tool/generate_levels.dart --from 9 --to 9 --out build/packs
 //
 // Deterministic: re-running produces byte-identical files. Chapters beyond
-// the bundled five are uploaded to the API as downloadable packs.
+// the bundled ones are uploaded to the API as downloadable packs.
 import 'dart:convert';
 import 'dart:io';
 
@@ -37,10 +37,11 @@ void main(List<String> args) {
   };
 
   Directory(out).createSync(recursive: true);
-  const generator = LevelGenerator();
   var failed = false;
   for (var chapter = from; chapter <= to; chapter++) {
     final info = chapterInfo(chapter);
+    // The long sheets of chapter 6 onwards reject far more layouts.
+    final generator = LevelGenerator(maxAttempts: chapter > 5 ? 3000000 : 4000);
     final levels = <Level>[];
     for (var k = 0; k < kLevelsPerChapter; k++) {
       final id = (chapter - 1) * kLevelsPerChapter + k + 1;
@@ -66,7 +67,7 @@ void main(List<String> args) {
         failed = true;
         continue;
       }
-      final l = result.level;
+      final l = applyNudges(result.level);
       levels.add(l);
       stdout.writeln(
         '${l.code}  d${l.difficulty.toString().padLeft(2)}  '
