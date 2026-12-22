@@ -7,7 +7,7 @@ iPad** from a Mac. Tick items off here as they are verified, with the date.
 ## Start here: next iOS release (2026-12-22)
 
 **iOS is live: 1.5.0 since 2026-12-08**, Apple id `6825659147`, named
-"Screw Out: Blueprint Puzzle". Android is on 1.5.2. The Windows session did
+"Screw Out: Blueprint Puzzle". Android is on 1.5.2, with 1.6.0+16 prepared (2026-12-22). The Windows session did
 its half of the work below; this is the iOS half, in order.
 
 1. [ ] **Pull `master`** and set up the machine ("Setting up the Mac" below).
@@ -23,10 +23,13 @@ its half of the work below; this is the iOS half, in order.
        Settings and in Spotlight before archiving.
 5. [ ] **Every feature merged since 1.5.0:** read `git log` from the 1.5.0
        build and check each UI change on iPhone, iPad and in Arabic.
-6. [ ] **App Store text:** if new chapters shipped, "100 drawings in five
-       chapters" is out of date in all 15 languages. Update
-       `store_listings/app-store-i18n/` (`SOURCE.md`, `listings.json`), run
-       `check.py`, then paste into App Store Connect.
+6. [ ] **App Store text:** `store_listings/app-store-i18n/listings.json` already
+       says 160 drawings in eight chapters and mentions the weekend job and
+       leagues (15 languages, updated 2026-12-22). Run `check.py`, then paste
+       it into App Store Connect. Write "What's New" fresh from the ROADMAP
+       section 10 list: don't copy Play's `release-notes-1.6.0.txt`.
+       Then create the **Starter Pack** product: steps in "To do in App Store
+       Connect: Starter Pack" below.
 7. [ ] **Build, upload, submit.** Pranta decides when to submit.
 8. [ ] **Only once the new version is live:** Dashboard > App releases > iOS,
        set "latest version" to it. The row was enabled 2026-12-22 with the

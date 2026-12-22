@@ -1,0 +1,90 @@
+<en-US>
+• 60 more sheets in 3 new chapters
+• Weekly leagues: clear sheets and move up
+• Weekend job: five bigger sheets, Friday to Sunday, with two themes to earn
+• Past daily sheets, and a way to save your streak after a missed day
+</en-US>
+<es-419>
+• 60 láminas más en 3 capítulos nuevos
+• Ligas semanales: completa láminas y asciende
+• Encargo del finde: cinco láminas más grandes, de viernes a domingo, con dos temas por ganar
+• Láminas diarias anteriores y una forma de salvar tu racha si faltas un día
+</es-419>
+<es-ES>
+• 60 láminas más en 3 capítulos nuevos
+• Ligas semanales: completa láminas y asciende
+• Encargo del finde: cinco láminas más grandes, de viernes a domingo, con dos temas por ganar
+• Láminas diarias anteriores y una forma de salvar tu racha si faltas un día
+</es-ES>
+<pt-BR>
+• Mais 60 folhas em 3 capítulos novos
+• Ligas semanais: conclua folhas e suba de liga
+• Projeto do fim de semana: cinco folhas maiores, de sexta a domingo, com dois temas para ganhar
+• Folhas diárias anteriores e um jeito de salvar sua sequência se faltar um dia
+</pt-BR>
+<fr-FR>
+• 60 planches de plus dans 3 nouveaux chapitres
+• Ligues hebdomadaires : terminez des planches et montez de ligue
+• Mission du week-end : cinq grandes planches, du vendredi au dimanche, et deux thèmes à gagner
+• Les planches du jour passées, et de quoi sauver votre série après un jour manqué
+</fr-FR>
+<de-DE>
+• 60 weitere Blätter in 3 neuen Kapiteln
+• Wöchentliche Ligen: Blätter lösen und aufsteigen
+• Wochenend-Job: fünf größere Blätter von Freitag bis Sonntag, mit zwei Designs zum Verdienen
+• Frühere Tagesblätter, und du kannst deine Serie nach einem verpassten Tag retten
+</de-DE>
+<ru-RU>
+• Ещё 60 листов в 3 новых главах
+• Еженедельные лиги: проходите листы и поднимайтесь выше
+• Заказ выходных: пять больших листов с пятницы по воскресенье и две темы в награду
+• Прошлые листы дня и возможность спасти серию после пропущенного дня
+</ru-RU>
+<tr-TR>
+• 3 yeni bölümde 60 sayfa daha
+• Haftalık ligler: sayfaları tamamla, üst lige çık
+• Hafta sonu işi: cumadan pazara beş büyük sayfa ve kazanılacak iki tema
+• Geçmiş günlük sayfalar ve bir gün kaçırınca serini kurtarma imkânı
+</tr-TR>
+<id>
+• 60 lembar lagi dalam 3 bab baru
+• Liga mingguan: selesaikan lembar dan naik liga
+• Proyek akhir pekan: lima lembar lebih besar, Jumat sampai Minggu, dengan dua tema untuk diraih
+• Lembar harian yang lalu, dan cara menyelamatkan runtunanmu jika terlewat sehari
+</id>
+<hi-IN>
+• 3 नए अध्यायों में 60 और शीट
+• साप्ताहिक लीग: शीट पूरी करें और ऊपर जाएं
+• वीकेंड जॉब: शुक्रवार से रविवार तक पाँच बड़ी शीट, और कमाने के लिए दो थीम
+• पुरानी दैनिक शीट, और एक दिन छूटने पर स्ट्रीक बचाने का तरीका
+</hi-IN>
+<ar>
+• 60 ورقة إضافية في 3 فصول جديدة
+• دوريات أسبوعية: أنهِ الأوراق واصعد
+• مهمة نهاية الأسبوع: خمس أوراق أكبر من الجمعة إلى الأحد، مع سمتين يمكنك كسبهما
+• الأوراق اليومية السابقة، وطريقة لإنقاذ سلسلتك بعد يوم فائت
+</ar>
+<bn-BD>
+• ৩টি নতুন অধ্যায়ে আরও ৬০টি শিট
+• সাপ্তাহিক লিগ: শিট শেষ করুন, উপরে উঠুন
+• উইকেন্ড জব: শুক্র থেকে রবিবার পাঁচটি বড় শিট, সঙ্গে দুটি থিম জেতার সুযোগ
+• আগের দৈনিক শিট, আর এক দিন বাদ গেলে স্ট্রিক বাঁচানোর উপায়
+</bn-BD>
+<ja-JP>
+• 新しい3つのチャプターに60枚のシートを追加
+• ウィークリーリーグ：シートをクリアして昇格をめざそう
+• 週末ジョブ：金曜から日曜まで大きめのシートが5枚。テーマを2つ獲得できます
+• 過去のデイリーシートと、1日休んでも連続記録を守れる機能
+</ja-JP>
+<ko-KR>
+• 새로운 챕터 3개에 시트 60개 추가
+• 주간 리그: 시트를 클리어하고 승급하세요
+• 주말 작업: 금요일부터 일요일까지 더 큰 시트 5개, 얻을 수 있는 테마 2개
+• 지난 일일 시트, 그리고 하루를 놓쳐도 연속 기록을 지키는 방법
+</ko-KR>
+<zh-TW>
+• 3 個新章節，再加 60 張圖紙
+• 每週聯賽：完成圖紙，晉級更高聯賽
+• 週末任務：週五到週日，五張更大的圖紙，還能贏得兩款主題
+• 過往的每日圖紙，以及錯過一天時保住連續紀錄的方法
+</zh-TW>
