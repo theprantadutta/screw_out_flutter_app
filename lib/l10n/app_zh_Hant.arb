@@ -35,5 +35,7 @@
   "proBestValue": "最划算",
   "proGet": "開通 PRO",
   "proStartTrial": "免費試用 {days} 天",
-  "proCancelAnytime": "在你取消之前，會按所示價格自動續訂。可隨時在 {store} 取消。"
+  "proCancelAnytime": "在你取消之前，會按所示價格自動續訂。可隨時在 {store} 取消。",
+  "starterTitle": "新手禮包",
+  "starterBody": "{coins} ¢ 加上「{theme}」主題，僅限一次。"
 }

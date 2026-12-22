@@ -2109,4 +2109,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String proCancelAnytime(String store) {
     return '해지할 때까지 표시된 가격으로 자동 갱신됩니다. $store에서 언제든 해지할 수 있습니다.';
   }
+
+  @override
+  String get starterTitle => '스타터 팩';
+
+  @override
+  String starterBody(int coins, String theme) {
+    return '$coins ¢와 $theme 테마. 한 번만 구매할 수 있습니다.';
+  }
 }

@@ -154,6 +154,7 @@ abstract final class Cosmetics {
     if (productId == 'themes_bundle') {
       return [for (final t in themes) if (t.id != defaultTheme && t.weekends == null) t.id];
     }
+    if (productId == 'starter_pack') return const ['copper'];
     return [for (final t in themes) if (t.storeProductId == productId) t.id];
   }
 }

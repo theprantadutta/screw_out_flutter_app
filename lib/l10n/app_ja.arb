@@ -599,5 +599,7 @@
   "proBestValue": "いちばんお得",
   "proGet": "PROを始める",
   "proStartTrial": "{days}日間無料で始める",
-  "proCancelAnytime": "解約するまで表示価格で自動更新されます。{store}でいつでも解約できます。"
+  "proCancelAnytime": "解約するまで表示価格で自動更新されます。{store}でいつでも解約できます。",
+  "starterTitle": "スターターパック",
+  "starterBody": "{coins} ¢とテーマ「{theme}」のセット。購入は1回限り。"
 }

@@ -103,7 +103,8 @@ machine did not record them.
       archive.
 - [x] Home's leaderboard button shows a yellow mark while a league result waits.
 - [x] Test robots no longer create guest accounts.
-- [ ] Starter pack (owner decides price and contents first).
+- [x] Starter pack: $1.99 once, 1,500 coins + Warm Copper, from 10 sheets, on
+      the Themes screen. Live on Play; App Store Connect still to do (Mac).
 
 Archive clears, saved days and weekend sheets sync as `unlocked_items`
 (`daily_archive`, `streak_saver`, `weekend_sheet`), so they needed no new tables.

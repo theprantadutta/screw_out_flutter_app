@@ -31,7 +31,7 @@ void main() {
   testWidgets('store: the All themes card and a pack button buy the right products', (tester) async {
     useDesignFrame(tester);
     final store = RecordingPurchases();
-    final env = (await tester.runAsync(() => ScreenEnv.create(auth: FakeAuth(signedIn: true), themes: const {})))!;
+    final env = (await tester.runAsync(() => ScreenEnv.create(auth: FakeAuth(signedIn: true), themes: const {'copper'})))!;
     env.purchases = store;
     addTearDown(() => tester.runAsync(env.dispose));
     await tester.pumpWidget(env.wrap(const ThemesScreen()));
@@ -51,6 +51,23 @@ void main() {
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
     await tester.pump();
     expect(store.bought, ['themes_bundle', 'theme_pack_workshop']);
+    await tester.pump(const Duration(seconds: 4));
+  });
+
+  testWidgets('store: the starter pack comes before the All themes card', (tester) async {
+    useDesignFrame(tester);
+    final store = RecordingPurchases();
+    final env = (await tester.runAsync(() => ScreenEnv.create(auth: FakeAuth(signedIn: true), themes: const {})))!;
+    env.purchases = store;
+    addTearDown(() => tester.runAsync(env.dispose));
+    await tester.pumpWidget(env.wrap(const ThemesScreen()));
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(find.text('All themes'), findsNothing);
+    await tester.tap(find.text(r'BUY · $0.99'));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+    await tester.pump();
+    expect(store.bought, ['starter_pack']);
     await tester.pump(const Duration(seconds: 4));
   });
 

@@ -74,7 +74,16 @@ void main() {
       expect(ProductIds.isSubscription('com.pranta.screwout.pro_yearly'), isTrue);
       expect(ProductIds.isConsumable('coins_large'), isTrue);
       expect(ProductIds.isConsumable('remove_ads'), isFalse);
-      expect(ProductIds.oneTimeProductIds, hasLength(8));
+      expect(ProductIds.oneTimeProductIds, hasLength(9));
+    });
+
+    test('starter pack: bought once, brings Warm Copper', () {
+      expect(ProductIds.isConsumable('starter_pack'), isFalse, reason: 'the store must not sell it twice');
+      expect(productTypeFor('com.pranta.screwout.starter_pack'), 'starter_pack');
+      final e = EntitlementsSnapshot.fromJson({
+        'owned_products': ['starter_pack'],
+      });
+      expect(e!.purchasedThemes, ['copper']);
     });
 
     test('entitlements: Pro themes are not persisted, purchased ones are', () {

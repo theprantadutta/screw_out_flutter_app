@@ -25,6 +25,7 @@ import '../../widgets/bp/bp_fit.dart';
 import '../../widgets/bp/bp_grid.dart';
 import '../../widgets/bp/bp_mini_board.dart';
 import '../../widgets/bp/bp_screen.dart';
+import '../../widgets/starter_pack.dart';
 import '../../widgets/update_ready_chip.dart';
 import '../weekend/weekend_strip.dart';
 import 'leaderboard_button.dart';
@@ -190,10 +191,7 @@ class HomeScreen extends StatelessWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   flex: 4,
-                  child: BpOutlineButton(
-                    onPressed: () => context.push(AppRoutes.themes),
-                    child: Text(l.themes, style: BpType.monoSmallButton),
-                  ),
+                  child: const ThemesButton(),
                 ),
               ],
             ),

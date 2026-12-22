@@ -599,5 +599,7 @@
   "proBestValue": "BESTER PREIS",
   "proGet": "PRO HOLEN",
   "proStartTrial": "{days} TAGE GRATIS STARTEN",
-  "proCancelAnytime": "Verlängert sich automatisch zum angezeigten Preis, bis du kündigst. Jederzeit kündbar in {store}."
+  "proCancelAnytime": "Verlängert sich automatisch zum angezeigten Preis, bis du kündigst. Jederzeit kündbar in {store}.",
+  "starterTitle": "Starterpaket",
+  "starterBody": "{coins} ¢ und das Design {theme}. Nur einmal erhältlich."
 }

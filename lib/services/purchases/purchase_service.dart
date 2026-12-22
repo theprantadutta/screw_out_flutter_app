@@ -332,7 +332,7 @@ class PurchaseService implements PurchasesPort {
     }
     final themes = Cosmetics.themesForProduct(bare);
     if (themes.isNotEmpty) await _progress.grantThemes(themes, 'purchase');
-    // Coin packs: credited only via the server grant once verified.
+    // Coins (packs, starter pack): credited only via the server grant once verified.
   }
 
   Future<void> _clearProvisional(String bare) async {

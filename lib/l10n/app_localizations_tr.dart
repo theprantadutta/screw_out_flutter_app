@@ -2156,4 +2156,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String proCancelAnytime(String store) {
     return 'İptal edene kadar gösterilen fiyattan otomatik yenilenir. $store üzerinden istediğin zaman iptal et.';
   }
+
+  @override
+  String get starterTitle => 'Başlangıç paketi';
+
+  @override
+  String starterBody(int coins, String theme) {
+    return '$coins ¢ ve $theme teması. Yalnızca bir kez.';
+  }
 }

@@ -2154,4 +2154,12 @@ class AppLocalizationsBn extends AppLocalizations {
   String proCancelAnytime(String store) {
     return 'বাতিল না করা পর্যন্ত দেখানো দামে নিজে থেকে নবায়ন হয়। $store-এ যেকোনো সময় বাতিল করা যায়।';
   }
+
+  @override
+  String get starterTitle => 'স্টার্টার প্যাক';
+
+  @override
+  String starterBody(int coins, String theme) {
+    return '$coins ¢ এবং $theme থিম। শুধু একবার।';
+  }
 }

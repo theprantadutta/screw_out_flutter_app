@@ -142,7 +142,8 @@ List<LocalizationsDelegate<dynamic>> _delegatesFor(LocalizationsDelegate<AppLoca
 ];
 
 final class FakePurchases implements PurchasesPort {
-  const FakePurchases();
+  const FakePurchases({this.starterPrice});
+  final String? starterPrice;
   @override
   String? priceOf(String productId) => switch (productId) {
     Products.removeAds => r'$2.99',
@@ -151,6 +152,7 @@ final class FakePurchases implements PurchasesPort {
     Products.coinsSmall => r'$0.99',
     Products.coinsMedium => r'$2.99',
     Products.coinsLarge => r'$6.99',
+    Products.starterPack => starterPrice,
     _ => null,
   };
   @override

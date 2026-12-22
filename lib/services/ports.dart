@@ -65,6 +65,9 @@ abstract final class Products {
   static const themePackOcean = 'theme_pack_ocean';
   static const themePackMidnight = 'theme_pack_midnight';
   static const themesBundle = 'themes_bundle';
+  /// One-time offer: [starterPackCoins] and the Warm Copper theme.
+  static const starterPack = 'starter_pack';
+  static const starterPackCoins = 1500;
   static const proMonthly = 'pro_monthly';
   static const proYearly = 'pro_yearly';
 

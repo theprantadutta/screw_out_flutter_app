@@ -599,5 +599,7 @@
   "proBestValue": "MELHOR PREÇO",
   "proGet": "ASSINAR PRO",
   "proStartTrial": "COMEÇAR {days} DIAS GRÁTIS",
-  "proCancelAnytime": "Renova automaticamente pelo preço mostrado até você cancelar. Cancele quando quiser no {store}."
+  "proCancelAnytime": "Renova automaticamente pelo preço mostrado até você cancelar. Cancele quando quiser no {store}.",
+  "starterTitle": "Pacote inicial",
+  "starterBody": "{coins} ¢ e o tema {theme}. Só uma vez."
 }

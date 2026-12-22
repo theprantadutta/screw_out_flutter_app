@@ -2158,4 +2158,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String proCancelAnytime(String store) {
     return 'रद्द करने तक दिखाई गई क़ीमत पर अपने आप रिन्यू होता है। $store में कभी भी रद्द करें।';
   }
+
+  @override
+  String get starterTitle => 'स्टार्टर पैक';
+
+  @override
+  String starterBody(int coins, String theme) {
+    return '$coins ¢ और $theme थीम। सिर्फ़ एक बार।';
+  }
 }

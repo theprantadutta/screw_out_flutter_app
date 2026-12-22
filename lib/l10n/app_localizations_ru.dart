@@ -2197,4 +2197,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String proCancelAnytime(String store) {
     return 'Продлевается автоматически по указанной цене, пока вы не отмените. Отменить можно в любой момент: $store.';
   }
+
+  @override
+  String get starterTitle => 'Стартовый набор';
+
+  @override
+  String starterBody(int coins, String theme) {
+    return '$coins ¢ и тема «$theme». Только один раз.';
+  }
 }

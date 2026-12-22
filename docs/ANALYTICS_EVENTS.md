@@ -269,6 +269,7 @@ dimensions, inside a standard property's limits (50 / 50 / 25).
 | `streak_saver` | `stage` (`offered`, `used`), `streak`, `via` (`coins`, `pro`) | The offer showed on the daily screen, or was taken |
 | `daily_archive` | `stage` (`opened`, `locked_tap`) | Past sheets opened, or a Pro-only day tapped |
 | `weekend_job` | `stage` (`opened`, `finished`), `sheets` | Weekend screen opened, or the fifth sheet cleared |
+| `starter_pack_shown` | none | The starter pack offer was on the Themes screen (buying it is `purchase_completed` with product type `starter_pack`) |
 | `pro_viewed` | `source` (`settings`, `archive`, `link`) | The Pro screen opened |
 
 Level events carry `special` (`archive` or `weekend`) on these sheets. They

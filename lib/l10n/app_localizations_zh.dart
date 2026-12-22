@@ -2096,6 +2096,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String proCancelAnytime(String store) {
     return '在你取消之前，會按所示價格自動續訂。可隨時在 $store 取消。';
   }
+
+  @override
+  String get starterTitle => '新手禮包';
+
+  @override
+  String starterBody(int coins, String theme) {
+    return '$coins ¢ 加上「$theme」主題，僅限一次。';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2237,5 +2245,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String proCancelAnytime(String store) {
     return '在你取消之前，會按所示價格自動續訂。可隨時在 $store 取消。';
+  }
+
+  @override
+  String get starterTitle => '新手禮包';
+
+  @override
+  String starterBody(int coins, String theme) {
+    return '$coins ¢ 加上「$theme」主題，僅限一次。';
   }
 }

@@ -2105,4 +2105,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String proCancelAnytime(String store) {
     return '解約するまで表示価格で自動更新されます。$storeでいつでも解約できます。';
   }
+
+  @override
+  String get starterTitle => 'スターターパック';
+
+  @override
+  String starterBody(int coins, String theme) {
+    return '$coins ¢とテーマ「$theme」のセット。購入は1回限り。';
+  }
 }

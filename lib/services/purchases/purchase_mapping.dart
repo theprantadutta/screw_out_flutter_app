@@ -25,6 +25,7 @@ abstract final class ProductIds {
     Products.themePackOcean,
     Products.themePackMidnight,
     Products.themesBundle,
+    Products.starterPack,
   };
 
   static List<String> get oneTimeProductIds => [for (final id in _oneTime) withPrefix(id)];
@@ -416,5 +417,6 @@ String productTypeFor(String productId) {
   if (ProductIds.isSubscription(id)) return 'subscription';
   if (ProductIds.isConsumable(id)) return 'coins';
   if (id == Products.removeAds) return 'remove_ads';
+  if (id == Products.starterPack) return 'starter_pack';
   return 'theme';
 }

@@ -1807,4 +1807,10 @@ class PseudoLongL10n extends AppLocalizationsEn {
 
   @override
   String proCancelAnytime(String store) => stretch(super.proCancelAnytime(store));
+
+  @override
+  String get starterTitle => stretch(super.starterTitle);
+
+  @override
+  String starterBody(int coins, String theme) => stretch(super.starterBody(coins, theme));
 }

@@ -20,6 +20,7 @@ import '../../widgets/bp/bp_mini_board.dart';
 import '../../widgets/bp/bp_screen.dart';
 import '../../widgets/bp/bp_sheet.dart';
 import '../../widgets/purchase_gate.dart';
+import '../../widgets/starter_pack.dart';
 import '../chapter_complete/chapter_complete_screen.dart';
 
 /// 14 - Themes. Cosmetic only; tap a card → preview sheet → Equip / Buy
@@ -40,6 +41,8 @@ class _ThemesScreenState extends State<ThemesScreen> {
     final progress = context.watch<ProgressCubit>().state;
     final isPro = context.watch<PremiumCubit>().state.isPro;
     bool owned(BoardTheme t) => isPro || progress.unlocked.contains(t.id);
+    // One offer at a time: the starter pack first.
+    final starterPrice = StarterPack.offer(progress, context.read<PurchasesPort>(), isPro: isPro);
     final bundlePrice = context.read<PurchasesPort>().priceOf(Products.themesBundle);
     final showBundle = bundlePrice != null && !Cosmetics.themesForProduct(Products.themesBundle).every(progress.unlocked.contains) && !isPro;
 
@@ -51,7 +54,12 @@ class _ThemesScreenState extends State<ThemesScreen> {
           trailing: BpCoinChip(coins: progress.coins, height: 40),
           body: CustomScrollView(
             slivers: [
-              if (showBundle)
+              if (starterPrice != null)
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(BpSpace.screen, 16, BpSpace.screen, 0),
+                  sliver: SliverToBoxAdapter(child: StarterPackCard(price: starterPrice)),
+                )
+              else if (showBundle)
                 SliverPadding(
                   padding: const EdgeInsets.fromLTRB(BpSpace.screen, 16, BpSpace.screen, 0),
                   sliver: SliverToBoxAdapter(child: _BundleCard(price: bundlePrice)),

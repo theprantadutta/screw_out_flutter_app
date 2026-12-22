@@ -2164,4 +2164,12 @@ class AppLocalizationsId extends AppLocalizations {
   String proCancelAnytime(String store) {
     return 'Diperpanjang otomatis dengan harga yang tertera sampai kamu membatalkan. Batalkan kapan saja di $store.';
   }
+
+  @override
+  String get starterTitle => 'Paket awal';
+
+  @override
+  String starterBody(int coins, String theme) {
+    return '$coins ¢ dan tema $theme. Hanya sekali.';
+  }
 }

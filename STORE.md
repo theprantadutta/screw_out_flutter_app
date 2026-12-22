@@ -146,6 +146,24 @@ The backend calls the Walnut theme `workshop`; the app maps it to `walnut`
 
 ---
 
+### Starter pack (non-consumable, one per player)
+
+| Product ID | Reference name | Display name | Contains | Price (USD) |
+|---|---|---|---|---|
+| `com.pranta.screwout.starter_pack` | Starter Pack | Starter Pack | 1,500 coins + Warm Copper theme | $1.99 |
+
+**Description:** Play: `1,500 coins plus the Warm Copper board theme,
+yours to keep. One per player.` App Store (45 max):
+`1,500 coins and the Warm Copper theme` [37]
+
+Shown on the Themes screen (in place of the All themes card) from 10 cleared
+sheets, until the player has Warm Copper or Pro. A small yellow square marks
+Home's Themes button until the offer is first seen. The coins are paid by the
+server on the first purchase only; Restore brings back the theme, not the
+coins. Created on Play 2026-12-22 (purchase option `buy`).
+
+---
+
 ## App Store Connect checklist
 
 1. **Subscriptions > Create group** "Screw Out Pro"; group display name
@@ -153,17 +171,17 @@ The backend calls the Walnut theme `workshop`; the app maps it to `walnut`
 2. Add `pro_yearly` (level 1) and `pro_monthly` (level 2): duration, price,
    English (U.S.) display name and description, review screenshot (Settings
    purchases section), review note.
-3. **In-App Purchases > Create**: `remove_ads`, the three theme packs and
-   `themes_bundle` (non-consumable) and the three coin packs (consumable), each with price, display name, description,
+3. **In-App Purchases > Create**: `remove_ads`, the three theme packs,
+   `themes_bundle` and `starter_pack` (non-consumable) and the three coin packs (consumable), each with price, display name, description,
    review screenshot and review note.
-4. On the app version page, attach all ten under "In-App Purchases and
+4. On the app version page, attach all eleven under "In-App Purchases and
    Subscriptions" so they are reviewed with the build.
 5. Agreements: the Paid Applications agreement, tax and banking must be active
    or products stay in "Missing Metadata".
 
 ## Google Play Console checklist
 
-Same ten products with the same IDs and prices (theme packs and the bundle
+Same eleven products with the same IDs and prices (theme packs, the bundle and the starter pack
 are non-consumable one-time products, purchase option id `buy`; created on
 Play 2026-11-08). Subscriptions: one
 subscription per product ID with a base plan (`monthly` / `yearly`,
@@ -175,8 +193,8 @@ the account's local currency (BDT).
 
 ## Review note (paste into each product)
 
-> Sold in Settings > Purchases (theme packs and the All themes bundle on the
-> Themes screen). No account is needed to buy or restore: a guest buys
+> Sold in Settings > Purchases (theme packs, the All themes bundle and the
+> Starter Pack on the Themes screen). No account is needed to buy or restore: a guest buys
 > directly, and is then offered an optional sign-in to keep purchases on all
 > their devices. Restore Purchases is next to Remove Ads. Pro Monthly has a
 > 3 day free trial and Pro Yearly a 1 week free trial for new subscribers.

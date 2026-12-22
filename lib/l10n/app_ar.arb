@@ -599,5 +599,7 @@
   "proBestValue": "أفضل قيمة",
   "proGet": "احصل على Pro",
   "proStartTrial": "ابدأ {days} أيام مجانًا",
-  "proCancelAnytime": "يتجدد تلقائيًا بالسعر المعروض حتى تلغيه. يمكنك الإلغاء في أي وقت من {store}."
+  "proCancelAnytime": "يتجدد تلقائيًا بالسعر المعروض حتى تلغيه. يمكنك الإلغاء في أي وقت من {store}.",
+  "starterTitle": "حزمة البداية",
+  "starterBody": "{coins} ¢ وسمة {theme}. مرة واحدة فقط."
 }

@@ -196,6 +196,10 @@ class RetentionEvents {
   /// The Pro screen opened from [source].
   void proViewed({required String source}) => _send('pro_viewed', {'source': source});
 
+  /// The starter pack offer was on screen. Buying it shows up in the
+  /// purchase events as `starter_pack`.
+  void starterPackShown() => _send('starter_pack_shown', const {});
+
   // --------------------------------------------------------------- league
 
   /// The league screen loaded. [status]: `active`, `notJoined`, `settling`,

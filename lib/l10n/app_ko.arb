@@ -599,5 +599,7 @@
   "proBestValue": "최고 혜택",
   "proGet": "PRO 시작하기",
   "proStartTrial": "{days}일 무료로 시작",
-  "proCancelAnytime": "해지할 때까지 표시된 가격으로 자동 갱신됩니다. {store}에서 언제든 해지할 수 있습니다."
+  "proCancelAnytime": "해지할 때까지 표시된 가격으로 자동 갱신됩니다. {store}에서 언제든 해지할 수 있습니다.",
+  "starterTitle": "스타터 팩",
+  "starterBody": "{coins} ¢와 {theme} 테마. 한 번만 구매할 수 있습니다."
 }

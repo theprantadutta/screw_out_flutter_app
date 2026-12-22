@@ -227,6 +227,34 @@ Dart only, no native change. Check on an iPhone and an iPad:
 - The renewal text names the App Store, not Google Play.
 - Goldens `02-home` and any others changed here were recorded on Windows.
 
+## To do in App Store Connect: Starter Pack (2026-12-22)
+
+The owner approved this product and left the App Store side to a Mac session.
+It is live on Google Play. The iOS app hides the offer until the App Store
+returns a price for it, so a build without it is safe. Steps:
+
+1. App Store Connect > Screw Out > Monetization > In-App Purchases > Create.
+   - Type: **Non-Consumable** (the store then sells it once per Apple ID)
+   - Reference name: `Starter Pack`
+   - Product ID: `com.pranta.screwout.starter_pack` (cannot be changed later)
+2. Price: **$1.99** base price (United States), all countries.
+3. Localization, English (U.S.): display name `Starter Pack`, description
+   `1,500 coins and the Warm Copper theme` (45 characters max). Other
+   languages: `starterTitle` and `starterBody` in `lib/l10n/app_*.arb`.
+4. Review screenshot: the Themes screen with the Starter pack card. It needs
+   10 cleared sheets, no Pro and Warm Copper not yet owned.
+5. Review note: "Themes screen, top card, shown after 10 cleared drawings.
+   No account needed. The coins are paid once; Restore Purchases returns the
+   theme." The shared note is at the end of `STORE.md`.
+6. Attach it to the app version under "In-App Purchases and Subscriptions" so
+   it is reviewed with the build. Release only after the API that knows
+   `starter_pack` is live, or the server rejects the receipt.
+7. Sandbox test: buy it (coins go up by 1,500 once, Warm Copper is owned, the
+   card disappears). Delete the app, reinstall, Restore: the theme is back and
+   no second 1,500 coins arrive.
+
+Keep Play wording out of the App Store texts (Guideline 4.3, see CLAUDE.md).
+
 ## Install source tag (2026-12-22)
 
 `ios/Runner/AppDelegate.swift` answers the `screw_out/install_source`
@@ -307,7 +335,7 @@ fixtures construct. Do these in order.
 Product ids (all prefixed `com.pranta.screwout.`): consumables
 `coins_small`, `coins_medium`, `coins_large`; non-consumables
 `remove_ads`, `theme_pack_workshop`, `theme_pack_ocean`,
-`theme_pack_midnight`, `themes_bundle`; subscriptions `pro_monthly`,
+`theme_pack_midnight`, `themes_bundle`, `starter_pack`; subscriptions `pro_monthly`,
 `pro_yearly`.
 
 ### Sandbox purchase checks (Settings > App Store > Sandbox Account)

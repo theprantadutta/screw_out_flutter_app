@@ -599,5 +599,7 @@
   "proBestValue": "सबसे किफ़ायती",
   "proGet": "PRO लें",
   "proStartTrial": "{days} दिन मुफ़्त शुरू करें",
-  "proCancelAnytime": "रद्द करने तक दिखाई गई क़ीमत पर अपने आप रिन्यू होता है। {store} में कभी भी रद्द करें।"
+  "proCancelAnytime": "रद्द करने तक दिखाई गई क़ीमत पर अपने आप रिन्यू होता है। {store} में कभी भी रद्द करें।",
+  "starterTitle": "स्टार्टर पैक",
+  "starterBody": "{coins} ¢ और {theme} थीम। सिर्फ़ एक बार।"
 }

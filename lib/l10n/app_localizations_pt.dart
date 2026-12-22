@@ -2172,4 +2172,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String proCancelAnytime(String store) {
     return 'Renova automaticamente pelo preço mostrado até você cancelar. Cancele quando quiser no $store.';
   }
+
+  @override
+  String get starterTitle => 'Pacote inicial';
+
+  @override
+  String starterBody(int coins, String theme) {
+    return '$coins ¢ e o tema $theme. Só uma vez.';
+  }
 }

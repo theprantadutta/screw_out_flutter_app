@@ -599,5 +599,7 @@
   "proBestValue": "EN AVANTAJLI",
   "proGet": "PRO'YA GEÇ",
   "proStartTrial": "{days} GÜN ÜCRETSİZ BAŞLA",
-  "proCancelAnytime": "İptal edene kadar gösterilen fiyattan otomatik yenilenir. {store} üzerinden istediğin zaman iptal et."
+  "proCancelAnytime": "İptal edene kadar gösterilen fiyattan otomatik yenilenir. {store} üzerinden istediğin zaman iptal et.",
+  "starterTitle": "Başlangıç paketi",
+  "starterBody": "{coins} ¢ ve {theme} teması. Yalnızca bir kez."
 }

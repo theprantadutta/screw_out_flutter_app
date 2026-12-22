@@ -3719,6 +3719,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Renews automatically at the price shown until you cancel. Cancel any time in {store}.'**
   String proCancelAnytime(String store);
+
+  /// Title of a one-time offer for new players.
+  ///
+  /// In en, this message translates to:
+  /// **'Starter pack'**
+  String get starterTitle;
+
+  /// What the starter pack contains. The cent sign stands for coins.
+  ///
+  /// In en, this message translates to:
+  /// **'{coins} ¢ and the {theme} theme. One time only.'**
+  String starterBody(int coins, String theme);
 }
 
 class _AppLocalizationsDelegate

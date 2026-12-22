@@ -3235,5 +3235,9 @@
         "example": "Google Play"
       }
     }
-  }
+  },
+  "starterTitle": "Starter pack",
+  "@starterTitle": {"description": "Title of a one-time offer for new players."},
+  "starterBody": "{coins} ¢ and the {theme} theme. One time only.",
+  "@starterBody": {"description": "What the starter pack contains. The cent sign stands for coins.", "placeholders": {"coins": {"type": "int", "example": "1500"}, "theme": {"type": "String", "description": "Theme name", "example": "Warm Copper"}}}
 }

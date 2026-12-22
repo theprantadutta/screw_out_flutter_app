@@ -21,7 +21,10 @@ import 'package:screw_out/screens/weekend/weekend_screen.dart';
 import 'package:screw_out/screens/weekend/weekend_strip.dart';
 import 'package:screw_out/services/league_service.dart';
 import 'package:screw_out/services/ports.dart';
+import 'package:screw_out/services/progress_service.dart';
 import 'package:screw_out/widgets/bp/bp_tablet_scale.dart';
+import 'package:screw_out/widgets/starter_pack.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/fake_auth.dart';
 import '../helpers/harness.dart';
@@ -197,6 +200,46 @@ void main() {
         ..league = FakeLeague(LeagueFetch(LeagueAccess.ready, sampleLeague(result: sampleLeagueResult))),
     );
     expect(find.bySemanticsLabel(RegExp('^Leaderboard.*, ')), findsOneWidget);
+  });
+
+  group('starter pack', () {
+    Future<ScreenEnv> env({bool pro = false}) async =>
+        (await ScreenEnv.create(pro: pro))..purchases = const FakePurchases(starterPrice: r'$1.99');
+
+    testWidgets('is offered on the Themes screen after ten sheets', (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      await pump(tester, const ThemesScreen(), env: env, name: 'themes-starter');
+      expect(find.byType(StarterPackCard), findsOneWidget);
+      expect(find.textContaining('Warm Copper theme. One time only.'), findsOneWidget);
+      expect(await StarterPack.seen(), isTrue);
+      await pump(tester, const ThemesScreen(), env: env, longText: true, size: const Size(360, 640));
+      await pump(tester, const ThemesScreen(), env: env, longText: true, locale: const Locale('ar'));
+      await pump(tester, const ThemesScreen(), env: env, size: const Size(800, 1333));
+    });
+
+    testWidgets('marks the Themes button on Home until seen', (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      Finder mark() => find.descendant(of: find.byType(ThemesButton), matching: find.byType(ColoredBox));
+      await pump(tester, HomeScreen(today: saturday), env: env, name: 'home-starter');
+      final marked = mark().evaluate().length;
+      await StarterPack.markSeen();
+      await tester.pumpWidget(const SizedBox());
+      await pump(tester, HomeScreen(today: saturday), env: env);
+      expect(mark().evaluate().length, marked - 1);
+    });
+
+    testWidgets('is hidden without a store price, for Pro, for new players and for owners', (tester) async {
+      await pump(tester, const ThemesScreen());
+      expect(find.byType(StarterPackCard), findsNothing);
+      await pump(tester, const ThemesScreen(), env: () => env(pro: true));
+      expect(find.byType(StarterPackCard), findsNothing);
+      const store = FakePurchases(starterPrice: r'$1.99');
+      expect(StarterPack.offer(ProgressSnapshot.empty, store, isPro: false), isNull);
+      final owner = await pump(tester, const ThemesScreen(), env: env);
+      await tester.runAsync(() => owner.progress.grantThemes(['copper'], 'purchase'));
+      await settle(tester);
+      expect(find.byType(StarterPackCard), findsNothing);
+    });
   });
 
   group('navigation', () {

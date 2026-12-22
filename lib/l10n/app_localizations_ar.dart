@@ -2215,4 +2215,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String proCancelAnytime(String store) {
     return 'يتجدد تلقائيًا بالسعر المعروض حتى تلغيه. يمكنك الإلغاء في أي وقت من $store.';
   }
+
+  @override
+  String get starterTitle => 'حزمة البداية';
+
+  @override
+  String starterBody(int coins, String theme) {
+    return '$coins ¢ وسمة $theme. مرة واحدة فقط.';
+  }
 }

@@ -599,5 +599,7 @@
   "proBestValue": "PALING HEMAT",
   "proGet": "DAPATKAN PRO",
   "proStartTrial": "MULAI {days} HARI GRATIS",
-  "proCancelAnytime": "Diperpanjang otomatis dengan harga yang tertera sampai kamu membatalkan. Batalkan kapan saja di {store}."
+  "proCancelAnytime": "Diperpanjang otomatis dengan harga yang tertera sampai kamu membatalkan. Batalkan kapan saja di {store}.",
+  "starterTitle": "Paket awal",
+  "starterBody": "{coins} ¢ dan tema {theme}. Hanya sekali."
 }
