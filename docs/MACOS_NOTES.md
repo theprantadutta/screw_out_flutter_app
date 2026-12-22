@@ -138,6 +138,15 @@ URL first (Dashboard > App releases > iOS).
       it up. Set the minimum back afterwards.
 - [ ] Both sheets on iPad and in Arabic (RTL).
 
+## Install source tag (2026-12-22)
+
+`ios/Runner/AppDelegate.swift` answers the `screw_out/install_source`
+channel. It was written on Windows and has never been compiled.
+- [ ] It builds, and the app launches on a simulator and a device.
+- [ ] Telemetry (`install_source` in the batch, or the GA4 user property)
+      says `unknown` from Xcode, `testflight` from TestFlight and
+      `app_store` from the App Store.
+
 ## Always
 
 - [ ] **iPad layout:** every screen goes through `BpTabletScale` (design

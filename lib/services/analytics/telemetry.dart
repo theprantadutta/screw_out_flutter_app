@@ -9,6 +9,7 @@ import '../../core/network/api_service.dart';
 import '../../core/network/install_identity.dart';
 import '../../data/database/app_database.dart';
 import '../app_log.dart';
+import '../install_source.dart';
 import '../sync/wire_ids.dart';
 import 'analytics.dart';
 
@@ -231,11 +232,14 @@ class _Session {
 /// session and up to [maxStoredSessions] earlier ones per batch. Runs on
 /// background and every few minutes; failures just wait for the next try.
 class TelemetryUploader {
-  TelemetryUploader(this._db, this._api, this._recorder);
+  TelemetryUploader(this._db, this._api, this._recorder, {this.installSource = InstallSource.unknown});
 
   final AppDatabase _db;
   final ApiService _api;
   final TelemetryRecorder _recorder;
+
+  /// Tag only ([InstallSource]): the server stores it with the install.
+  final String installSource;
   Future<void>? _inFlight;
   Timer? _timer;
 
@@ -282,6 +286,7 @@ class TelemetryUploader {
         'platform': id.platform,
         'locale': PlatformDispatcher.instance.locale.languageCode,
         'installed_at': WireIds.iso(id.installedAt),
+        'install_source': installSource,
         'sessions': sessions,
         'level_events': events,
       });

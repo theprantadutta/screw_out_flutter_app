@@ -1,5 +1,6 @@
 package com.pranta.screwout
 
+import android.app.ActivityManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
@@ -29,8 +30,8 @@ class MainActivity : FlutterActivity() {
     override fun getInitialRoute(): String? = null
 
     // Platform channels: opening this app's system notification settings (a
-    // permanently denied POST_NOTIFICATIONS can only be re-enabled there)
-    // and the Firebase Test Lab check.
+    // permanently denied POST_NOTIFICATIONS can only be re-enabled there),
+    // the robot check and the install source.
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "screw_out/notification_settings")
@@ -46,22 +47,58 @@ class MainActivity : FlutterActivity() {
                     result.notImplemented()
                 }
             }
-        // Firebase Test Lab (also behind Play's pre-launch report) sets this
-        // system setting on its devices. Dart turns analytics, crash reports
-        // and ads off there so robots never count as players or click ads.
+        // Dart turns analytics, crash reports and ads off on a robot, so it
+        // never counts as a player or clicks ads.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "screw_out/test_lab")
             .setMethodCallHandler { call, result ->
                 if (call.method == "isTestLab") {
-                    val flag = try {
-                        Settings.System.getString(contentResolver, "firebase.test.lab")
-                    } catch (e: Exception) {
-                        null
-                    }
-                    result.success(flag == "true")
+                    result.success(isRobot())
                 } else {
                     result.notImplemented()
                 }
             }
+        // Raw facts only: InstallSource (Dart) turns them into a tag.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "screw_out/install_source")
+            .setMethodCallHandler { call, result ->
+                if (call.method == "installSource") {
+                    try {
+                        result.success(installSource())
+                    } catch (e: Exception) {
+                        result.error("install_source", e.message, null)
+                    }
+                } else {
+                    result.notImplemented()
+                }
+            }
+    }
+
+    // Signals no ordinary phone gives. Firebase Test Lab (also behind Play's
+    // pre-launch report) sets the system setting on its devices; the others
+    // are a running monkey test and Test Harness Mode (device farms).
+    private fun isRobot(): Boolean {
+        val testLab = try {
+            Settings.System.getString(contentResolver, "firebase.test.lab") == "true"
+        } catch (e: Exception) {
+            false
+        }
+        return testLab ||
+            ActivityManager.isUserAMonkey() ||
+            (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
+                ActivityManager.isRunningInUserTestHarness())
+    }
+
+    private fun installSource(): Map<String, Any?> {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            @Suppress("DEPRECATION")
+            return mapOf("installer" to packageManager.getInstallerPackageName(packageName))
+        }
+        val info = packageManager.getInstallSourceInfo(packageName)
+        return mapOf(
+            "installer" to info.installingPackageName,
+            "initiator" to info.initiatingPackageName,
+            "package_source" to
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) info.packageSource else null,
+        )
     }
 
     private fun createNotificationChannel() {

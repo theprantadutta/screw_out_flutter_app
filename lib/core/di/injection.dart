@@ -14,6 +14,7 @@ import '../../services/ads/ad_service.dart';
 import '../../services/analytics/analytics.dart';
 import '../../services/analytics/player_journey.dart';
 import '../../services/analytics/telemetry.dart';
+import '../../services/install_source.dart';
 import '../../services/level_pack_service.dart';
 import '../../services/level_repository.dart';
 import '../../services/notifications/notification_service.dart';
@@ -42,12 +43,14 @@ final getIt = GetIt.instance;
 /// a broken google-services config): Firebase-backed clients are skipped.
 /// [testLab] is true on a Firebase Test Lab / Play pre-launch robot: no
 /// Firebase Analytics client and no ads (see TestLabDetector).
+/// [installSource] only tags the telemetry batch (see InstallSource).
 ///
 /// [journey] backs the GA4 retention params (sheet count, open sheet); an
 /// in-memory one is used when none is given.
 void configureDependencies({
   required bool firebase,
   bool testLab = false,
+  String installSource = InstallSource.unknown,
   AppDatabase? database,
   PlayerJourney? journey,
 }) {
@@ -77,7 +80,12 @@ void configureDependencies({
     // Never on a Test Lab robot: it must not count as an install.
     ..registerLazySingleton<TelemetryRecorder>(() => TelemetryRecorder(getIt<AppDatabase>(), enabled: !testLab))
     ..registerLazySingleton<TelemetryUploader>(
-      () => TelemetryUploader(getIt<AppDatabase>(), getIt<ApiService>(), getIt<TelemetryRecorder>()),
+      () => TelemetryUploader(
+        getIt<AppDatabase>(),
+        getIt<ApiService>(),
+        getIt<TelemetryRecorder>(),
+        installSource: installSource,
+      ),
     )
     ..registerLazySingleton<AnalyticsPort>(
       () => AnalyticsFacade([

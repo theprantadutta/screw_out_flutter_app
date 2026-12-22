@@ -40,6 +40,14 @@
             </intent-filter>
         </activity>
 
+        <!-- Crashlytics starts off and Dart turns it on at launch (main.dart,
+             _setUpCrashlytics; that choice persists and wins over this). So an
+             automated scanner that opens only a library activity of a
+             never-launched install reports no crash. -->
+        <meta-data
+            android:name="firebase_crashlytics_collection_enabled"
+            android:value="false" />
+
         <!-- FCM: default channel, small icon and tint for pushes the SDK shows itself. -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"

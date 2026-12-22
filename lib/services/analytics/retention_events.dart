@@ -196,6 +196,9 @@ class RetentionEvents {
 
   /// `granted`, `denied` or `unknown` (never asked and not allowed).
   void setNotificationPermission(String state) => _setUserProperty?.call('notif_permission', state);
+
+  /// Where the app was installed from, an `InstallSource` value.
+  void setInstallSource(String source) => _setUserProperty?.call('install_source', source);
 }
 
 /// `play_update.stage`.
