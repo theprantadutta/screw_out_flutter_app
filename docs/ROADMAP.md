@@ -80,7 +80,7 @@ machine did not record them.
 - [x] DWG 004 and 005: the covered screw now peeks out from under its plate,
       so it is clear why the plate below does not fall.
 - [x] API: `LevelPackRules.BundledChapters` 5 to 8, before any chapter 9 pack.
-- [ ] Store listings still say 100 sheets.
+- [x] Store listing files say 160 sheets in 8 chapters (upload with the release).
 
 ## 9. A clearer daily sheet
 

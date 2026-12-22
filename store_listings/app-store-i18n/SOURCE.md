@@ -17,7 +17,7 @@ drawing idea. Keep it that way in every language:
   `lib/l10n/app_<lang>.arb` (keys chapterName1..5, themeNameBlueprint,
   themeNameWalnut, themeNameOcean, themeNameCopper, themeNameMidnight,
   themeNamePastel).
-- Keep "APPROVED" and "DWG 001 to DWG 100" as is (they are on-screen labels).
+- Keep "APPROVED" and "DWG 001 to DWG 160" as is (they are on-screen labels).
 - Keep the two URLs at the end exactly as they are.
 
 ## Fields and limits
@@ -27,7 +27,7 @@ drawing idea. Keep it that way in every language:
 | name | 30 chars | `Screw Out: Blueprint Puzzle` |
 | subtitle | 30 chars | `Take apart blueprint drawings` |
 | keywords | 100 chars, comma separated, no spaces after commas, no words already in the name | `engineering,mechanical,drafting,logic,brain,relaxing,offline,daily,teaser,mind,casual,plate,layer` |
-| promotionalText | 170 chars | `100 engineering drawings to take apart, one plate at a time. Plan the order, keep the tray clear, earn the APPROVED stamp. No timers, no lives.` |
+| promotionalText | 170 chars | `160 engineering drawings to take apart, one plate at a time. Plan the order, keep the tray clear, earn the APPROVED stamp. No timers, no lives.` |
 | description | 4000 chars | below |
 
 ## description (English)
@@ -40,7 +40,11 @@ Tap a fastener to move it into the tray. When a plate has nothing holding it, it
 
 THE DRAWINGS
 
-100 drawings in five chapters, from Workshop Basics to Master Builder. Each drawing is numbered (DWG 001 to DWG 100), every plate is labelled, and every one is checked by a solver so it can always be cleared.
+160 drawings in eight chapters, from Workshop Basics to Grand Assembly. Each drawing is numbered (DWG 001 to DWG 160), every plate is labelled, and every one is checked by a solver so it can always be cleared.
+
+Weekend job: five larger drawings, open from Friday to Sunday. Finish them to earn two extra finishes for your workshop.
+
+Weekly leagues: a small group and one week. Those who clear the most drawings move up.
 
 Daily drawing: the same sheet for everyone each day, with a week strip, streaks and a daily leaderboard. Missing a day costs nothing.
 

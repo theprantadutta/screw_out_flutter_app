@@ -21,6 +21,7 @@ import 'package:screw_out/screens/weekend/weekend_screen.dart';
 import 'package:screw_out/screens/weekend/weekend_strip.dart';
 import 'package:screw_out/services/league_service.dart';
 import 'package:screw_out/services/ports.dart';
+import 'package:screw_out/widgets/bp/bp_tablet_scale.dart';
 
 import '../helpers/fake_auth.dart';
 import '../helpers/harness.dart';
@@ -66,7 +67,7 @@ void main() {
     await tester.pumpWidget(
       RepaintBoundary(
         key: key,
-        child: e.wrap(screen, strings: longText ? const PseudoL10nDelegate() : null, locale: locale),
+        child: BpTabletScale(child: e.wrap(screen, strings: longText ? const PseudoL10nDelegate() : null, locale: locale)),
       ),
     );
     await settle(tester);
@@ -100,6 +101,15 @@ void main() {
       for (final code in ['de', 'ru', 'ar', 'ja']) {
         await pump(tester, build(), locale: Locale(code), name: '$name-$code');
       }
+    });
+  }
+
+  for (final MapEntry(key: name, value: build) in screens.entries) {
+    testWidgets('$name lays out on tablets, both ways up', (tester) async {
+      await pump(tester, build(), size: const Size(800, 1333), name: '$name-tab');
+      await pump(tester, build(), size: const Size(1333, 800), name: '$name-tabl');
+      await pump(tester, build(), size: const Size(800, 1333), longText: true);
+      await pump(tester, build(), size: const Size(1333, 800), longText: true, locale: const Locale('ar'));
     });
   }
 
