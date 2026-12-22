@@ -7,7 +7,7 @@ iPad** from a Mac. Tick items off here as they are verified, with the date.
 ## Start here: next iOS release (2026-12-22)
 
 **iOS is live: 1.5.0 since 2026-12-08**, Apple id `6825659147`, named
-"Screw Out: Blueprint Puzzle". Android is on 1.5.2, with 1.6.0+16 prepared (2026-12-22). The Windows session did
+"Screw Out: Blueprint Puzzle". Android 1.6.0+16 was sent for review on 2026-12-22 (1.5.2 is live until it passes). The Windows session did
 its half of the work below; this is the iOS half, in order.
 
 1. [ ] **Pull `master`** and set up the machine ("Setting up the Mac" below).
