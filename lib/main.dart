@@ -37,6 +37,7 @@ import 'services/analytics/player_journey.dart';
 import 'services/analytics/retention_events.dart';
 import 'services/analytics/telemetry.dart';
 import 'services/app_log.dart';
+import 'services/install_source.dart';
 import 'services/level_pack_service.dart';
 import 'services/level_repository.dart';
 import 'services/notifications/notification_service.dart';
@@ -55,8 +56,15 @@ Future<void> main() async {
   final binding = WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: binding);
   try {
-    final (:firebase, :testLab) = await _preBoot();
-    configureDependencies(firebase: firebase, testLab: testLab, journey: await _loadJourney());
+    final (:firebase, :testLab, :installSource) = await _preBoot();
+    configureDependencies(
+      firebase: firebase,
+      testLab: testLab,
+      installSource: installSource,
+      journey: await _loadJourney(),
+    );
+    // Before any event of our own, so every one of them carries it.
+    RetentionEvents.of(getIt<AnalyticsPort>()).setInstallSource(installSource);
     final ready = _bootstrapServices(firebase: firebase);
     final router = createAppRouter(
       ready: ready,
@@ -79,12 +87,14 @@ Future<void> main() async {
 }
 
 /// Everything that must exist before the first frame. Returns whether
-/// Firebase is available and whether this is a Firebase Test Lab / Play
-/// pre-launch robot (analytics, crash reports and ads stay off there).
-Future<({bool firebase, bool testLab})> _preBoot() async {
+/// Firebase is available, whether this is a Firebase Test Lab / Play
+/// pre-launch robot (analytics, crash reports and ads stay off there) and
+/// where the app was installed from (a tag on the numbers, nothing else).
+Future<({bool firebase, bool testLab, String installSource})> _preBoot() async {
   // Asked first, so Analytics can be switched off right after Firebase
   // starts and before the app logs any event of its own.
   final testLab = await TestLabDetector().isTestLab();
+  final installSource = await InstallSource.read();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   try {
@@ -98,13 +108,13 @@ Future<({bool firebase, bool testLab})> _preBoot() async {
     if (testLab) await _silenceAnalytics();
     FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
     firebase = true;
-    await _setUpCrashlytics(testLab: testLab);
+    await _setUpCrashlytics(testLab: testLab, installSource: installSource);
   } on Object catch (e) {
     AppLog.warn('Firebase unavailable - accounts, push and analytics off: $e');
   }
   registerFontLicenses();
   await InstallIdentity.load();
-  return (firebase: firebase, testLab: testLab);
+  return (firebase: firebase, testLab: testLab, installSource: installSource);
 }
 
 /// Device-only GA4 retention state (sheet count, open sheet); in memory
@@ -136,11 +146,21 @@ Future<void> _silenceAnalytics() async {
 /// is attached (no user id, no emails): stack traces, device and version.
 /// Off on Test Lab / Play pre-launch robots, whose crashes are already in
 /// the pre-launch report and would only skew the real crash-free rate.
-Future<void> _setUpCrashlytics({required bool testLab}) async {
+///
+/// On Android the manifest starts collection off, and this call is what turns
+/// it on (it wins over the manifest and persists). Until the game has been
+/// opened once, a crash stays on the device: scanners that open only a
+/// library activity never report. It is sent if the game is opened later.
+Future<void> _setUpCrashlytics({required bool testLab, required String installSource}) async {
   final crashlytics = FirebaseCrashlytics.instance;
   final enabled = !kDebugMode && !testLab;
   await crashlytics.setCrashlyticsCollectionEnabled(enabled);
   if (!enabled) return;
+  unawaited(
+    crashlytics
+        .setCustomKey('install_source', installSource)
+        .catchError((Object e) => AppLog.warn('Crashlytics install_source key failed: $e')),
+  );
   FlutterError.onError = crashlytics.recordFlutterFatalError;
   PlatformDispatcher.instance.onError = (error, stack) {
     unawaited(crashlytics.recordError(error, stack, fatal: true));

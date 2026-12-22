@@ -14,8 +14,11 @@ register. Modelled on Snake Classic's retention analytics.
   `lib/services/analytics/retention_events.dart` (`RetentionEvents`), one
   method per event, so a call site can't misspell a name or a param. Add
   new events there, and list them here.
-- Firebase Test Lab / Play pre-launch robots never reach Firebase
-  (`TestLabDetector`, `platformAnalyticsClients`).
+- Firebase Test Lab / Play pre-launch robots, monkey tests and devices in
+  Test Harness Mode never reach Firebase (`TestLabDetector`,
+  `platformAnalyticsClients`). Anything less certain is only tagged, with
+  the `install_source` user property (`InstallSource`): real people
+  sideload, so it must never switch anything off.
 - Booleans reach GA4 as `1` / `0`. Nothing personal is ever sent (no
   emails, names, account or install ids).
 - GA4 limits, checked in debug builds and by
@@ -180,6 +183,12 @@ Store opens), `required_shown` (the blocking sheet is up), `required_store`
 | `install_week` | ISO week of the install, e.g. `2026-W50` | Every launch, from the first value ever computed: the install date (`InstallIdentity`), or the first clear if older |
 | `onboarding_done` | `0` / `1` | Every launch, and `1` as soon as the player's 3rd sheet ends (cleared or left) or a 4th starts |
 | `notif_permission` | `granted` / `denied` (asked and not allowed) / `unknown` (not allowed, never asked) | When notifications initialise at launch, and after the soft-ask |
+| `install_source` | Android `play` / `other_store` / `sideload`; iOS `app_store` / `testflight`; `unknown` | Every launch, before the app's first event. Also a Crashlytics custom key and a field of the telemetry batch. GA's automatic `first_open` is sent before it is set |
+
+`install_source` notes: every Play track counts as `play`, internal testing
+included. `sideload` is an APK opened by hand or `adb install`, so our own
+builds land there. iOS Xcode and ad hoc builds are `unknown`, App Review is
+`testflight`.
 
 ## GA4 custom definitions to register
 
@@ -235,12 +244,13 @@ User-scoped custom dimensions:
 - [ ] `install_week`
 - [ ] `onboarding_done`
 - [ ] `notif_permission`
+- [ ] `install_source`
 
 The update events (`play_update`, `ios_update`) need no new definitions:
 their `stage` and `result` params are covered by `funnel_stage` and
 `first_input_result` above.
 
-That is 21 event-scoped dimensions, 13 metrics and 3 user-scoped
+That is 21 event-scoped dimensions, 13 metrics and 4 user-scoped
 dimensions, inside a standard property's limits (50 / 50 / 25).
 
 ## Useful reports
@@ -254,6 +264,9 @@ dimensions, inside a standard property's limits (50 / 50 / 25).
 - Ads: `interstitial_decision` by `outcome`; fill rate per format =
   `filled` / `requests` from `ad_load_stats`.
 - Retention cohorts: any report split by the `install_week` user property.
+- Real players only: filter any report to `install_source` = `play`,
+  `app_store` or `other_store`. In Crashlytics, filter by the
+  `install_source` key.
 - Updates: `play_update` by `stage` (offered vs accepted vs snoozed, and
   `immediate_result` by `result`); compare with the share of active users
   on the latest version (Play Console > Statistics > App version) before

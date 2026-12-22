@@ -200,6 +200,14 @@ void main() {
       expect(again['levels_started'], 1);
     });
 
+    test('every batch carries the install source, unknown when nobody set one', () async {
+      final api = _FakeApi();
+      final r = TelemetryRecorder(db, clock: clock);
+      await TelemetryUploader(db, api, r, installSource: 'sideload').upload();
+      await TelemetryUploader(db, api, r).upload();
+      expect(api.batches.map((b) => b['install_source']), ['sideload', 'unknown']);
+    });
+
     test('a Test Lab device records and uploads nothing', () async {
       final api = _FakeApi();
       final r = TelemetryRecorder(db, clock: clock, enabled: false);

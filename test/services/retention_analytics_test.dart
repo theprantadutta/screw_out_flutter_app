@@ -105,8 +105,14 @@ void main() {
       RetentionEvents.of(rec)
         ..setInstallWeek('2026-W50')
         ..setOnboardingDone(true)
-        ..setNotificationPermission('granted');
-      expect(rec.userProperties, {'install_week': '2026-W50', 'onboarding_done': '1', 'notif_permission': 'granted'});
+        ..setNotificationPermission('granted')
+        ..setInstallSource('play');
+      expect(rec.userProperties, {
+        'install_week': '2026-W50',
+        'onboarding_done': '1',
+        'notif_permission': 'granted',
+        'install_source': 'play',
+      });
       for (final name in rec.userProperties.keys) {
         expect(name.length, lessThanOrEqualTo(24));
       }
