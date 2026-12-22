@@ -164,6 +164,7 @@ class ResultCard extends StatefulWidget {
     this.secondaryLabel,
     this.onCoinsCounted,
     this.onShare,
+    this.dailyInvite,
   });
 
   final LevelResult result;
@@ -183,6 +184,9 @@ class ResultCard extends StatefulWidget {
   /// Daily sheets only: share the result. Receives the button's global rect
   /// (the iPad share popover's anchor).
   final void Function(Rect? origin)? onShare;
+
+  /// Row pointing at today's daily sheet, below the main button.
+  final Widget? dailyInvite;
 
   @override
   State<ResultCard> createState() => _ResultCardState();
@@ -349,6 +353,7 @@ class _ResultCardState extends State<ResultCard> {
             ],
           ),
         ),
+        ?widget.dailyInvite,
         Row(
           children: [
             Expanded(child: BpOutlineButton(onPressed: widget.onReplay, child: Text(l.replay, style: BpType.monoSmallButton))),

@@ -14,11 +14,15 @@ import '../../l10n/content_l10n.dart';
 import '../../presentation/bloc/progress/progress_cubit.dart';
 import '../../presentation/bloc/settings/settings_cubit.dart';
 import '../../router/routes.dart';
+import '../../services/analytics/retention_events.dart';
 import '../../services/cosmetics.dart';
 import '../../services/level_repository.dart';
 import '../../services/ports.dart';
+import '../../services/progress_service.dart';
 import '../../widgets/bp/bp_buttons.dart';
+import '../../widgets/bp/bp_daily_strip.dart';
 import '../../widgets/bp/bp_directional.dart';
+import '../../widgets/bp/bp_fit.dart';
 import '../../widgets/bp/bp_grid.dart';
 import '../../widgets/bp/bp_mini_board.dart';
 import '../../widgets/bp/bp_screen.dart';
@@ -45,8 +49,18 @@ class HomeScreen extends StatelessWidget {
     final level = repo.level(currentId);
     final chapter = LevelRepository.chapterOf(currentId);
     final info = chapterInfo(chapter, name: repo.pack(chapter)?.name);
-    final dailyKey = DailySheets.dateKey(today ?? DateTime.now());
-    final dailyUnplayed = !progress.dailyDone.contains(dailyKey);
+    final now = today ?? DateTime.now();
+    final dailyDone = progress.dailyDone.contains(DailySheets.dateKey(now));
+    final streak = dailyStreak(progress.dailyDone, now);
+    // Today's sheet gets its own row where the drawing keeps its size; on
+    // shorter screens (or under a banner, or with large text) it shares the
+    // button row instead.
+    final roomy = MediaQuery.sizeOf(context).height - (banner == null ? 0 : 60) >= 800 && MediaQuery.textScalerOf(context).scale(10) <= 11.5;
+    void openDaily() {
+      RetentionEvents.of(context.read<AnalyticsPort>()).dailyEntry(stage: 'opened', placement: 'home', streak: streak);
+      context.push(AppRoutes.daily);
+    }
+
     final theme = Cosmetics.resolve(progress.equippedTheme);
     String pad2(int n) => n.toString().padLeft(2, '0');
 
@@ -155,9 +169,21 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 12),
+            if (roomy) ...[
+              BpDailyStrip(date: now, streak: streak, done: dailyDone, onPressed: openDaily),
+              const SizedBox(height: 10),
+            ],
             Row(
               children: [
+                if (!roomy) ...[
+                  Expanded(
+                    flex: 5,
+                    child: _DailyButton(day: now.day, streak: streak, done: dailyDone, onPressed: openDaily),
+                  ),
+                  const SizedBox(width: 8),
+                ],
                 Expanded(
+                  flex: 4,
                   child: BpOutlineButton(
                     onPressed: () => context.push(AppRoutes.campaign),
                     child: Text(l.sheets, style: BpType.monoSmallButton),
@@ -165,26 +191,7 @@ class HomeScreen extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: BpOutlineButton(
-                    onPressed: () => context.push(AppRoutes.daily),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        if (dailyUnplayed) ...[
-                          Container(
-                            width: 6,
-                            height: 6,
-                            decoration: const BoxDecoration(color: BpColor.action, shape: BoxShape.circle),
-                          ),
-                          const SizedBox(width: 6),
-                        ],
-                        Text(l.daily, style: BpType.monoSmallButton),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
+                  flex: 4,
                   child: BpOutlineButton(
                     onPressed: () => context.push(AppRoutes.themes),
                     child: Text(l.themes, style: BpType.monoSmallButton),
@@ -198,6 +205,49 @@ class HomeScreen extends StatelessWidget {
               SizedBox(height: MediaQuery.paddingOf(context).bottom),
             ],
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Compact daily entry for the button row: calendar tile, label, and the
+/// streak or reward.
+class _DailyButton extends StatelessWidget {
+  const _DailyButton({required this.day, required this.streak, required this.done, required this.onPressed});
+
+  final int day;
+  final int streak;
+  final bool done;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return BpOutlineButton(
+      onPressed: onPressed,
+      semanticLabel: [l.dailySheet, if (done) l.dailyCompleted, if (streak > 0) l.dailyStreakDays(streak)].join(', '),
+      padding: const EdgeInsets.symmetric(horizontal: 6),
+      child: ExcludeSemantics(
+        child: BpShrinkToFit(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              BpDayTile(day: day, done: done, size: 30),
+              const SizedBox(width: 8),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l.daily, style: BpType.monoSmallButton),
+                  if (streak > 0 || !done) ...[
+                    const SizedBox(height: 2),
+                    BpDailyMark(streak: streak, done: done),
+                  ],
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

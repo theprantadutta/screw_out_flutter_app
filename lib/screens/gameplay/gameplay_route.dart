@@ -9,6 +9,7 @@ import '../../game/domain/level.dart';
 import '../../game/generator/daily.dart';
 import '../../l10n/app_localizations.dart';
 import '../../presentation/bloc/game/game_cubit.dart';
+import '../../presentation/bloc/game/game_host.dart';
 import '../../presentation/bloc/premium/premium_cubit.dart';
 import '../../presentation/bloc/progress/progress_cubit.dart';
 import '../../presentation/bloc/settings/settings_cubit.dart';
@@ -17,12 +18,14 @@ import '../../services/analytics/player_journey.dart';
 import '../../services/analytics/retention_events.dart';
 import '../../services/app_game_host.dart';
 import '../../services/cosmetics.dart';
+import '../../services/daily_invite.dart';
 import '../../services/level_repository.dart';
 import '../../services/ports.dart';
 import '../../services/progress_service.dart';
 import '../../services/review_service.dart';
 import '../../services/share_result.dart';
 import '../../core/di/injection.dart';
+import '../../widgets/bp/bp_daily_strip.dart';
 import '../../widgets/bp/bp_grid.dart';
 import 'gameplay_screen.dart';
 import 'widgets/tutorial_overlay.dart';
@@ -47,6 +50,10 @@ class _GameplayRouteState extends State<GameplayRoute> {
   bool _visible = true;
   bool _tutorial = false;
   StreamSubscription<GameSessionState>? _tutorialSub;
+  StreamSubscription<GameSessionState>? _inviteSub;
+
+  /// Streak to show on the daily row of the result card; null = no row.
+  int? _inviteStreak;
 
   @override
   void initState() {
@@ -95,6 +102,7 @@ class _GameplayRouteState extends State<GameplayRoute> {
     if (!mounted) return;
     final old = _cubit;
     await _tutorialSub?.cancel();
+    unawaited(_inviteSub?.cancel());
     final cubit = GameCubit(
       level: level,
       host: host,
@@ -109,13 +117,39 @@ class _GameplayRouteState extends State<GameplayRoute> {
         if (s.moves > 0 && _tutorial) _endTutorial();
       });
     }
+    if (!widget.daily) {
+      _inviteSub = cubit.stream.listen((s) {
+        final result = s.result;
+        final reward = s.reward;
+        if (result == null || reward == null) return;
+        unawaited(_inviteSub?.cancel());
+        unawaited(_maybeInviteToDaily(cubit, result, reward));
+      });
+    }
     setState(() {
       _level = level;
       _cubit = cubit;
+      _inviteStreak = null;
       _session++;
       _tutorial = showTutorial;
     });
     await old?.close();
+  }
+
+  /// Puts today's daily on the result card when [DailyInvite] allows it. The
+  /// card rises about a second after the win; if this isn't ready by then the
+  /// row waits for another sheet rather than popping in.
+  Future<void> _maybeInviteToDaily(GameCubit cubit, LevelResult result, LevelReward reward) async {
+    final analytics = context.read<AnalyticsPort>();
+    final today = DateTime.now();
+    final progress = context.read<ProgressCubit>().state;
+    if (!DailyInvite.eligible(result: result, reward: reward, progress: progress, today: today)) return;
+    if (!await DailyInvite.availableOn(today)) return;
+    if (!mounted || cubit != _cubit || cubit.state.overlay != GameOverlay.none) return;
+    final streak = dailyStreak(progress.dailyDone, today);
+    setState(() => _inviteStreak = streak);
+    await DailyInvite.markShown(today);
+    RetentionEvents.of(analytics).dailyEntry(stage: 'shown', placement: 'result_card', streak: streak);
   }
 
   void _endTutorial({String? reason}) {
@@ -128,6 +162,7 @@ class _GameplayRouteState extends State<GameplayRoute> {
   @override
   void dispose() {
     _tutorialSub?.cancel();
+    _inviteSub?.cancel();
     _cubit?.close();
     super.dispose();
   }
@@ -143,6 +178,8 @@ class _GameplayRouteState extends State<GameplayRoute> {
     final next = widget.daily ? null : repo.level(level.id + 1);
     final reduced = context.watch<SettingsCubit>().state.reducedMotion;
     final progress = context.watch<ProgressCubit>().state;
+
+    final inviteStreak = _inviteStreak;
 
     void afterResult() => unawaited(ads.maybeShowInterstitial(levelId: level.id));
 
@@ -171,6 +208,22 @@ class _GameplayRouteState extends State<GameplayRoute> {
               );
             }
           : null,
+      dailyInvite: inviteStreak == null
+          ? null
+          : BpDailyStrip(
+              date: DateTime.now(),
+              streak: inviteStreak,
+              done: false,
+              showBody: true,
+              onPressed: () {
+                RetentionEvents.of(context.read<AnalyticsPort>()).dailyEntry(
+                  stage: 'opened',
+                  placement: 'result_card',
+                  streak: inviteStreak,
+                );
+                context.go(AppRoutes.daily);
+              },
+            ),
       onNext: (reward) {
         afterResult();
         if (widget.daily) {

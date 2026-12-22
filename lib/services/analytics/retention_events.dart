@@ -173,6 +173,11 @@ class RetentionEvents {
   void streakBroken({required int previousStreak}) =>
       _send('streak_broken', {'previous_streak': previousStreak});
 
+  /// The daily sheet's entry points. [stage]: `shown` or `opened`;
+  /// [placement]: `home` (opened only) or `result_card`.
+  void dailyEntry({required String stage, required String placement, required int streak}) =>
+      _send('daily_entry', {'stage': stage, 'placement': placement, 'streak': streak});
+
   // --------------------------------------------------------------- updates
 
   /// Android update funnel (Play in-app updates plus the dashboard's
