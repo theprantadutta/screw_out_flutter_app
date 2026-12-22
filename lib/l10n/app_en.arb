@@ -2992,5 +2992,248 @@
   "sheetTitle160": "Grand Opening",
   "@sheetTitle160": {
     "description": "Glossary: a \"sheet\" is one puzzle level (styled as a technical drawing), a \"plate\" is a board piece held by screws, the \"tray\" holds removed screws. Name of campaign sheet 160 (chapter 8). Workshop, machine and technical drawing vocabulary; a natural short name or pun beats a literal translation. Shown in the gameplay header and chapter map. Max ~18 characters."
+  },
+  "archiveTitle": "Past sheets",
+  "@archiveTitle": {
+    "description": "Title of the archive of past daily sheets, and the button that opens it."
+  },
+  "archiveNote": "The last {days} days are free. Pro opens every sheet since January 2026. Past sheets never change your streak.",
+  "@archiveNote": {
+    "description": "Archive footnote for players without Pro.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "description": "days",
+        "example": "7"
+      }
+    }
+  },
+  "archiveNotePro": "Every daily sheet since January 2026. Past sheets never change your streak.",
+  "@archiveNotePro": {
+    "description": "Archive footnote for Pro players."
+  },
+  "archiveDone": "{done}/{total} DONE",
+  "@archiveDone": {
+    "description": "Past daily sheets finished in the shown month.",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "description": "done",
+        "example": "3"
+      },
+      "total": {
+        "type": "int",
+        "description": "total",
+        "example": "31"
+      }
+    }
+  },
+  "archiveLocked": "Needs Pro",
+  "@archiveLocked": {
+    "description": "Screen reader: this past sheet needs Pro."
+  },
+  "previousMonth": "Previous month",
+  "@previousMonth": {
+    "description": "Screen reader: button to the previous month."
+  },
+  "nextMonth": "Next month",
+  "@nextMonth": {
+    "description": "Screen reader: button to the next month."
+  },
+  "seePro": "SEE PRO",
+  "@seePro": {
+    "description": "Button that opens the Screw Out Pro screen."
+  },
+  "streakSaverTitle": "Keep your {days}-day streak?",
+  "@streakSaverTitle": {
+    "description": "Offer to keep a daily streak after one missed day.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "description": "days",
+        "example": "7"
+      }
+    }
+  },
+  "streakSaverBody": "You missed yesterday. A streak saver covers that one day: your streak carries on, but the day itself doesn't count.",
+  "@streakSaverBody": {
+    "description": "Explains the streak saver."
+  },
+  "streakSaverBuy": "SAVE · {coins} ¢",
+  "@streakSaverBuy": {
+    "description": "Button: save the streak for coins.",
+    "placeholders": {
+      "coins": {
+        "type": "int",
+        "description": "coins",
+        "example": "100"
+      }
+    }
+  },
+  "streakSaverFree": "SAVE · FREE WITH PRO",
+  "@streakSaverFree": {
+    "description": "Button: use the free monthly streak saver from Pro."
+  },
+  "streakSavedToast": "Streak saved.",
+  "@streakSavedToast": {
+    "description": "Toast after saving a streak."
+  },
+  "weekendTitle": "Weekend job",
+  "@weekendTitle": {
+    "description": "Name of the weekend event: a job of five special sheets."
+  },
+  "weekendCaption": "FRIDAY TO SUNDAY",
+  "@weekendCaption": {
+    "description": "When the weekend event is open."
+  },
+  "weekendBody": "Five bigger sheets, the same for everyone. Finish all five by Sunday night for a {coins} ¢ bonus.",
+  "@weekendBody": {
+    "description": "Explains the weekend event.",
+    "placeholders": {
+      "coins": {
+        "type": "int",
+        "description": "coins",
+        "example": "100"
+      }
+    }
+  },
+  "weekendStart": "Start sheet {n} of {total}",
+  "@weekendStart": {
+    "description": "Button: start the next weekend sheet.",
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "description": "n",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "description": "total",
+        "example": "31"
+      }
+    }
+  },
+  "weekendDone": "All five done. The next job opens on Friday.",
+  "@weekendDone": {
+    "description": "All weekend sheets are finished."
+  },
+  "weekendClosed": "The next weekend job opens on Friday.",
+  "@weekendClosed": {
+    "description": "Shown from Monday to Thursday."
+  },
+  "weekendThemeGoal": "WEEKENDS FINISHED {done}/{target}",
+  "@weekendThemeGoal": {
+    "description": "Weekends finished toward a theme.",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "description": "done",
+        "example": "3"
+      },
+      "target": {
+        "type": "int",
+        "description": "target",
+        "example": "4"
+      }
+    }
+  },
+  "themeFromWeekend": "WEEKEND JOB",
+  "@themeFromWeekend": {
+    "description": "Theme card status: earned in the weekend event."
+  },
+  "themeWeekendHow": "{n, plural, =1{Finish 1 weekend job to earn this theme.} other{Finish {n} weekend jobs to earn this theme.}}",
+  "@themeWeekendHow": {
+    "description": "How to earn a weekend theme.",
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "description": "n",
+        "example": "2"
+      }
+    }
+  },
+  "themeNameGraphite": "Graphite Pencil",
+  "@themeNameGraphite": {
+    "description": "Board theme name: pencil grey."
+  },
+  "themeNameBrass": "Brass Works",
+  "@themeNameBrass": {
+    "description": "Board theme name: brass metal on dark green."
+  },
+  "proHeadline": "Every daily sheet, any day you like.",
+  "@proHeadline": {
+    "description": "Headline of the Pro screen."
+  },
+  "proPerkArchive": "Every past daily sheet",
+  "@proPerkArchive": {
+    "description": "Pro perk: the daily archive."
+  },
+  "proPerkSaver": "One free streak saver a month",
+  "@proPerkSaver": {
+    "description": "Pro perk: a free streak saver."
+  },
+  "proPerkThemes": "Every theme, weekend themes too",
+  "@proPerkThemes": {
+    "description": "Pro perk: themes."
+  },
+  "proPerkAds": "No ads",
+  "@proPerkAds": {
+    "description": "Pro perk: no ads."
+  },
+  "proPerkHelp": "Unlimited hints and free rescues",
+  "@proPerkHelp": {
+    "description": "Pro perk: hints and rescues."
+  },
+  "proPerkCoins": "{coins} ¢ every month",
+  "@proPerkCoins": {
+    "description": "Pro perk: monthly coins.",
+    "placeholders": {
+      "coins": {
+        "type": "int",
+        "description": "coins",
+        "example": "100"
+      }
+    }
+  },
+  "proPerMonth": "{price} A MONTH",
+  "@proPerMonth": {
+    "description": "Yearly plan price per month.",
+    "placeholders": {
+      "price": {
+        "type": "String",
+        "description": "price",
+        "example": "$1.67"
+      }
+    }
+  },
+  "proBestValue": "BEST VALUE",
+  "@proBestValue": {
+    "description": "Tag on the yearly plan."
+  },
+  "proGet": "GET PRO",
+  "@proGet": {
+    "description": "Button: subscribe to the selected plan."
+  },
+  "proStartTrial": "START {days} DAYS FREE",
+  "@proStartTrial": {
+    "description": "Button: start the free trial of the selected plan.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "description": "days",
+        "example": "7"
+      }
+    }
+  },
+  "proCancelAnytime": "Renews automatically at the price shown until you cancel. Cancel any time in {store}.",
+  "@proCancelAnytime": {
+    "description": "Subscription terms: renewal and how to cancel.",
+    "placeholders": {
+      "store": {
+        "type": "String",
+        "description": "store",
+        "example": "Google Play"
+      }
+    }
   }
 }

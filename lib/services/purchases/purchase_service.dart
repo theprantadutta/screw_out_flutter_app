@@ -150,6 +150,12 @@ class PurchaseService implements PurchasesPort {
   }
 
   @override
+  String? perMonthOf(String productId) {
+    final p = _products[ProductIds.stripPrefix(productId)];
+    return p == null ? null : monthlyPriceFor(p);
+  }
+
+  @override
   int? trialDaysOf(String productId) {
     final p = _products[ProductIds.stripPrefix(productId)];
     if (p == null) return null;

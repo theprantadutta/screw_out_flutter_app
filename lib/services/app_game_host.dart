@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 
 import '../game/engine/engine.dart';
+import '../game/generator/weekend.dart';
 import '../game/presentation/game_feedback.dart';
 import '../presentation/bloc/game/game_host.dart';
 import '../presentation/bloc/premium/premium_cubit.dart';
@@ -54,12 +55,13 @@ class AppGameHost implements GameHost {
   @override
   Future<LevelReward> completeLevel(LevelResult result) async {
     // Before the clear is recorded: the dailies done until now.
-    final dailyDone = result.isDaily ? (await _progress.snapshot()).dailyDone : const <int>{};
+    final before = result.isDaily ? await _progress.snapshot() : ProgressSnapshot.empty;
     final reward = await _progress.recordClear(result);
     if (result.isDaily && reward.firstClear) {
-      final previous = previousStreakBefore(dailyDone, result.level.id);
+      final previous = previousStreakBefore(before.dailyDone, result.level.id, saved: before.savedDays);
       if (previous != null) RetentionEvents.of(_analytics).streakBroken(previousStreak: previous);
     }
+    if (reward.weekendFinished) RetentionEvents.of(_analytics).weekendJob(stage: 'finished', sheets: WeekendSheets.count);
     // A finished chapter or a new best is the moment to (maybe) ask for a
     // review; the service gates it and waits for the celebration to end.
     final trigger = reward.chapterCompleted != null

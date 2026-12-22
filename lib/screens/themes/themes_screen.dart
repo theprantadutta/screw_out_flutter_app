@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../services/analytics/retention_events.dart';
 import '../../services/ports.dart';
@@ -10,6 +11,7 @@ import '../../l10n/app_localizations.dart';
 import '../../l10n/content_l10n.dart';
 import '../../presentation/bloc/premium/premium_cubit.dart';
 import '../../presentation/bloc/progress/progress_cubit.dart';
+import '../../router/routes.dart';
 import '../../services/cosmetics.dart';
 import '../../services/level_repository.dart';
 import '../../widgets/bp/bp_buttons.dart';
@@ -79,7 +81,7 @@ class _ThemesScreenState extends State<ThemesScreen> {
                       status = l.proIncluded;
                       statusColor = BpColor.textSecondary;
                     } else {
-                      status = t.price == null ? '-' : l.priceCoins(t.price!);
+                      status = t.weekends != null ? l.themeFromWeekend : t.price == null ? '-' : l.priceCoins(t.price!);
                       statusColor = BpColor.textSecondary;
                     }
                     return _ThemeCard(
@@ -279,7 +281,11 @@ class _PreviewSheet extends StatelessWidget {
           ],
         ),
         Center(child: BpMiniBoard(level: level, size: 200, theme: theme)),
-        Text(l.themesCaption, textAlign: TextAlign.center, style: BpType.caption.copyWith(color: BpColor.textMuted)),
+        Text(
+          !owned && theme.weekends != null ? l.themeWeekendHow(theme.weekends!) : l.themesCaption,
+          textAlign: TextAlign.center,
+          style: BpType.caption.copyWith(height: 1.4, color: BpColor.textMuted),
+        ),
         Row(
           children: [
             Expanded(
@@ -301,7 +307,12 @@ class _PreviewSheet extends StatelessWidget {
                     )
                   : BpPrimaryButton(
                       height: 48,
-                      onPressed: price == null
+                      onPressed: theme.weekends != null
+                          ? () {
+                              onClose();
+                              context.push(AppRoutes.weekend);
+                            }
+                          : price == null
                           ? null
                           : () async {
                               if (coins < price) {
@@ -322,7 +333,7 @@ class _PreviewSheet extends StatelessWidget {
                                 showBpToast(context, l.notEnoughCoins, kind: BpToastKind.error);
                               }
                             },
-                      child: Text(price == null ? '-' : l.buyFor(price), style: BpType.monoButtonBold.copyWith(color: BpColor.ink)),
+                      child: Text(theme.weekends != null ? l.themeFromWeekend : price == null ? '-' : l.buyFor(price), style: BpType.monoButtonBold.copyWith(color: BpColor.ink)),
                     ),
             ),
           ],

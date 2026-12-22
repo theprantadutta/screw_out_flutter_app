@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:screw_out/presentation/bloc/auth/auth_cubit.dart';
+import 'package:screw_out/screens/pro/pro_screen.dart';
 import 'package:screw_out/screens/settings/settings_screen.dart';
 import 'package:screw_out/services/ports.dart';
 import 'package:screw_out/widgets/bp/bp_buttons.dart';
@@ -30,6 +31,7 @@ void main() {
     WidgetTester tester, {
     bool signedIn = false,
     Map<String, int> trials = const {},
+    Widget screen = const SettingsScreen(),
   }) async {
     useDesignFrame(tester);
     final auth = FakeAuth(signedIn: signedIn);
@@ -37,7 +39,7 @@ void main() {
     final env = (await tester.runAsync(() => ScreenEnv.create(auth: auth)))!;
     env.purchases = store;
     addTearDown(() => tester.runAsync(env.dispose));
-    await tester.pumpWidget(env.wrap(const SettingsScreen()));
+    await tester.pumpWidget(env.wrap(screen));
     await settle(tester);
     return (auth, store);
   }
@@ -62,22 +64,23 @@ void main() {
   }
 
   testWidgets('Pro shows each plan\'s free trial, its later price and the renewal terms', (tester) async {
-    await pumpSettings(tester, trials: const {Products.proMonthly: 3, Products.proYearly: 7});
-    await reveal(tester, find.text('3 DAYS FREE'));
+    await pumpSettings(tester, trials: const {Products.proMonthly: 3, Products.proYearly: 7}, screen: const ProScreen(source: 'test'));
 
-    expect(find.text('3 DAYS FREE'), findsOneWidget);
-    expect(find.text('7 DAYS FREE'), findsOneWidget);
-    expect(find.text(r'THEN $0.99'), findsNWidgets(2));
+    expect(find.textContaining(r'7 DAYS FREE · THEN $0.99'), findsOneWidget);
     expect(find.textContaining('Renews automatically after the free trial'), findsOneWidget);
+    await tester.tap(find.text('MONTHLY'));
+    await tester.pump();
+    expect(find.textContaining(r'3 DAYS FREE · THEN $0.99'), findsOneWidget);
   });
 
   testWidgets('a player with no trial sees plain prices and no trial terms', (tester) async {
-    await pumpSettings(tester);
-    await reveal(tester, find.text('MONTHLY'));
+    await pumpSettings(tester, screen: const ProScreen(source: 'test'));
 
+    expect(find.text('GET PRO'), findsOneWidget);
     expect(find.textContaining('DAYS FREE'), findsNothing);
     expect(find.textContaining('THEN'), findsNothing);
-    expect(find.textContaining('Renews automatically'), findsNothing);
+    expect(find.textContaining('after the free trial'), findsNothing);
+    expect(find.textContaining('until you cancel'), findsOneWidget);
   });
 
   testWidgets('a guest buys straight from the store, no account needed (5.1.1(v))', (tester) async {

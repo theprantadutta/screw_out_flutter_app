@@ -2014,4 +2014,144 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get sheetTitle160 => 'জমকালো উদ্বোধন';
+
+  @override
+  String get archiveTitle => 'আগের শিট';
+
+  @override
+  String archiveNote(int days) {
+    return 'শেষ $days দিন ফ্রি। Pro-তে জানুয়ারি 2026 থেকে সব শিট খোলে। আগের শিট কখনো আপনার স্ট্রিক বদলায় না।';
+  }
+
+  @override
+  String get archiveNotePro =>
+      'জানুয়ারি 2026 থেকে প্রতিটি দৈনিক শিট। আগের শিট কখনো আপনার স্ট্রিক বদলায় না।';
+
+  @override
+  String archiveDone(int done, int total) {
+    return '$done/$total শেষ';
+  }
+
+  @override
+  String get archiveLocked => 'Pro লাগবে';
+
+  @override
+  String get previousMonth => 'আগের মাস';
+
+  @override
+  String get nextMonth => 'পরের মাস';
+
+  @override
+  String get seePro => 'PRO দেখুন';
+
+  @override
+  String streakSaverTitle(int days) {
+    return '$days দিনের স্ট্রিক ধরে রাখবেন?';
+  }
+
+  @override
+  String get streakSaverBody =>
+      'গতকাল বাদ পড়েছে। স্ট্রিক সেভার ওই এক দিন সামলে নেয়: স্ট্রিক চলতে থাকে, তবে দিনটি গোনা হয় না।';
+
+  @override
+  String streakSaverBuy(int coins) {
+    return 'বাঁচান · $coins ¢';
+  }
+
+  @override
+  String get streakSaverFree => 'বাঁচান · PRO-তে ফ্রি';
+
+  @override
+  String get streakSavedToast => 'স্ট্রিক বেঁচে গেছে।';
+
+  @override
+  String get weekendTitle => 'উইকেন্ড জব';
+
+  @override
+  String get weekendCaption => 'শুক্রবার থেকে রবিবার';
+
+  @override
+  String weekendBody(int coins) {
+    return 'পাঁচটি বড় শিট, সবার জন্য একই। রবিবার রাতের মধ্যে পাঁচটিই শেষ করলে $coins ¢ বোনাস।';
+  }
+
+  @override
+  String weekendStart(int n, int total) {
+    return 'শিট $n/$total শুরু করুন';
+  }
+
+  @override
+  String get weekendDone => 'পাঁচটিই শেষ। পরের জব শুক্রবার খুলবে।';
+
+  @override
+  String get weekendClosed => 'পরের উইকেন্ড জব শুক্রবার খুলবে।';
+
+  @override
+  String weekendThemeGoal(int done, int target) {
+    return 'উইকেন্ড শেষ $done/$target';
+  }
+
+  @override
+  String get themeFromWeekend => 'উইকেন্ড জব';
+
+  @override
+  String themeWeekendHow(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'এই থিম পেতে $nটি উইকেন্ড জব শেষ করুন।',
+      one: 'এই থিম পেতে $nটি উইকেন্ড জব শেষ করুন।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get themeNameGraphite => 'গ্রাফাইট পেন্সিল';
+
+  @override
+  String get themeNameBrass => 'পিতল কারখানা';
+
+  @override
+  String get proHeadline => 'প্রতিটি দৈনিক শিট, যেকোনো দিন।';
+
+  @override
+  String get proPerkArchive => 'আগের সব দৈনিক শিট';
+
+  @override
+  String get proPerkSaver => 'প্রতি মাসে একটি ফ্রি স্ট্রিক সেভার';
+
+  @override
+  String get proPerkThemes => 'সব থিম, উইকেন্ড থিমসহ';
+
+  @override
+  String get proPerkAds => 'বিজ্ঞাপন নেই';
+
+  @override
+  String get proPerkHelp => 'আনলিমিটেড হিন্ট ও ফ্রি রেসকিউ';
+
+  @override
+  String proPerkCoins(int coins) {
+    return 'প্রতি মাসে $coins ¢';
+  }
+
+  @override
+  String proPerMonth(String price) {
+    return 'মাসে $price';
+  }
+
+  @override
+  String get proBestValue => 'সেরা দাম';
+
+  @override
+  String get proGet => 'PRO নিন';
+
+  @override
+  String proStartTrial(int days) {
+    return '$days দিন ফ্রি শুরু করুন';
+  }
+
+  @override
+  String proCancelAnytime(String store) {
+    return 'বাতিল না করা পর্যন্ত দেখানো দামে নিজে থেকে নবায়ন হয়। $store-এ যেকোনো সময় বাতিল করা যায়।';
+  }
 }

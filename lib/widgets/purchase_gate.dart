@@ -39,6 +39,20 @@ Future<PurchaseOutcome?> buyWithFeedback(BuildContext context, String productId)
   return outcome;
 }
 
+/// Restores purchases, with one toast for the outcome.
+Future<void> restoreWithFeedback(BuildContext context) async {
+  final l = AppLocalizations.of(context);
+  final outcome = await context.read<PurchasesPort>().restore();
+  if (!context.mounted) return;
+  final (msg, kind) = switch (outcome) {
+    PurchaseOutcome.granted => (l.restored, BpToastKind.success),
+    PurchaseOutcome.needsSignIn => (l.purchaseNeedsConnection, BpToastKind.info),
+    PurchaseOutcome.cancelled => (null, BpToastKind.info),
+    _ => (l.restoreNothing, BpToastKind.info),
+  };
+  if (msg != null) showBpToast(context, msg, kind: kind);
+}
+
 /// The optional "keep your purchase on every device" sign-in, for guests
 /// only. Resolves true when the player signed in.
 Future<bool> offerSignInAfterPurchase(BuildContext context) async {

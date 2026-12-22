@@ -43,7 +43,7 @@ final getIt = GetIt.instance;
 /// [firebase] is false when Firebase could not initialise (desktop, tests,
 /// a broken google-services config): Firebase-backed clients are skipped.
 /// [testLab] is true on a Firebase Test Lab / Play pre-launch robot: no
-/// Firebase Analytics client and no ads (see TestLabDetector).
+/// Firebase Analytics client, no ads and no guest account (see TestLabDetector).
 /// [installSource] only tags the telemetry batch (see InstallSource).
 ///
 /// [journey] backs the GA4 retention params (sheet count, open sheet); an
@@ -108,7 +108,7 @@ void configureDependencies({
   // Accounts.
   getIt
     ..registerLazySingleton<UserService>(
-      () => UserService(api: getIt<ApiService>(), db: getIt<AppDatabase>(), sync: getIt<SyncEngine>()),
+      () => UserService(api: getIt<ApiService>(), db: getIt<AppDatabase>(), sync: getIt<SyncEngine>(), robot: testLab),
     )
     ..registerLazySingleton<AuthCubit>(() => AuthCubit(firebase ? getIt<UserService>() : GuestAuth()));
 

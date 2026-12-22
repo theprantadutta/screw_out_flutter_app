@@ -77,6 +77,8 @@ final class RecordingPurchases implements PurchasesPort {
   @override
   String? priceOf(String productId) => r'$0.99';
   @override
+  String? perMonthOf(String productId) => null;
+  @override
   int? trialDaysOf(String productId) => trials[productId];
   @override
   Future<PurchaseOutcome> buy(String productId) async {

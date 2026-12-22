@@ -16,6 +16,7 @@ import '../../services/progress_service.dart';
 import '../../widgets/bp/bp_buttons.dart';
 import '../../widgets/bp/bp_grid.dart';
 import '../../widgets/bp/bp_screen.dart';
+import '../weekend/weekend_strip.dart';
 
 /// Downloads chapter packs past the bundled ones. Null = not available yet
 /// (the card reads MORE SHEETS SOON).
@@ -86,6 +87,10 @@ class _CampaignScreenState extends State<CampaignScreen> {
       body: ListView(
         padding: EdgeInsets.fromLTRB(BpSpace.screen, 20, BpSpace.screen, bpBottom(context, 40)),
         children: [
+          if (WeekendStrip.openOn(DateTime.now())) ...[
+            WeekendStrip(now: DateTime.now()),
+            const SizedBox(height: 12),
+          ],
           for (final pack in packs) ...[
             _ChapterCard(
               key: pack.chapter == current ? _currentCard : null,

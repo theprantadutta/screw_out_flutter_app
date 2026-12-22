@@ -1967,4 +1967,142 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get sheetTitle160 => 'グランドオープン';
+
+  @override
+  String get archiveTitle => '過去のシート';
+
+  @override
+  String archiveNote(int days) {
+    return '直近$days日分は無料。Proなら2026年1月からの全シートを遊べます。過去のシートは連続記録に影響しません。';
+  }
+
+  @override
+  String get archiveNotePro => '2026年1月からのデイリーシートすべて。過去のシートは連続記録に影響しません。';
+
+  @override
+  String archiveDone(int done, int total) {
+    return '$done/$total 完了';
+  }
+
+  @override
+  String get archiveLocked => 'Proが必要';
+
+  @override
+  String get previousMonth => '前の月';
+
+  @override
+  String get nextMonth => '次の月';
+
+  @override
+  String get seePro => 'PROを見る';
+
+  @override
+  String streakSaverTitle(int days) {
+    return '$days日連続の記録を守りますか？';
+  }
+
+  @override
+  String get streakSaverBody =>
+      '昨日はお休みでした。連続記録セーバーがその1日をカバーします。記録は続きますが、その日は数に入りません。';
+
+  @override
+  String streakSaverBuy(int coins) {
+    return '守る · $coins ¢';
+  }
+
+  @override
+  String get streakSaverFree => '守る · PROなら無料';
+
+  @override
+  String get streakSavedToast => '連続記録を守りました。';
+
+  @override
+  String get weekendTitle => '週末ジョブ';
+
+  @override
+  String get weekendCaption => '金曜から日曜まで';
+
+  @override
+  String weekendBody(int coins) {
+    return '全員共通の大きめシート5枚。日曜の夜までに5枚すべて完了で$coins ¢のボーナス。';
+  }
+
+  @override
+  String weekendStart(int n, int total) {
+    return 'シート$n/$totalを始める';
+  }
+
+  @override
+  String get weekendDone => '5枚すべて完了。次のジョブは金曜に始まります。';
+
+  @override
+  String get weekendClosed => '次の週末ジョブは金曜に始まります。';
+
+  @override
+  String weekendThemeGoal(int done, int target) {
+    return '完了した週末 $done/$target';
+  }
+
+  @override
+  String get themeFromWeekend => '週末ジョブ';
+
+  @override
+  String themeWeekendHow(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '週末ジョブを$n回完了するとこのテーマがもらえます。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get themeNameGraphite => 'グラファイト鉛筆';
+
+  @override
+  String get themeNameBrass => '真鍮工房';
+
+  @override
+  String get proHeadline => 'すべてのデイリーシートを、好きな日に。';
+
+  @override
+  String get proPerkArchive => '過去のデイリーシートすべて';
+
+  @override
+  String get proPerkSaver => '毎月1回、連続記録セーバー無料';
+
+  @override
+  String get proPerkThemes => '週末テーマも含む全テーマ';
+
+  @override
+  String get proPerkAds => '広告なし';
+
+  @override
+  String get proPerkHelp => 'ヒント無制限と救済無料';
+
+  @override
+  String proPerkCoins(int coins) {
+    return '毎月$coins ¢';
+  }
+
+  @override
+  String proPerMonth(String price) {
+    return '月あたり$price';
+  }
+
+  @override
+  String get proBestValue => 'いちばんお得';
+
+  @override
+  String get proGet => 'PROを始める';
+
+  @override
+  String proStartTrial(int days) {
+    return '$days日間無料で始める';
+  }
+
+  @override
+  String proCancelAnytime(String store) {
+    return '解約するまで表示価格で自動更新されます。$storeでいつでも解約できます。';
+  }
 }

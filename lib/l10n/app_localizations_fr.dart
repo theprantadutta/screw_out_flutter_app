@@ -2038,4 +2038,146 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sheetTitle160 => 'Grande ouverture';
+
+  @override
+  String get archiveTitle => 'Planches passées';
+
+  @override
+  String archiveNote(int days) {
+    return 'Les $days derniers jours sont gratuits. Pro ouvre toutes les planches depuis janvier 2026. Les planches passées ne changent jamais votre série.';
+  }
+
+  @override
+  String get archiveNotePro =>
+      'Toutes les planches du jour depuis janvier 2026. Les planches passées ne changent jamais votre série.';
+
+  @override
+  String archiveDone(int done, int total) {
+    return '$done/$total FAITES';
+  }
+
+  @override
+  String get archiveLocked => 'Nécessite Pro';
+
+  @override
+  String get previousMonth => 'Mois précédent';
+
+  @override
+  String get nextMonth => 'Mois suivant';
+
+  @override
+  String get seePro => 'VOIR PRO';
+
+  @override
+  String streakSaverTitle(int days) {
+    return 'Garder votre série de $days jours ?';
+  }
+
+  @override
+  String get streakSaverBody =>
+      'Vous avez manqué hier. Un sauve-série couvre ce jour : votre série continue, mais le jour lui-même ne compte pas.';
+
+  @override
+  String streakSaverBuy(int coins) {
+    return 'SAUVER · $coins ¢';
+  }
+
+  @override
+  String get streakSaverFree => 'SAUVER · OFFERT AVEC PRO';
+
+  @override
+  String get streakSavedToast => 'Série sauvée.';
+
+  @override
+  String get weekendTitle => 'Mission du week-end';
+
+  @override
+  String get weekendCaption => 'DU VENDREDI AU DIMANCHE';
+
+  @override
+  String weekendBody(int coins) {
+    return 'Cinq planches plus grandes, les mêmes pour tous. Terminez-les avant dimanche soir pour un bonus de $coins ¢.';
+  }
+
+  @override
+  String weekendStart(int n, int total) {
+    return 'Commencer la planche $n sur $total';
+  }
+
+  @override
+  String get weekendDone =>
+      'Les cinq sont faites. La prochaine mission ouvre vendredi.';
+
+  @override
+  String get weekendClosed =>
+      'La prochaine mission du week-end ouvre vendredi.';
+
+  @override
+  String weekendThemeGoal(int done, int target) {
+    return 'WEEK-ENDS TERMINÉS $done/$target';
+  }
+
+  @override
+  String get themeFromWeekend => 'MISSION DU WEEK-END';
+
+  @override
+  String themeWeekendHow(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Terminez $n missions du week-end pour gagner ce thème.',
+      one: 'Terminez 1 mission du week-end pour gagner ce thème.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get themeNameGraphite => 'Crayon graphite';
+
+  @override
+  String get themeNameBrass => 'Atelier laiton';
+
+  @override
+  String get proHeadline => 'Toutes les planches du jour, quand vous voulez.';
+
+  @override
+  String get proPerkArchive => 'Toutes les planches du jour passées';
+
+  @override
+  String get proPerkSaver => 'Un sauve-série offert par mois';
+
+  @override
+  String get proPerkThemes => 'Tous les thèmes, même ceux du week-end';
+
+  @override
+  String get proPerkAds => 'Sans pub';
+
+  @override
+  String get proPerkHelp => 'Indices illimités et sauvetages offerts';
+
+  @override
+  String proPerkCoins(int coins) {
+    return '$coins ¢ chaque mois';
+  }
+
+  @override
+  String proPerMonth(String price) {
+    return '$price PAR MOIS';
+  }
+
+  @override
+  String get proBestValue => 'MEILLEUR PRIX';
+
+  @override
+  String get proGet => 'OBTENIR PRO';
+
+  @override
+  String proStartTrial(int days) {
+    return 'COMMENCER $days JOURS GRATUITS';
+  }
+
+  @override
+  String proCancelAnytime(String store) {
+    return 'Renouvelé automatiquement au prix affiché jusqu\'à résiliation. Résiliable à tout moment dans $store.';
+  }
 }

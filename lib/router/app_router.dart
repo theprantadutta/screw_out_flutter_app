@@ -3,10 +3,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/theme/blueprint_tokens.dart';
+import '../game/generator/weekend.dart';
+import '../presentation/bloc/premium/premium_cubit.dart';
 import '../presentation/bloc/progress/progress_cubit.dart';
 import '../screens/campaign/campaign_screen.dart';
 import '../screens/chapter_complete/chapter_complete_screen.dart';
 import '../screens/chapter_map/chapter_map_screen.dart';
+import '../screens/daily/archive_screen.dart';
 import '../screens/daily/daily_screen.dart';
 import '../screens/gameplay/gameplay_route.dart';
 import '../screens/home/home_screen.dart';
@@ -16,9 +19,12 @@ import '../screens/league/league_screen.dart';
 import '../services/leaderboard_service.dart';
 import '../screens/licenses/licenses_screen.dart';
 import '../screens/settings/settings_screen.dart';
+import '../screens/pro/pro_screen.dart';
 import '../screens/record/record_screen.dart';
 import '../screens/splash/splash_screen.dart';
 import '../screens/themes/themes_screen.dart';
+import '../screens/weekend/weekend_screen.dart';
+import '../services/daily_archive.dart';
 import '../services/level_repository.dart';
 import 'routes.dart';
 
@@ -90,6 +96,43 @@ GoRouter createAppRouter({
       path: AppRoutes.dailyPlay,
       name: 'daily_play',
       pageBuilder: (context, state) => _slide(state, const GameplayRoute(daily: true)),
+    ),
+    GoRoute(
+      path: AppRoutes.archive,
+      name: 'daily_archive',
+      pageBuilder: (context, state) => _slide(state, const ArchiveScreen()),
+    ),
+    GoRoute(
+      path: AppRoutes.archivePlay,
+      name: 'daily_archive_play',
+      redirect: (context, state) {
+        final day = DailyArchive.parseKey(int.tryParse(state.pathParameters['day'] ?? ''));
+        final isPro = context.read<PremiumCubit>().state.isPro;
+        return day != null && DailyArchive.canPlay(day, DateTime.now(), isPro: isPro) ? null : AppRoutes.archive;
+      },
+      pageBuilder: (context, state) =>
+          _slide(state, GameplayRoute(archiveDay: int.tryParse(state.pathParameters['day'] ?? ''))),
+    ),
+    GoRoute(
+      path: AppRoutes.weekend,
+      name: 'weekend',
+      pageBuilder: (context, state) => _slide(state, const WeekendScreen()),
+    ),
+    GoRoute(
+      path: AppRoutes.weekendPlay,
+      name: 'weekend_play',
+      redirect: (context, state) {
+        final n = int.tryParse(state.pathParameters['number'] ?? '') ?? 0;
+        final open = WeekendSheets.fridayOf(DateTime.now()) != null;
+        return open && n >= 1 && n <= WeekendSheets.count ? null : AppRoutes.weekend;
+      },
+      pageBuilder: (context, state) =>
+          _slide(state, GameplayRoute(weekendSheet: int.tryParse(state.pathParameters['number'] ?? ''))),
+    ),
+    GoRoute(
+      path: AppRoutes.pro,
+      name: 'pro',
+      pageBuilder: (context, state) => _slide(state, ProScreen(source: state.uri.queryParameters['from'] ?? 'link')),
     ),
     GoRoute(
       path: AppRoutes.chapterComplete,

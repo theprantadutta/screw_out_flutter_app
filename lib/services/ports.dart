@@ -41,6 +41,10 @@ abstract interface class PurchasesPort {
   /// Localised price string ("$2.99") or null before products load.
   String? priceOf(String productId);
 
+  /// What a yearly plan costs per month, formatted like the store's prices;
+  /// null when unknown.
+  String? perMonthOf(String productId);
+
   /// Days of free trial this player would get on [productId], or null when
   /// there is none or they do not qualify.
   int? trialDaysOf(String productId);
@@ -138,6 +142,8 @@ final class NoPurchases implements PurchasesPort {
   const NoPurchases();
   @override
   String? priceOf(String productId) => null;
+  @override
+  String? perMonthOf(String productId) => null;
   @override
   int? trialDaysOf(String productId) => null;
   @override

@@ -25,6 +25,7 @@ class GameCubit extends Cubit<GameSessionState> {
     required GameHost host,
     SavedGame? resume,
     this.isDaily = false,
+    this.special,
     Duration Function()? clock,
     PlayerJourney? journey,
   }) : _host = host,
@@ -63,6 +64,7 @@ class GameCubit extends Cubit<GameSessionState> {
   final RetentionEvents _analytics;
   final GameEngine _engine;
   final bool isDaily;
+  final SpecialSheet? special;
   final _events = StreamController<BoardEvent>.broadcast(sync: true);
   final _stopwatch = Stopwatch();
   Duration Function()? _clock;
@@ -272,6 +274,7 @@ class GameCubit extends Cubit<GameSessionState> {
       restarted: _restarted,
       rescued: _rescued,
       isDaily: isDaily,
+      special: special,
     );
     _emitBoard(result: result);
     _events.add(WinEvent(result));
@@ -316,6 +319,7 @@ class GameCubit extends Cubit<GameSessionState> {
     levelId: level.id,
     chapter: level.chapter,
     isDaily: isDaily,
+    special: special?.name,
     sheetNumber: _sheetNumber,
     moves: _engine.state.moves,
     durationSeconds: elapsed.inSeconds,
@@ -355,6 +359,7 @@ class GameCubit extends Cubit<GameSessionState> {
   Map<String, Object?> get _levelParams => {
     'level_id': level.id,
     'daily': isDaily,
+    'special': ?special?.name,
     'moves': _engine.state.moves,
   };
 

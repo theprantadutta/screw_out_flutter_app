@@ -43,6 +43,7 @@ class RetentionEvents {
     'resumed': resumed,
     'chapter': f.chapter,
     'is_daily': f.isDaily,
+    'special': ?f.special,
     'sheet_number': f.sheetNumber,
     'onboarding': f.onboarding,
     'moves': f.moves,
@@ -64,6 +65,7 @@ class RetentionEvents {
     'mastered': mastered,
     'chapter': f.chapter,
     'is_daily': f.isDaily,
+    'special': ?f.special,
     'sheet_number': f.sheetNumber,
     'onboarding': f.onboarding,
     'duration_seconds': f.durationSeconds,
@@ -80,6 +82,7 @@ class RetentionEvents {
     'level_id': f.levelId,
     'chapter': f.chapter,
     'is_daily': f.isDaily,
+    'special': ?f.special,
     'sheet_number': f.sheetNumber,
     'onboarding': f.onboarding,
     'moves': f.moves,
@@ -177,6 +180,21 @@ class RetentionEvents {
   /// [placement]: `home` (opened only) or `result_card`.
   void dailyEntry({required String stage, required String placement, required int streak}) =>
       _send('daily_entry', {'stage': stage, 'placement': placement, 'streak': streak});
+
+  /// A lost streak could be saved ([stage] `offered`, once per visit) or was
+  /// (`used`). [via]: `pro` or `coins`.
+  void streakSaver({required String stage, required int streak, required String via}) =>
+      _send('streak_saver', {'stage': stage, 'streak': streak, 'via': via});
+
+  /// The archive of past dailies. [stage]: `opened` or `locked_tap`.
+  void dailyArchive({required String stage}) => _send('daily_archive', {'stage': stage});
+
+  /// The weekend job. [stage]: `opened` or `finished`; [sheets] done so far.
+  void weekendJob({required String stage, required int sheets}) =>
+      _send('weekend_job', {'stage': stage, 'sheets': sheets});
+
+  /// The Pro screen opened from [source].
+  void proViewed({required String source}) => _send('pro_viewed', {'source': source});
 
   // --------------------------------------------------------------- league
 
@@ -295,6 +313,7 @@ final class LevelFacts {
     required this.levelId,
     required this.chapter,
     required this.isDaily,
+    this.special,
     required this.sheetNumber,
     required this.moves,
     required this.durationSeconds,
@@ -306,6 +325,9 @@ final class LevelFacts {
   final int levelId;
   final int chapter;
   final bool isDaily;
+
+  /// `archive` or `weekend`; null for the campaign and today's daily.
+  final String? special;
 
   /// Lifetime count of sheets started on this install; 1 = the first ever.
   final int sheetNumber;
@@ -325,6 +347,7 @@ final class LevelFacts {
     'level_id': levelId,
     'chapter': chapter,
     'is_daily': isDaily,
+    'special': ?special,
     'sheet_number': sheetNumber,
     'moves': moves,
     'duration_seconds': durationSeconds,
@@ -341,6 +364,7 @@ final class LevelFacts {
       levelId: id,
       chapter: i('chapter'),
       isDaily: j['is_daily'] == true,
+      special: j['special'] as String?,
       sheetNumber: i('sheet_number'),
       moves: i('moves'),
       durationSeconds: i('duration_seconds'),

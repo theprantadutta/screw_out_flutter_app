@@ -154,6 +154,8 @@ final class FakePurchases implements PurchasesPort {
     _ => null,
   };
   @override
+  String? perMonthOf(String productId) => productId == Products.proYearly ? r'$2.08' : null;
+  @override
   int? trialDaysOf(String productId) => null;
   @override
   Future<PurchaseOutcome> buy(String productId) async => PurchaseOutcome.granted;

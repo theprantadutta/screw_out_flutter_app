@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/blueprint_tokens.dart';
 import '../../game/domain/level.dart';
 import '../../game/generator/daily.dart';
+import '../../game/generator/weekend.dart';
 import '../../l10n/app_localizations.dart';
 import '../../presentation/bloc/game/game_cubit.dart';
 import '../../presentation/bloc/game/game_host.dart';
@@ -18,6 +19,7 @@ import '../../services/analytics/player_journey.dart';
 import '../../services/analytics/retention_events.dart';
 import '../../services/app_game_host.dart';
 import '../../services/cosmetics.dart';
+import '../../services/daily_archive.dart';
 import '../../services/daily_invite.dart';
 import '../../services/level_repository.dart';
 import '../../services/ports.dart';
@@ -27,6 +29,7 @@ import '../../services/share_result.dart';
 import '../../core/di/injection.dart';
 import '../../widgets/bp/bp_daily_strip.dart';
 import '../../widgets/bp/bp_grid.dart';
+import '../../widgets/bp/bp_screen.dart';
 import 'gameplay_screen.dart';
 import 'widgets/tutorial_overlay.dart';
 
@@ -34,10 +37,20 @@ import 'widgets/tutorial_overlay.dart';
 /// position, and swaps to the next sheet *in place* (MOTION_SPEC §7: board
 /// out 180 ms, new board in) - the page itself never re-transitions.
 class GameplayRoute extends StatefulWidget {
-  const GameplayRoute({super.key, this.levelId, this.daily = false});
+  const GameplayRoute({super.key, this.levelId, this.daily = false, this.archiveDay, this.weekendSheet});
 
   final int? levelId;
   final bool daily;
+
+  /// A past daily (yyyymmdd) from the archive.
+  final int? archiveDay;
+
+  /// Sheet number (1 to 5) of this weekend's job.
+  final int? weekendSheet;
+
+  SpecialSheet? get special => archiveDay != null
+      ? SpecialSheet.archive
+      : (weekendSheet != null ? SpecialSheet.weekend : null);
 
   @override
   State<GameplayRoute> createState() => _GameplayRouteState();
@@ -78,6 +91,20 @@ class _GameplayRouteState extends State<GameplayRoute> {
     if (mounted) setState(() => _visible = true);
   }
 
+  Level? _load(LevelRepository repo, int? id) {
+    final now = DateTime.now();
+    if (widget.daily) return repo.daily(now);
+    if (widget.special == SpecialSheet.archive) {
+      final day = DailyArchive.parseKey(widget.archiveDay);
+      return day == null ? null : repo.daily(day);
+    }
+    if (widget.weekendSheet case final n?) {
+      final friday = WeekendSheets.fridayOf(now);
+      return friday == null ? null : repo.weekend(friday, n);
+    }
+    return id == null ? null : repo.level(id);
+  }
+
   Future<void> _start(int? id, {required bool resume}) async {
     final repo = context.read<LevelRepository>();
     final progressService = context.read<ProgressService>();
@@ -91,7 +118,9 @@ class _GameplayRouteState extends State<GameplayRoute> {
       analytics: analytics,
       review: getIt.isRegistered<ReviewService>() ? getIt<ReviewService>() : null,
     );
-    final level = widget.daily ? repo.daily(DateTime.now()) : (id == null ? null : repo.level(id));
+    // A replay keeps the open sheet: a weekend sheet stays the same past
+    // Sunday midnight.
+    final level = (widget.special == null ? null : _level) ?? _load(repo, id);
     if (level == null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) context.go(AppRoutes.campaign);
@@ -108,6 +137,7 @@ class _GameplayRouteState extends State<GameplayRoute> {
       host: host,
       resume: saved,
       isDaily: widget.daily,
+      special: widget.special,
       journey: getIt.isRegistered<PlayerJourney>() ? getIt<PlayerJourney>() : null,
     );
     final showTutorial = level.id == 1 && !widget.daily && !settings.state.tutorialDone && (saved == null || saved.state.moves == 0);
@@ -117,7 +147,7 @@ class _GameplayRouteState extends State<GameplayRoute> {
         if (s.moves > 0 && _tutorial) _endTutorial();
       });
     }
-    if (!widget.daily) {
+    if (!widget.daily && widget.special == null) {
       _inviteSub = cubit.stream.listen((s) {
         final result = s.result;
         final reward = s.reward;
@@ -146,7 +176,7 @@ class _GameplayRouteState extends State<GameplayRoute> {
     if (!DailyInvite.eligible(result: result, reward: reward, progress: progress, today: today)) return;
     if (!await DailyInvite.availableOn(today)) return;
     if (!mounted || cubit != _cubit || cubit.state.overlay != GameOverlay.none) return;
-    final streak = dailyStreak(progress.dailyDone, today);
+    final streak = progress.streakOn(today);
     setState(() => _inviteStreak = streak);
     await DailyInvite.markShown(today);
     RetentionEvents.of(analytics).dailyEntry(stage: 'shown', placement: 'result_card', streak: streak);
@@ -175,7 +205,8 @@ class _GameplayRouteState extends State<GameplayRoute> {
     if (level == null || cubit == null) return const BpGridBackground();
     final repo = context.read<LevelRepository>();
     final ads = context.read<AdsPort>();
-    final next = widget.daily ? null : repo.level(level.id + 1);
+    final special = widget.special;
+    final next = widget.daily || special != null ? null : repo.level(level.id + 1);
     final reduced = context.watch<SettingsCubit>().state.reducedMotion;
     final progress = context.watch<ProgressCubit>().state;
 
@@ -184,8 +215,8 @@ class _GameplayRouteState extends State<GameplayRoute> {
     void afterResult() => unawaited(ads.maybeShowInterstitial(levelId: level.id));
 
     final callbacks = GameplayCallbacks(
-      nextLabel: widget.daily ? l.backHome : (next != null ? l.nextSheet(next.code) : l.sheets),
-      onExit: () => context.go(widget.daily ? AppRoutes.home : AppRoutes.chapterPath(level.chapter)),
+      nextLabel: widget.daily ? l.backHome : special != null ? l.back : (next != null ? l.nextSheet(next.code) : l.sheets),
+      onExit: () => special != null ? bpBack(context) : context.go(widget.daily ? AppRoutes.home : AppRoutes.chapterPath(level.chapter)),
       onReplay: () {
         afterResult();
         unawaited(_start(level.id, resume: false));
@@ -201,7 +232,7 @@ class _GameplayRouteState extends State<GameplayRoute> {
                     moves: result.moves,
                     time: result.elapsed,
                     mastered: result.mastered,
-                    streak: dailyStreak(done, DateTime.now()),
+                    streak: dailyStreak(done, DateTime.now(), saved: progress.savedDays),
                   ),
                   origin: origin,
                 ),
@@ -226,7 +257,9 @@ class _GameplayRouteState extends State<GameplayRoute> {
             ),
       onNext: (reward) {
         afterResult();
-        if (widget.daily) {
+        if (special != null) {
+          bpBack(context);
+        } else if (widget.daily) {
           context.go(AppRoutes.home);
         } else if (reward?.chapterCompleted != null) {
           context.go(AppRoutes.chapterCompletePath(reward!.chapterCompleted!));

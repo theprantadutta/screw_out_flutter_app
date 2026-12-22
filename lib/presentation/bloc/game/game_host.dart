@@ -31,6 +31,9 @@ abstract interface class GameHost {
   void track(String event, [Map<String, Object?> params = const {}]);
 }
 
+/// Sheets outside the campaign and today's daily.
+enum SpecialSheet { archive, weekend }
+
 /// Outcome of one cleared session.
 final class LevelResult {
   const LevelResult({
@@ -42,6 +45,7 @@ final class LevelResult {
     required this.restarted,
     required this.rescued,
     required this.isDaily,
+    this.special,
   });
 
   final Level level;
@@ -54,6 +58,9 @@ final class LevelResult {
   final bool restarted;
   final bool rescued;
   final bool isDaily;
+
+  /// Set for a past daily or a weekend sheet ([isDaily] is false then).
+  final SpecialSheet? special;
 }
 
 final class LevelReward {
@@ -66,6 +73,7 @@ final class LevelReward {
     this.newBest = false,
     this.streakDays = 0,
     this.streakBonus = 0,
+    this.weekendFinished = false,
   });
 
   final int coins;
@@ -85,6 +93,9 @@ final class LevelReward {
 
   /// Coins for reaching a streak milestone, included in [coins].
   final int streakBonus;
+
+  /// This clear finished all of a weekend's sheets.
+  final bool weekendFinished;
 }
 
 /// Economy constants shared by gameplay and sheets.

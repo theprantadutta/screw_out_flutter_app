@@ -371,24 +371,9 @@ class _PurchasesBlock extends StatelessWidget {
     final premium = context.watch<PremiumCubit>().state;
     final store = context.read<PurchasesPort>();
 
-
     Future<void> buy(String id) => buyWithFeedback(context, id);
 
     final mono = BpType.monoSmallButton;
-    final monthlyTrial = store.trialDaysOf(Products.proMonthly);
-    final yearlyTrial = store.trialDaysOf(Products.proYearly);
-    final hasTrial = monthlyTrial != null || yearlyTrial != null;
-
-    // A trial reads "3 DAYS FREE / THEN $2.99", so the price is never hidden.
-    _PriceLabel planLabel(String plan, String productId, int? trial, {bool ink = false}) {
-      final price = store.priceOf(productId);
-      return _PriceLabel(
-        top: plan,
-        note: trial == null ? null : l.proTrialDays(trial),
-        bottom: trial == null || price == null ? price : l.proThenPrice(price),
-        ink: ink,
-      );
-    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -416,30 +401,12 @@ class _PurchasesBlock extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(l.proPerks(Products.proMonthlyCoins), style: BpType.caption.copyWith(letterSpacing: .4, height: 1.5, color: BpColor.textSecondary)),
                 const SizedBox(height: 12),
-                Row(
-                  children: [
-                    Expanded(
-                      child: BpOutlineButton(
-                        height: hasTrial ? 68 : 52,
-                        onPressed: () => buy(Products.proMonthly),
-                        child: planLabel(l.proMonthly, Products.proMonthly, monthlyTrial),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: BpPrimaryButton(
-                        height: hasTrial ? 68 : 52,
-                        shadow: 0,
-                        onPressed: () => buy(Products.proYearly),
-                        child: planLabel(l.proYearly, Products.proYearly, yearlyTrial, ink: true),
-                      ),
-                    ),
-                  ],
+                BpPrimaryButton(
+                  height: 48,
+                  shadow: 0,
+                  onPressed: () => context.push(AppRoutes.proPath('settings')),
+                  child: Text(l.seePro, style: BpType.monoButtonBold.copyWith(color: BpColor.ink)),
                 ),
-                if (hasTrial) ...[
-                  const SizedBox(height: 8),
-                  Text(l.proTrialTerms, style: BpType.caption.copyWith(letterSpacing: .4, height: 1.5, color: BpColor.textSecondary)),
-                ],
               ],
             ),
           ),
@@ -473,17 +440,7 @@ class _PurchasesBlock extends StatelessWidget {
               flex: 10,
               child: BpOutlineButton(
                 height: 50,
-                onPressed: () async {
-                  final o = await store.restore();
-                  if (!context.mounted) return;
-                  final (msg, kind) = switch (o) {
-                    PurchaseOutcome.granted => (l.restored, BpToastKind.success),
-                    PurchaseOutcome.needsSignIn => (l.purchaseNeedsConnection, BpToastKind.info),
-                    PurchaseOutcome.cancelled => (null, BpToastKind.info),
-                    _ => (l.restoreNothing, BpToastKind.info),
-                  };
-                  if (msg != null) showBpToast(context, msg, kind: kind);
-                },
+                onPressed: () => restoreWithFeedback(context),
                 child: Text(l.restore, style: mono),
               ),
             ),
@@ -512,26 +469,21 @@ class _PurchasesBlock extends StatelessWidget {
 }
 
 class _PriceLabel extends StatelessWidget {
-  const _PriceLabel({required this.top, this.note, this.bottom, this.ink = false});
+  const _PriceLabel({required this.top, this.bottom});
 
   final String top;
 
-  /// Free trial line, between the plan and its price.
-  final String? note;
   final String? bottom;
-  final bool ink;
 
   @override
   Widget build(BuildContext context) {
-    final c = ink ? BpColor.ink : BpColor.line;
     // One line each; the block scales down if a translation is too wide.
     return BpShrinkToFit(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(top, style: BpType.monoSmallButton.copyWith(color: c)),
-          if (note != null) Text(note!, style: BpType.caption.copyWith(letterSpacing: .4, color: c)),
-          if (bottom != null) Text(bottom!, style: BpType.caption.copyWith(letterSpacing: .4, color: ink ? BpColor.ink : BpColor.textMuted)),
+          Text(top, style: BpType.monoSmallButton.copyWith(color: BpColor.line)),
+          if (bottom != null) Text(bottom!, style: BpType.caption.copyWith(letterSpacing: .4, color: BpColor.textMuted)),
         ],
       ),
     );

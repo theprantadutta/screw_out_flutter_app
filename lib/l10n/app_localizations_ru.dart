@@ -2054,4 +2054,147 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sheetTitle160 => 'Торжественный пуск';
+
+  @override
+  String get archiveTitle => 'Прошлые листы';
+
+  @override
+  String archiveNote(int days) {
+    return 'Последние $days дней бесплатно. Pro открывает все листы с января 2026 года. Прошлые листы не влияют на серию.';
+  }
+
+  @override
+  String get archiveNotePro =>
+      'Все листы дня с января 2026 года. Прошлые листы не влияют на серию.';
+
+  @override
+  String archiveDone(int done, int total) {
+    return 'ГОТОВО $done/$total';
+  }
+
+  @override
+  String get archiveLocked => 'Нужен Pro';
+
+  @override
+  String get previousMonth => 'Предыдущий месяц';
+
+  @override
+  String get nextMonth => 'Следующий месяц';
+
+  @override
+  String get seePro => 'О PRO';
+
+  @override
+  String streakSaverTitle(int days) {
+    return 'Сохранить серию? Дней: $days';
+  }
+
+  @override
+  String get streakSaverBody =>
+      'Вчерашний день пропущен. Спасатель серии закроет этот день: серия продолжится, но сам день не засчитается.';
+
+  @override
+  String streakSaverBuy(int coins) {
+    return 'СОХРАНИТЬ · $coins ¢';
+  }
+
+  @override
+  String get streakSaverFree => 'СОХРАНИТЬ · БЕСПЛАТНО С PRO';
+
+  @override
+  String get streakSavedToast => 'Серия сохранена.';
+
+  @override
+  String get weekendTitle => 'Заказ выходных';
+
+  @override
+  String get weekendCaption => 'С ПЯТНИЦЫ ПО ВОСКРЕСЕНЬЕ';
+
+  @override
+  String weekendBody(int coins) {
+    return 'Пять листов побольше, одинаковых для всех. Пройдите все пять до конца воскресенья и получите бонус $coins ¢.';
+  }
+
+  @override
+  String weekendStart(int n, int total) {
+    return 'Начать лист $n из $total';
+  }
+
+  @override
+  String get weekendDone =>
+      'Все пять готовы. Следующий заказ откроется в пятницу.';
+
+  @override
+  String get weekendClosed => 'Следующий заказ выходных откроется в пятницу.';
+
+  @override
+  String weekendThemeGoal(int done, int target) {
+    return 'ВЫХОДНЫХ ПРОЙДЕНО $done/$target';
+  }
+
+  @override
+  String get themeFromWeekend => 'ЗАКАЗ ВЫХОДНЫХ';
+
+  @override
+  String themeWeekendHow(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Выполните $n заказа выходных, чтобы получить эту тему.',
+      many: 'Выполните $n заказов выходных, чтобы получить эту тему.',
+      few: 'Выполните $n заказа выходных, чтобы получить эту тему.',
+      one: 'Выполните $n заказ выходных, чтобы получить эту тему.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get themeNameGraphite => 'Графитовый карандаш';
+
+  @override
+  String get themeNameBrass => 'Латунная мастерская';
+
+  @override
+  String get proHeadline => 'Любой лист дня, когда захотите.';
+
+  @override
+  String get proPerkArchive => 'Все прошлые листы дня';
+
+  @override
+  String get proPerkSaver => 'Один бесплатный спасатель серии в месяц';
+
+  @override
+  String get proPerkThemes => 'Все темы, включая темы выходных';
+
+  @override
+  String get proPerkAds => 'Без рекламы';
+
+  @override
+  String get proPerkHelp => 'Безлимитные подсказки и бесплатное спасение';
+
+  @override
+  String proPerkCoins(int coins) {
+    return '$coins ¢ каждый месяц';
+  }
+
+  @override
+  String proPerMonth(String price) {
+    return '$price В МЕСЯЦ';
+  }
+
+  @override
+  String get proBestValue => 'ВЫГОДНЕЕ ВСЕГО';
+
+  @override
+  String get proGet => 'ОФОРМИТЬ PRO';
+
+  @override
+  String proStartTrial(int days) {
+    return 'НАЧАТЬ БЕСПЛАТНО · ДНЕЙ: $days';
+  }
+
+  @override
+  String proCancelAnytime(String store) {
+    return 'Продлевается автоматически по указанной цене, пока вы не отмените. Отменить можно в любой момент: $store.';
+  }
 }

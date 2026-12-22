@@ -262,6 +262,19 @@ their `stage` and `result` params are covered by `funnel_stage` and
 That is 21 event-scoped dimensions, 13 metrics and 4 user-scoped
 dimensions, inside a standard property's limits (50 / 50 / 25).
 
+## Archive, streak saver, weekend job, Pro screen (2026-12-22)
+
+| Event | Params | When |
+|---|---|---|
+| `streak_saver` | `stage` (`offered`, `used`), `streak`, `via` (`coins`, `pro`) | The offer showed on the daily screen, or was taken |
+| `daily_archive` | `stage` (`opened`, `locked_tap`) | Past sheets opened, or a Pro-only day tapped |
+| `weekend_job` | `stage` (`opened`, `finished`), `sheets` | Weekend screen opened, or the fifth sheet cleared |
+| `pro_viewed` | `source` (`settings`, `archive`, `link`) | The Pro screen opened |
+
+Level events carry `special` (`archive` or `weekend`) on these sheets. They
+are left out of our own dashboard telemetry, whose ids mean campaign sheets.
+To register in GA4: event-scoped dimensions `special`, `via`, `source`.
+
 ## Useful reports
 
 - Onboarding funnel: `level_started` with `sheet_number` 1, 2, 3, then

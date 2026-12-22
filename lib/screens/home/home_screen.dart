@@ -18,7 +18,6 @@ import '../../services/analytics/retention_events.dart';
 import '../../services/cosmetics.dart';
 import '../../services/level_repository.dart';
 import '../../services/ports.dart';
-import '../../services/progress_service.dart';
 import '../../widgets/bp/bp_buttons.dart';
 import '../../widgets/bp/bp_daily_strip.dart';
 import '../../widgets/bp/bp_directional.dart';
@@ -27,6 +26,8 @@ import '../../widgets/bp/bp_grid.dart';
 import '../../widgets/bp/bp_mini_board.dart';
 import '../../widgets/bp/bp_screen.dart';
 import '../../widgets/update_ready_chip.dart';
+import '../weekend/weekend_strip.dart';
+import 'leaderboard_button.dart';
 
 /// 02 - Home. One primary action (Continue); secondary actions are quiet.
 class HomeScreen extends StatelessWidget {
@@ -51,7 +52,7 @@ class HomeScreen extends StatelessWidget {
     final info = chapterInfo(chapter, name: repo.pack(chapter)?.name);
     final now = today ?? DateTime.now();
     final dailyDone = progress.dailyDone.contains(DailySheets.dateKey(now));
-    final streak = dailyStreak(progress.dailyDone, now);
+    final streak = progress.streakOn(now);
     // Today's sheet gets its own row where the drawing keeps its size; on
     // shorter screens (or under a banner, or with large text) it shares the
     // button row instead.
@@ -82,13 +83,7 @@ class HomeScreen extends StatelessWidget {
                   ),
                   const Spacer(),
                   const UpdateReadyChip(),
-                  BpIconButton(
-                    size: 44,
-                    iconSize: 22,
-                    icon: const Icon(Symbols.leaderboard_sharp),
-                    semanticLabel: l.leaderboardTitle,
-                    onPressed: () => context.push(AppRoutes.leaderboard),
-                  ),
+                  const LeaderboardButton(),
                   const SizedBox(width: 8),
                   BpCoinChip(coins: progress.coins, height: 44),
                   const SizedBox(width: 8),
@@ -170,7 +165,10 @@ class HomeScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             if (roomy) ...[
-              BpDailyStrip(date: now, streak: streak, done: dailyDone, onPressed: openDaily),
+              if (dailyDone && WeekendStrip.openOn(now))
+                WeekendStrip(now: now)
+              else
+                BpDailyStrip(date: now, streak: streak, done: dailyDone, onPressed: openDaily),
               const SizedBox(height: 10),
             ],
             Row(

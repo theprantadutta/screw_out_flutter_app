@@ -2011,4 +2011,144 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sheetTitle160 => 'Grand Opening';
+
+  @override
+  String get archiveTitle => 'Past sheets';
+
+  @override
+  String archiveNote(int days) {
+    return 'The last $days days are free. Pro opens every sheet since January 2026. Past sheets never change your streak.';
+  }
+
+  @override
+  String get archiveNotePro =>
+      'Every daily sheet since January 2026. Past sheets never change your streak.';
+
+  @override
+  String archiveDone(int done, int total) {
+    return '$done/$total DONE';
+  }
+
+  @override
+  String get archiveLocked => 'Needs Pro';
+
+  @override
+  String get previousMonth => 'Previous month';
+
+  @override
+  String get nextMonth => 'Next month';
+
+  @override
+  String get seePro => 'SEE PRO';
+
+  @override
+  String streakSaverTitle(int days) {
+    return 'Keep your $days-day streak?';
+  }
+
+  @override
+  String get streakSaverBody =>
+      'You missed yesterday. A streak saver covers that one day: your streak carries on, but the day itself doesn\'t count.';
+
+  @override
+  String streakSaverBuy(int coins) {
+    return 'SAVE · $coins ¢';
+  }
+
+  @override
+  String get streakSaverFree => 'SAVE · FREE WITH PRO';
+
+  @override
+  String get streakSavedToast => 'Streak saved.';
+
+  @override
+  String get weekendTitle => 'Weekend job';
+
+  @override
+  String get weekendCaption => 'FRIDAY TO SUNDAY';
+
+  @override
+  String weekendBody(int coins) {
+    return 'Five bigger sheets, the same for everyone. Finish all five by Sunday night for a $coins ¢ bonus.';
+  }
+
+  @override
+  String weekendStart(int n, int total) {
+    return 'Start sheet $n of $total';
+  }
+
+  @override
+  String get weekendDone => 'All five done. The next job opens on Friday.';
+
+  @override
+  String get weekendClosed => 'The next weekend job opens on Friday.';
+
+  @override
+  String weekendThemeGoal(int done, int target) {
+    return 'WEEKENDS FINISHED $done/$target';
+  }
+
+  @override
+  String get themeFromWeekend => 'WEEKEND JOB';
+
+  @override
+  String themeWeekendHow(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Finish $n weekend jobs to earn this theme.',
+      one: 'Finish 1 weekend job to earn this theme.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get themeNameGraphite => 'Graphite Pencil';
+
+  @override
+  String get themeNameBrass => 'Brass Works';
+
+  @override
+  String get proHeadline => 'Every daily sheet, any day you like.';
+
+  @override
+  String get proPerkArchive => 'Every past daily sheet';
+
+  @override
+  String get proPerkSaver => 'One free streak saver a month';
+
+  @override
+  String get proPerkThemes => 'Every theme, weekend themes too';
+
+  @override
+  String get proPerkAds => 'No ads';
+
+  @override
+  String get proPerkHelp => 'Unlimited hints and free rescues';
+
+  @override
+  String proPerkCoins(int coins) {
+    return '$coins ¢ every month';
+  }
+
+  @override
+  String proPerMonth(String price) {
+    return '$price A MONTH';
+  }
+
+  @override
+  String get proBestValue => 'BEST VALUE';
+
+  @override
+  String get proGet => 'GET PRO';
+
+  @override
+  String proStartTrial(int days) {
+    return 'START $days DAYS FREE';
+  }
+
+  @override
+  String proCancelAnytime(String store) {
+    return 'Renews automatically at the price shown until you cancel. Cancel any time in $store.';
+  }
 }

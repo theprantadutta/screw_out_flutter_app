@@ -16,6 +16,7 @@ final class BoardTheme {
     this.price,
     this.chapter,
     this.storeProductId,
+    this.weekends,
   });
 
   final String id;
@@ -40,6 +41,9 @@ final class BoardTheme {
 
   /// Store product that unlocks it (theme packs).
   final String? storeProductId;
+
+  /// Earned by finishing this many weekend jobs; never sold on its own.
+  final int? weekends;
 }
 
 abstract final class Cosmetics {
@@ -107,6 +111,24 @@ abstract final class Cosmetics {
       price: 600,
       chapter: 5,
     ),
+    BoardTheme(
+      id: 'graphite',
+      name: 'Graphite Pencil',
+      swatchBackground: BpThemePalette.graphiteBg,
+      plates: BpThemePalette.graphitePlates,
+      screwFill: BpThemePalette.graphiteScrew,
+      screwLine: BpThemePalette.graphiteLine,
+      weekends: 1,
+    ),
+    BoardTheme(
+      id: 'brass',
+      name: 'Brass Works',
+      swatchBackground: BpThemePalette.brassBg,
+      plates: BpThemePalette.brassPlates,
+      screwFill: BpThemePalette.brassScrew,
+      screwLine: BpThemePalette.brassLine,
+      weekends: 4,
+    ),
   ];
 
   static BoardTheme? byId(String id) {
@@ -130,7 +152,7 @@ abstract final class Cosmetics {
   /// Themes a store product unlocks (`themes_bundle` = every paid theme).
   static List<String> themesForProduct(String productId) {
     if (productId == 'themes_bundle') {
-      return [for (final t in themes) if (t.id != defaultTheme) t.id];
+      return [for (final t in themes) if (t.id != defaultTheme && t.weekends == null) t.id];
     }
     return [for (final t in themes) if (t.storeProductId == productId) t.id];
   }

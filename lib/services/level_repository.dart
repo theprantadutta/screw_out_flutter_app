@@ -7,6 +7,7 @@ import '../data/database/app_database.dart';
 import '../game/domain/level.dart';
 import '../game/generator/curriculum.dart';
 import '../game/generator/daily.dart';
+import '../game/generator/weekend.dart';
 import '../game/level/level_pack.dart';
 import '../game/level/validator.dart';
 
@@ -21,6 +22,8 @@ class LevelRepository {
   final Map<int, LevelPack> _packs = {};
   final Map<int, Level> _daily = {};
   static const _dailySheets = DailySheets();
+  final Map<int, Level> _weekend = {};
+  static const _weekendSheets = WeekendSheets();
 
   /// Loads bundled packs + any downloaded ones. Call once at startup.
   Future<void> load() async {
@@ -63,6 +66,12 @@ class LevelRepository {
   /// Today's daily sheet (generated, cached per date).
   Level daily(DateTime date) =>
       _daily.putIfAbsent(DailySheets.dateKey(date), () => _dailySheets.sheetFor(date));
+
+  /// Sheet [number] (1 to 5) of the weekend starting on [friday].
+  Level weekend(DateTime friday, int number) => _weekend.putIfAbsent(
+    WeekendSheets.idFor(friday, number),
+    () => _weekendSheets.sheetFor(friday, number),
+  );
 
   /// Daily sheets use their date key (yyyymmdd) as id.
   static bool isDailyId(int id) => id > 19000000;

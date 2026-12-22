@@ -3503,6 +3503,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Grand Opening'**
   String get sheetTitle160;
+
+  /// Title of the archive of past daily sheets, and the button that opens it.
+  ///
+  /// In en, this message translates to:
+  /// **'Past sheets'**
+  String get archiveTitle;
+
+  /// Archive footnote for players without Pro.
+  ///
+  /// In en, this message translates to:
+  /// **'The last {days} days are free. Pro opens every sheet since January 2026. Past sheets never change your streak.'**
+  String archiveNote(int days);
+
+  /// Archive footnote for Pro players.
+  ///
+  /// In en, this message translates to:
+  /// **'Every daily sheet since January 2026. Past sheets never change your streak.'**
+  String get archiveNotePro;
+
+  /// Past daily sheets finished in the shown month.
+  ///
+  /// In en, this message translates to:
+  /// **'{done}/{total} DONE'**
+  String archiveDone(int done, int total);
+
+  /// Screen reader: this past sheet needs Pro.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs Pro'**
+  String get archiveLocked;
+
+  /// Screen reader: button to the previous month.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get previousMonth;
+
+  /// Screen reader: button to the next month.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get nextMonth;
+
+  /// Button that opens the Screw Out Pro screen.
+  ///
+  /// In en, this message translates to:
+  /// **'SEE PRO'**
+  String get seePro;
+
+  /// Offer to keep a daily streak after one missed day.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your {days}-day streak?'**
+  String streakSaverTitle(int days);
+
+  /// Explains the streak saver.
+  ///
+  /// In en, this message translates to:
+  /// **'You missed yesterday. A streak saver covers that one day: your streak carries on, but the day itself doesn\'t count.'**
+  String get streakSaverBody;
+
+  /// Button: save the streak for coins.
+  ///
+  /// In en, this message translates to:
+  /// **'SAVE · {coins} ¢'**
+  String streakSaverBuy(int coins);
+
+  /// Button: use the free monthly streak saver from Pro.
+  ///
+  /// In en, this message translates to:
+  /// **'SAVE · FREE WITH PRO'**
+  String get streakSaverFree;
+
+  /// Toast after saving a streak.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak saved.'**
+  String get streakSavedToast;
+
+  /// Name of the weekend event: a job of five special sheets.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekend job'**
+  String get weekendTitle;
+
+  /// When the weekend event is open.
+  ///
+  /// In en, this message translates to:
+  /// **'FRIDAY TO SUNDAY'**
+  String get weekendCaption;
+
+  /// Explains the weekend event.
+  ///
+  /// In en, this message translates to:
+  /// **'Five bigger sheets, the same for everyone. Finish all five by Sunday night for a {coins} ¢ bonus.'**
+  String weekendBody(int coins);
+
+  /// Button: start the next weekend sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Start sheet {n} of {total}'**
+  String weekendStart(int n, int total);
+
+  /// All weekend sheets are finished.
+  ///
+  /// In en, this message translates to:
+  /// **'All five done. The next job opens on Friday.'**
+  String get weekendDone;
+
+  /// Shown from Monday to Thursday.
+  ///
+  /// In en, this message translates to:
+  /// **'The next weekend job opens on Friday.'**
+  String get weekendClosed;
+
+  /// Weekends finished toward a theme.
+  ///
+  /// In en, this message translates to:
+  /// **'WEEKENDS FINISHED {done}/{target}'**
+  String weekendThemeGoal(int done, int target);
+
+  /// Theme card status: earned in the weekend event.
+  ///
+  /// In en, this message translates to:
+  /// **'WEEKEND JOB'**
+  String get themeFromWeekend;
+
+  /// How to earn a weekend theme.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Finish 1 weekend job to earn this theme.} other{Finish {n} weekend jobs to earn this theme.}}'**
+  String themeWeekendHow(int n);
+
+  /// Board theme name: pencil grey.
+  ///
+  /// In en, this message translates to:
+  /// **'Graphite Pencil'**
+  String get themeNameGraphite;
+
+  /// Board theme name: brass metal on dark green.
+  ///
+  /// In en, this message translates to:
+  /// **'Brass Works'**
+  String get themeNameBrass;
+
+  /// Headline of the Pro screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Every daily sheet, any day you like.'**
+  String get proHeadline;
+
+  /// Pro perk: the daily archive.
+  ///
+  /// In en, this message translates to:
+  /// **'Every past daily sheet'**
+  String get proPerkArchive;
+
+  /// Pro perk: a free streak saver.
+  ///
+  /// In en, this message translates to:
+  /// **'One free streak saver a month'**
+  String get proPerkSaver;
+
+  /// Pro perk: themes.
+  ///
+  /// In en, this message translates to:
+  /// **'Every theme, weekend themes too'**
+  String get proPerkThemes;
+
+  /// Pro perk: no ads.
+  ///
+  /// In en, this message translates to:
+  /// **'No ads'**
+  String get proPerkAds;
+
+  /// Pro perk: hints and rescues.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited hints and free rescues'**
+  String get proPerkHelp;
+
+  /// Pro perk: monthly coins.
+  ///
+  /// In en, this message translates to:
+  /// **'{coins} ¢ every month'**
+  String proPerkCoins(int coins);
+
+  /// Yearly plan price per month.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} A MONTH'**
+  String proPerMonth(String price);
+
+  /// Tag on the yearly plan.
+  ///
+  /// In en, this message translates to:
+  /// **'BEST VALUE'**
+  String get proBestValue;
+
+  /// Button: subscribe to the selected plan.
+  ///
+  /// In en, this message translates to:
+  /// **'GET PRO'**
+  String get proGet;
+
+  /// Button: start the free trial of the selected plan.
+  ///
+  /// In en, this message translates to:
+  /// **'START {days} DAYS FREE'**
+  String proStartTrial(int days);
+
+  /// Subscription terms: renewal and how to cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews automatically at the price shown until you cancel. Cancel any time in {store}.'**
+  String proCancelAnytime(String store);
 }
 
 class _AppLocalizationsDelegate

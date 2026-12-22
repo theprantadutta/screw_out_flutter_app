@@ -101,6 +101,8 @@ extension ContentL10n on AppLocalizations {
     'copper' => themeNameCopper,
     'midnight' => themeNameMidnight,
     'pastel' => themeNamePastel,
+    'graphite' => themeNameGraphite,
+    'brass' => themeNameBrass,
     _ => theme.name,
   };
 

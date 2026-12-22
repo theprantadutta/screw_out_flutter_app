@@ -8,6 +8,11 @@ abstract final class AppRoutes {
   static const play = '/play/:level';
   static const daily = '/daily';
   static const dailyPlay = '/daily/play';
+  static const archive = '/daily/archive';
+  static const archivePlay = '/daily/archive/:day';
+  static const weekend = '/weekend';
+  static const weekendPlay = '/weekend/:number';
+  static const pro = '/pro';
   static const chapterComplete = '/chapter-complete/:chapter';
   static const themes = '/themes';
   static const settings = '/settings';
@@ -18,6 +23,9 @@ abstract final class AppRoutes {
   static const record = '/record';
 
   static String chapterPath(int chapter) => '/chapter/$chapter';
+  static String archivePlayPath(int dateKey) => '/daily/archive/$dateKey';
+  static String weekendPlayPath(int number) => '/weekend/$number';
+  static String proPath(String source) => '/pro?from=$source';
   static String playPath(int level) => '/play/$level';
   static String chapterCompletePath(int chapter) => '/chapter-complete/$chapter';
 }

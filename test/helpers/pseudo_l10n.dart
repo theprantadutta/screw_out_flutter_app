@@ -1699,4 +1699,112 @@ class PseudoLongL10n extends AppLocalizationsEn {
 
   @override
   String get sheetTitle160 => stretch(super.sheetTitle160);
+
+  @override
+  String get archiveTitle => stretch(super.archiveTitle);
+
+  @override
+  String archiveNote(int days) => stretch(super.archiveNote(days));
+
+  @override
+  String get archiveNotePro => stretch(super.archiveNotePro);
+
+  @override
+  String archiveDone(int done, int total) => stretch(super.archiveDone(done, total));
+
+  @override
+  String get archiveLocked => stretch(super.archiveLocked);
+
+  @override
+  String get previousMonth => stretch(super.previousMonth);
+
+  @override
+  String get nextMonth => stretch(super.nextMonth);
+
+  @override
+  String get seePro => stretch(super.seePro);
+
+  @override
+  String streakSaverTitle(int days) => stretch(super.streakSaverTitle(days));
+
+  @override
+  String get streakSaverBody => stretch(super.streakSaverBody);
+
+  @override
+  String streakSaverBuy(int coins) => stretch(super.streakSaverBuy(coins));
+
+  @override
+  String get streakSaverFree => stretch(super.streakSaverFree);
+
+  @override
+  String get streakSavedToast => stretch(super.streakSavedToast);
+
+  @override
+  String get weekendTitle => stretch(super.weekendTitle);
+
+  @override
+  String get weekendCaption => stretch(super.weekendCaption);
+
+  @override
+  String weekendBody(int coins) => stretch(super.weekendBody(coins));
+
+  @override
+  String weekendStart(int n, int total) => stretch(super.weekendStart(n, total));
+
+  @override
+  String get weekendDone => stretch(super.weekendDone);
+
+  @override
+  String get weekendClosed => stretch(super.weekendClosed);
+
+  @override
+  String weekendThemeGoal(int done, int target) => stretch(super.weekendThemeGoal(done, target));
+
+  @override
+  String get themeFromWeekend => stretch(super.themeFromWeekend);
+
+  @override
+  String themeWeekendHow(int n) => stretch(super.themeWeekendHow(n));
+
+  @override
+  String get themeNameGraphite => stretch(super.themeNameGraphite);
+
+  @override
+  String get themeNameBrass => stretch(super.themeNameBrass);
+
+  @override
+  String get proHeadline => stretch(super.proHeadline);
+
+  @override
+  String get proPerkArchive => stretch(super.proPerkArchive);
+
+  @override
+  String get proPerkSaver => stretch(super.proPerkSaver);
+
+  @override
+  String get proPerkThemes => stretch(super.proPerkThemes);
+
+  @override
+  String get proPerkAds => stretch(super.proPerkAds);
+
+  @override
+  String get proPerkHelp => stretch(super.proPerkHelp);
+
+  @override
+  String proPerkCoins(int coins) => stretch(super.proPerkCoins(coins));
+
+  @override
+  String proPerMonth(String price) => stretch(super.proPerMonth(price));
+
+  @override
+  String get proBestValue => stretch(super.proBestValue);
+
+  @override
+  String get proGet => stretch(super.proGet);
+
+  @override
+  String proStartTrial(int days) => stretch(super.proStartTrial(days));
+
+  @override
+  String proCancelAnytime(String store) => stretch(super.proCancelAnytime(store));
 }

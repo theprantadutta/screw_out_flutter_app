@@ -5,11 +5,9 @@ import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../core/theme/blueprint_tokens.dart';
-import '../../game/domain/level.dart';
 import '../../game/generator/daily.dart';
 import '../../l10n/app_localizations.dart';
 import '../../l10n/app_locales.dart';
-import '../../l10n/content_l10n.dart';
 import '../../presentation/bloc/progress/progress_cubit.dart';
 import '../../presentation/bloc/settings/settings_cubit.dart';
 import '../../router/routes.dart';
@@ -17,11 +15,14 @@ import '../../services/cosmetics.dart';
 import '../../services/level_repository.dart';
 import '../../services/progress_service.dart';
 import '../../services/share_result.dart';
+import '../../services/streak_saver.dart';
 import '../../widgets/bp/bp_buttons.dart';
 import '../../widgets/bp/bp_directional.dart';
 import '../../widgets/bp/bp_grid.dart';
-import '../../widgets/bp/bp_mini_board.dart';
+import '../../widgets/bp/bp_framed_sheet.dart';
 import '../../widgets/bp/bp_screen.dart';
+import '../weekend/weekend_strip.dart';
+import 'streak_saver_card.dart';
 
 /// 06 - Daily sheet. Same sheet for everyone (date seed), works offline.
 class DailyScreen extends StatelessWidget {
@@ -41,7 +42,8 @@ class DailyScreen extends StatelessWidget {
     final level = repo.daily(today);
     final key = DailySheets.dateKey(today);
     final done = progress.dailyDone.contains(key);
-    final streak = dailyStreak(progress.dailyDone, today);
+    final streak = progress.streakOn(today);
+    final saveable = StreakSaver.offer(progress, today);
     final theme = Cosmetics.resolve(progress.equippedTheme);
 
     return BpScreenScaffold(
@@ -94,9 +96,13 @@ class DailyScreen extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 22),
-                _WeekStrip(today: today, done: progress.dailyDone, locale: locale),
+                _WeekStrip(today: today, done: progress.dailyDone, saved: progress.savedDays, locale: locale),
+                if (saveable != null) ...[
+                  const SizedBox(height: 16),
+                  StreakSaverCard(streak: saveable, today: today),
+                ],
                 const SizedBox(height: 20),
-                _Framed(level: level, theme: theme, reduced: reduced),
+                BpFramedSheet(level: level, theme: theme, reduced: reduced, reward: Rewards.daily),
                 const SizedBox(height: 18),
                 Text(l.dailyBody(streak), style: BpType.monoBody.copyWith(fontSize: 11, height: 1.6, color: BpColor.textSecondary)),
                 const SizedBox(height: 28),
@@ -155,6 +161,23 @@ class DailyScreen extends StatelessWidget {
                     ),
                   ),
                 ],
+                const SizedBox(height: 10),
+                BpOutlineButton(
+                  height: 50,
+                  onPressed: () => context.push(AppRoutes.archive),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Symbols.calendar_month_sharp, size: 18),
+                      const SizedBox(width: 8),
+                      Text(l.archiveTitle, style: BpType.body.copyWith(fontSize: 14, color: BpColor.line)),
+                    ],
+                  ),
+                ),
+                if (WeekendStrip.openOn(today)) ...[
+                  const SizedBox(height: 10),
+                  WeekendStrip(now: today),
+                ],
               ],
             ),
           ),
@@ -165,17 +188,20 @@ class DailyScreen extends StatelessWidget {
 }
 
 class _WeekStrip extends StatelessWidget {
-  const _WeekStrip({required this.today, required this.done, required this.locale});
+  const _WeekStrip({required this.today, required this.done, required this.saved, required this.locale});
 
   final DateTime today;
   final Set<int> done;
+
+  /// Missed days covered by a streak saver.
+  final Set<int> saved;
   final String locale;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final day = DateTime(today.year, today.month, today.day);
-    final monday = day.subtract(Duration(days: day.weekday - 1));
+    final monday = DateTime(day.year, day.month, day.day - day.weekday + 1);
     return Row(
       children: [
         for (var i = 0; i < 7; i++) ...[
@@ -183,7 +209,7 @@ class _WeekStrip extends StatelessWidget {
           Expanded(
             child: Builder(
               builder: (context) {
-                final d = monday.add(Duration(days: i));
+                final d = DateTime(monday.year, monday.month, monday.day + i);
                 final isDone = done.contains(DailySheets.dateKey(d));
                 final isToday = d == day;
                 final future = d.isAfter(day);
@@ -193,6 +219,11 @@ class _WeekStrip extends StatelessWidget {
                     color: BpColor.line,
                     alignment: Alignment.center,
                     child: const Icon(Symbols.check_sharp, size: 20, weight: 700, color: BpColor.sheet),
+                  );
+                } else if (saved.contains(DailySheets.dateKey(d))) {
+                  box = const CustomPaint(
+                    foregroundPainter: BpBorderPainter(color: BpColor.line),
+                    child: Center(child: Icon(Symbols.local_fire_department_sharp, size: 18, color: BpColor.action)),
                   );
                 } else if (isToday) {
                   box = Container(
@@ -220,88 +251,6 @@ class _WeekStrip extends StatelessWidget {
           ),
         ],
       ],
-    );
-  }
-}
-
-/// Framed board preview (floating) + TITLE / PLATES / REWARD title block.
-class _Framed extends StatefulWidget {
-  const _Framed({required this.level, required this.theme, required this.reduced});
-
-  final Level level;
-  final BoardTheme theme;
-  final bool reduced;
-
-  @override
-  State<_Framed> createState() => _FramedState();
-}
-
-class _FramedState extends State<_Framed> with SingleTickerProviderStateMixin {
-  late final AnimationController _float = AnimationController(vsync: this, duration: const Duration(milliseconds: 1100));
-
-  @override
-  void initState() {
-    super.initState();
-    if (!widget.reduced) _float.repeat(reverse: true);
-  }
-
-  @override
-  void dispose() {
-    _float.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final level = widget.level;
-    final small = BpType.caption.copyWith(fontSize: 9, letterSpacing: .9, color: BpColor.textMuted);
-    final value = BpType.button.copyWith(fontSize: 14, color: BpColor.line, fontFeatures: const [FontFeature.tabularFigures()]);
-    const line = BorderSide(color: BpColor.lineDefault, width: BpSize.stroke);
-    Widget cell(String label, String v, {Color? color, bool right = true}) => Container(
-      decoration: BoxDecoration(border: right ? const BorderDirectional(end: line) : null),
-      padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label, style: small),
-          const SizedBox(height: 2),
-          Text(v, style: value.copyWith(color: color), maxLines: 1, overflow: TextOverflow.ellipsis),
-        ],
-      ),
-    );
-    return BpOutlined(
-      fill: BpColor.sheet,
-      child: Column(
-        children: [
-          SizedBox(
-            height: 244,
-            child: AnimatedBuilder(
-              animation: _float,
-              builder: (context, child) => Transform.translate(
-                offset: Offset(0, widget.reduced ? 0 : 3 - 9 * Curves.easeInOut.transform(_float.value)),
-                child: child,
-              ),
-              child: Center(
-                child: BpMiniBoard(level: level, size: 300 * .69, theme: widget.theme),
-              ),
-            ),
-          ),
-          Container(
-            decoration: const BoxDecoration(border: Border(top: line)),
-            child: IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(flex: 14, child: cell(l.dailyTitle, l.levelTitle(level))),
-                  Expanded(flex: 10, child: cell(l.dailyPlates, l.platesScrews(level.panels.length, level.screws.length))),
-                  Expanded(flex: 10, child: cell(l.dailyReward, '+${Rewards.daily}\u00a0¢', color: BpColor.action, right: false)),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

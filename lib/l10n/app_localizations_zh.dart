@@ -1959,9 +1959,283 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sheetTitle160 => '盛大開幕';
+
+  @override
+  String get archiveTitle => '過往圖紙';
+
+  @override
+  String archiveNote(int days) {
+    return '最近 $days 天免費。Pro 可開啟 2026 年 1 月以來的所有圖紙。過往圖紙不會影響連續紀錄。';
+  }
+
+  @override
+  String get archiveNotePro => '2026 年 1 月以來的所有每日圖紙。過往圖紙不會影響連續紀錄。';
+
+  @override
+  String archiveDone(int done, int total) {
+    return '已完成 $done/$total';
+  }
+
+  @override
+  String get archiveLocked => '需要 Pro';
+
+  @override
+  String get previousMonth => '上個月';
+
+  @override
+  String get nextMonth => '下個月';
+
+  @override
+  String get seePro => '查看 PRO';
+
+  @override
+  String streakSaverTitle(int days) {
+    return '保住 $days 天的連續紀錄嗎？';
+  }
+
+  @override
+  String get streakSaverBody => '你昨天錯過了。連續紀錄保護可補上這一天：紀錄會繼續，但這一天本身不計入。';
+
+  @override
+  String streakSaverBuy(int coins) {
+    return '保住 · $coins ¢';
+  }
+
+  @override
+  String get streakSaverFree => '保住 · PRO 免費';
+
+  @override
+  String get streakSavedToast => '連續紀錄已保住。';
+
+  @override
+  String get weekendTitle => '週末任務';
+
+  @override
+  String get weekendCaption => '週五至週日';
+
+  @override
+  String weekendBody(int coins) {
+    return '五張更大的圖紙，所有人都一樣。週日夜裡之前全部完成，可得 $coins ¢ 獎勵。';
+  }
+
+  @override
+  String weekendStart(int n, int total) {
+    return '開始第 $n/$total 張';
+  }
+
+  @override
+  String get weekendDone => '五張全部完成。下一個任務週五開放。';
+
+  @override
+  String get weekendClosed => '下一個週末任務週五開放。';
+
+  @override
+  String weekendThemeGoal(int done, int target) {
+    return '已完成週末 $done/$target';
+  }
+
+  @override
+  String get themeFromWeekend => '週末任務';
+
+  @override
+  String themeWeekendHow(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '完成 $n 次週末任務即可獲得此主題。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get themeNameGraphite => '石墨鉛筆';
+
+  @override
+  String get themeNameBrass => '黃銅工坊';
+
+  @override
+  String get proHeadline => '所有每日圖紙，想哪天玩都行。';
+
+  @override
+  String get proPerkArchive => '所有過往每日圖紙';
+
+  @override
+  String get proPerkSaver => '每月一次免費連續紀錄保護';
+
+  @override
+  String get proPerkThemes => '所有主題，包括週末主題';
+
+  @override
+  String get proPerkAds => '無廣告';
+
+  @override
+  String get proPerkHelp => '無限提示和免費救援';
+
+  @override
+  String proPerkCoins(int coins) {
+    return '每月 $coins ¢';
+  }
+
+  @override
+  String proPerMonth(String price) {
+    return '每月 $price';
+  }
+
+  @override
+  String get proBestValue => '最划算';
+
+  @override
+  String get proGet => '開通 PRO';
+
+  @override
+  String proStartTrial(int days) {
+    return '免費試用 $days 天';
+  }
+
+  @override
+  String proCancelAnytime(String store) {
+    return '在你取消之前，會按所示價格自動續訂。可隨時在 $store 取消。';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
 class AppLocalizationsZhHant extends AppLocalizationsZh {
   AppLocalizationsZhHant() : super('zh_Hant');
+
+  @override
+  String get archiveTitle => '過往圖紙';
+
+  @override
+  String archiveNote(int days) {
+    return '最近 $days 天免費。Pro 可開啟 2026 年 1 月以來的所有圖紙。過往圖紙不會影響連續紀錄。';
+  }
+
+  @override
+  String get archiveNotePro => '2026 年 1 月以來的所有每日圖紙。過往圖紙不會影響連續紀錄。';
+
+  @override
+  String archiveDone(int done, int total) {
+    return '已完成 $done/$total';
+  }
+
+  @override
+  String get archiveLocked => '需要 Pro';
+
+  @override
+  String get previousMonth => '上個月';
+
+  @override
+  String get nextMonth => '下個月';
+
+  @override
+  String get seePro => '查看 PRO';
+
+  @override
+  String streakSaverTitle(int days) {
+    return '保住 $days 天的連續紀錄嗎？';
+  }
+
+  @override
+  String get streakSaverBody => '你昨天錯過了。連續紀錄保護可補上這一天：紀錄會繼續，但這一天本身不計入。';
+
+  @override
+  String streakSaverBuy(int coins) {
+    return '保住 · $coins ¢';
+  }
+
+  @override
+  String get streakSaverFree => '保住 · PRO 免費';
+
+  @override
+  String get streakSavedToast => '連續紀錄已保住。';
+
+  @override
+  String get weekendTitle => '週末任務';
+
+  @override
+  String get weekendCaption => '週五至週日';
+
+  @override
+  String weekendBody(int coins) {
+    return '五張更大的圖紙，所有人都一樣。週日夜裡之前全部完成，可得 $coins ¢ 獎勵。';
+  }
+
+  @override
+  String weekendStart(int n, int total) {
+    return '開始第 $n/$total 張';
+  }
+
+  @override
+  String get weekendDone => '五張全部完成。下一個任務週五開放。';
+
+  @override
+  String get weekendClosed => '下一個週末任務週五開放。';
+
+  @override
+  String weekendThemeGoal(int done, int target) {
+    return '已完成週末 $done/$target';
+  }
+
+  @override
+  String get themeFromWeekend => '週末任務';
+
+  @override
+  String themeWeekendHow(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '完成 $n 次週末任務即可獲得此主題。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get themeNameGraphite => '石墨鉛筆';
+
+  @override
+  String get themeNameBrass => '黃銅工坊';
+
+  @override
+  String get proHeadline => '所有每日圖紙，想哪天玩都行。';
+
+  @override
+  String get proPerkArchive => '所有過往每日圖紙';
+
+  @override
+  String get proPerkSaver => '每月一次免費連續紀錄保護';
+
+  @override
+  String get proPerkThemes => '所有主題，包括週末主題';
+
+  @override
+  String get proPerkAds => '無廣告';
+
+  @override
+  String get proPerkHelp => '無限提示和免費救援';
+
+  @override
+  String proPerkCoins(int coins) {
+    return '每月 $coins ¢';
+  }
+
+  @override
+  String proPerMonth(String price) {
+    return '每月 $price';
+  }
+
+  @override
+  String get proBestValue => '最划算';
+
+  @override
+  String get proGet => '開通 PRO';
+
+  @override
+  String proStartTrial(int days) {
+    return '免費試用 $days 天';
+  }
+
+  @override
+  String proCancelAnytime(String store) {
+    return '在你取消之前，會按所示價格自動續訂。可隨時在 $store 取消。';
+  }
 }

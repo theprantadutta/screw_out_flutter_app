@@ -2032,4 +2032,145 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sheetTitle160 => 'Große Eröffnung';
+
+  @override
+  String get archiveTitle => 'Frühere Blätter';
+
+  @override
+  String archiveNote(int days) {
+    return 'Die letzten $days Tage sind gratis. Pro öffnet jedes Blatt seit Januar 2026. Frühere Blätter ändern deine Serie nie.';
+  }
+
+  @override
+  String get archiveNotePro =>
+      'Jedes Tagesblatt seit Januar 2026. Frühere Blätter ändern deine Serie nie.';
+
+  @override
+  String archiveDone(int done, int total) {
+    return '$done/$total FERTIG';
+  }
+
+  @override
+  String get archiveLocked => 'Nur mit Pro';
+
+  @override
+  String get previousMonth => 'Vorheriger Monat';
+
+  @override
+  String get nextMonth => 'Nächster Monat';
+
+  @override
+  String get seePro => 'PRO ANSEHEN';
+
+  @override
+  String streakSaverTitle(int days) {
+    return 'Serie von $days Tagen behalten?';
+  }
+
+  @override
+  String get streakSaverBody =>
+      'Du hast gestern verpasst. Ein Serienretter deckt diesen einen Tag ab: Deine Serie läuft weiter, der Tag selbst zählt aber nicht.';
+
+  @override
+  String streakSaverBuy(int coins) {
+    return 'RETTEN · $coins ¢';
+  }
+
+  @override
+  String get streakSaverFree => 'RETTEN · GRATIS MIT PRO';
+
+  @override
+  String get streakSavedToast => 'Serie gerettet.';
+
+  @override
+  String get weekendTitle => 'Wochenend-Job';
+
+  @override
+  String get weekendCaption => 'FREITAG BIS SONNTAG';
+
+  @override
+  String weekendBody(int coins) {
+    return 'Fünf größere Blätter, für alle gleich. Schaffe alle fünf bis Sonntagnacht für einen Bonus von $coins ¢.';
+  }
+
+  @override
+  String weekendStart(int n, int total) {
+    return 'Blatt $n von $total starten';
+  }
+
+  @override
+  String get weekendDone =>
+      'Alle fünf fertig. Der nächste Job öffnet am Freitag.';
+
+  @override
+  String get weekendClosed => 'Der nächste Wochenend-Job öffnet am Freitag.';
+
+  @override
+  String weekendThemeGoal(int done, int target) {
+    return 'WOCHENENDEN GESCHAFFT $done/$target';
+  }
+
+  @override
+  String get themeFromWeekend => 'WOCHENEND-JOB';
+
+  @override
+  String themeWeekendHow(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Schaffe $n Wochenend-Jobs für dieses Design.',
+      one: 'Schaffe 1 Wochenend-Job für dieses Design.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get themeNameGraphite => 'Graphitstift';
+
+  @override
+  String get themeNameBrass => 'Messingwerk';
+
+  @override
+  String get proHeadline => 'Jedes Tagesblatt, an jedem Tag.';
+
+  @override
+  String get proPerkArchive => 'Alle früheren Tagesblätter';
+
+  @override
+  String get proPerkSaver => 'Jeden Monat ein Serienretter gratis';
+
+  @override
+  String get proPerkThemes => 'Alle Designs, auch die vom Wochenende';
+
+  @override
+  String get proPerkAds => 'Keine Werbung';
+
+  @override
+  String get proPerkHelp => 'Unbegrenzte Tipps und Gratis-Rettungen';
+
+  @override
+  String proPerkCoins(int coins) {
+    return '$coins ¢ jeden Monat';
+  }
+
+  @override
+  String proPerMonth(String price) {
+    return '$price PRO MONAT';
+  }
+
+  @override
+  String get proBestValue => 'BESTER PREIS';
+
+  @override
+  String get proGet => 'PRO HOLEN';
+
+  @override
+  String proStartTrial(int days) {
+    return '$days TAGE GRATIS STARTEN';
+  }
+
+  @override
+  String proCancelAnytime(String store) {
+    return 'Verlängert sich automatisch zum angezeigten Preis, bis du kündigst. Jederzeit kündbar in $store.';
+  }
 }

@@ -214,6 +214,19 @@ minimum 1.0.0). Raise "latest" only after a new version is live.
       it up. Set the minimum back afterwards.
 - [ ] Both sheets on iPad and in Arabic (RTL).
 
+## Archive, streak saver, weekend job, Pro screen (2026-12-22)
+
+Dart only, no native change. Check on an iPhone and an iPad:
+
+- Daily > Past sheets: the month grid, a free day, a locked day (opens Pro).
+- Weekend job (Friday to Sunday; closed on other days) and its strip on Home.
+- Settings > See Pro: both prices, yearly's price per month (from StoreKit's
+  raw price), free trial text, Restore, Terms and Privacy links. Apple 3.1.2
+  needs the price, period, renewal terms and both links visible: they are all
+  on this screen, so use it for the subscription review screenshot.
+- The renewal text names the App Store, not Google Play.
+- Goldens `02-home` and any others changed here were recorded on Windows.
+
 ## Install source tag (2026-12-22)
 
 `ios/Runner/AppDelegate.swift` answers the `screw_out/install_source`

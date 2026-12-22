@@ -1970,4 +1970,143 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sheetTitle160 => '그랜드 오픈';
+
+  @override
+  String get archiveTitle => '지난 시트';
+
+  @override
+  String archiveNote(int days) {
+    return '최근 $days일은 무료입니다. Pro는 2026년 1월부터의 모든 시트를 엽니다. 지난 시트는 연속 기록에 영향을 주지 않습니다.';
+  }
+
+  @override
+  String get archiveNotePro =>
+      '2026년 1월부터의 모든 데일리 시트. 지난 시트는 연속 기록에 영향을 주지 않습니다.';
+
+  @override
+  String archiveDone(int done, int total) {
+    return '$done/$total 완료';
+  }
+
+  @override
+  String get archiveLocked => 'Pro 필요';
+
+  @override
+  String get previousMonth => '이전 달';
+
+  @override
+  String get nextMonth => '다음 달';
+
+  @override
+  String get seePro => 'PRO 보기';
+
+  @override
+  String streakSaverTitle(int days) {
+    return '$days일 연속 기록을 지킬까요?';
+  }
+
+  @override
+  String get streakSaverBody =>
+      '어제를 놓쳤습니다. 연속 기록 세이버가 그 하루를 메워 줍니다. 기록은 이어지지만 그날은 세지 않습니다.';
+
+  @override
+  String streakSaverBuy(int coins) {
+    return '지키기 · $coins ¢';
+  }
+
+  @override
+  String get streakSaverFree => '지키기 · PRO 무료';
+
+  @override
+  String get streakSavedToast => '연속 기록을 지켰습니다.';
+
+  @override
+  String get weekendTitle => '주말 작업';
+
+  @override
+  String get weekendCaption => '금요일부터 일요일까지';
+
+  @override
+  String weekendBody(int coins) {
+    return '모두에게 같은 더 큰 시트 5장. 일요일 밤까지 모두 끝내면 보너스 $coins ¢.';
+  }
+
+  @override
+  String weekendStart(int n, int total) {
+    return '시트 $n/$total 시작';
+  }
+
+  @override
+  String get weekendDone => '5장 모두 완료. 다음 작업은 금요일에 열립니다.';
+
+  @override
+  String get weekendClosed => '다음 주말 작업은 금요일에 열립니다.';
+
+  @override
+  String weekendThemeGoal(int done, int target) {
+    return '완료한 주말 $done/$target';
+  }
+
+  @override
+  String get themeFromWeekend => '주말 작업';
+
+  @override
+  String themeWeekendHow(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '주말 작업을 $n번 끝내면 이 테마를 받습니다.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get themeNameGraphite => '흑연 연필';
+
+  @override
+  String get themeNameBrass => '황동 공방';
+
+  @override
+  String get proHeadline => '모든 데일리 시트를, 원하는 날에.';
+
+  @override
+  String get proPerkArchive => '지난 데일리 시트 전부';
+
+  @override
+  String get proPerkSaver => '매달 연속 기록 세이버 1회 무료';
+
+  @override
+  String get proPerkThemes => '주말 테마까지 모든 테마';
+
+  @override
+  String get proPerkAds => '광고 없음';
+
+  @override
+  String get proPerkHelp => '힌트 무제한과 무료 구조';
+
+  @override
+  String proPerkCoins(int coins) {
+    return '매달 $coins ¢';
+  }
+
+  @override
+  String proPerMonth(String price) {
+    return '월 $price';
+  }
+
+  @override
+  String get proBestValue => '최고 혜택';
+
+  @override
+  String get proGet => 'PRO 시작하기';
+
+  @override
+  String proStartTrial(int days) {
+    return '$days일 무료로 시작';
+  }
+
+  @override
+  String proCancelAnytime(String store) {
+    return '해지할 때까지 표시된 가격으로 자동 갱신됩니다. $store에서 언제든 해지할 수 있습니다.';
+  }
 }

@@ -38,12 +38,18 @@ final class BadgeStatus {
   bool get earned => progress >= badge.target;
 }
 
-/// The longest run of consecutive days in [days] (yyyymmdd keys).
-int bestStreak(Set<int> days) {
-  final sorted = days.map((k) => DateTime.utc(k ~/ 10000, k ~/ 100 % 100, k % 100)).toList()..sort();
+/// The longest run of consecutive days in [days] (yyyymmdd keys). A day in
+/// [saved] keeps a run going without adding to it.
+int bestStreak(Set<int> days, {Set<int> saved = const {}}) {
+  DateTime day(int k) => DateTime.utc(k ~/ 10000, k ~/ 100 % 100, k % 100);
+  final sorted = days.map(day).toList()..sort();
+  final savedDays = saved.map(day).toSet();
   var best = 0, run = 0;
   DateTime? prev;
   for (final d in sorted) {
+    while (prev != null && savedDays.contains(prev.add(const Duration(days: 1)))) {
+      prev = prev.add(const Duration(days: 1));
+    }
     run = prev != null && d.difference(prev).inDays == 1 ? run + 1 : 1;
     if (run > best) best = run;
     prev = d;
@@ -78,7 +84,7 @@ Badge _streakBadge(String id, int n, String Function(AppLocalizations l) title) 
   target: n,
   title: title,
   detail: (l) => l.badgeStreakDetail(n),
-  measure: (s) => bestStreak(s.dailyDone),
+  measure: (s) => bestStreak(s.dailyDone, saved: s.savedDays),
 );
 
 /// Every badge, in display order.

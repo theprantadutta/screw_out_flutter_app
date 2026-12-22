@@ -79,7 +79,7 @@ machine did not record them.
       every visible head can be tapped cleanly on a 360 dp phone.
 - [x] DWG 004 and 005: the covered screw now peeks out from under its plate,
       so it is clear why the plate below does not fall.
-- [ ] API: `LevelPackRules.BundledChapters` 5 to 8, before any chapter 9 pack.
+- [x] API: `LevelPackRules.BundledChapters` 5 to 8, before any chapter 9 pack.
 - [ ] Store listings still say 100 sheets.
 
 ## 9. A clearer daily sheet
@@ -88,6 +88,25 @@ machine did not record them.
       reward (a full row on tall screens, a wider button on short ones).
 - [x] After a new campaign sheet, from sheet 10 on, the result card points at
       today's daily once a day. Never a popup, never during play.
+
+## 10. Weekly leagues, archive, streak saver, weekend job, Pro screen
+
+- [x] Weekly leagues (app and API).
+- [x] Past sheets: a month calendar of old dailies. Last 7 days free, the rest
+      with Pro. 10 coins each, never counts for streaks or the daily board.
+- [x] Streak saver: covers one missed day, offered the day after, from a
+      3-day streak up. 100 coins; Pro gets one free a month.
+- [x] Weekend job: five bigger sheets, Friday to Sunday, same for everyone.
+      20 coins each plus 150 for all five. Earns the Graphite Pencil theme
+      (1 weekend) and Brass Works (4 weekends); neither is sold.
+- [x] Pro screen (`/pro`), opened only by the player: from Settings and the
+      archive.
+- [x] Home's leaderboard button shows a yellow mark while a league result waits.
+- [x] Test robots no longer create guest accounts.
+- [ ] Starter pack (owner decides price and contents first).
+
+Archive clears, saved days and weekend sheets sync as `unlocked_items`
+(`daily_archive`, `streak_saver`, `weekend_sheet`), so they needed no new tables.
 
 ## Later
 

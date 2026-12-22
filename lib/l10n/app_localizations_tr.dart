@@ -2016,4 +2016,144 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sheetTitle160 => 'Büyük Açılış';
+
+  @override
+  String get archiveTitle => 'Geçmiş sayfalar';
+
+  @override
+  String archiveNote(int days) {
+    return 'Son $days gün ücretsiz. Pro, Ocak 2026\'dan beri tüm sayfaları açar. Geçmiş sayfalar serini asla değiştirmez.';
+  }
+
+  @override
+  String get archiveNotePro =>
+      'Ocak 2026\'dan beri tüm günlük sayfalar. Geçmiş sayfalar serini asla değiştirmez.';
+
+  @override
+  String archiveDone(int done, int total) {
+    return '$done/$total BİTTİ';
+  }
+
+  @override
+  String get archiveLocked => 'Pro gerekir';
+
+  @override
+  String get previousMonth => 'Önceki ay';
+
+  @override
+  String get nextMonth => 'Sonraki ay';
+
+  @override
+  String get seePro => 'PRO\'YU GÖR';
+
+  @override
+  String streakSaverTitle(int days) {
+    return '$days günlük serin korunsun mu?';
+  }
+
+  @override
+  String get streakSaverBody =>
+      'Dünü kaçırdın. Seri kurtarıcı o bir günü kapatır: serin devam eder ama o gün sayılmaz.';
+
+  @override
+  String streakSaverBuy(int coins) {
+    return 'KURTAR · $coins ¢';
+  }
+
+  @override
+  String get streakSaverFree => 'KURTAR · PRO İLE ÜCRETSİZ';
+
+  @override
+  String get streakSavedToast => 'Seri kurtarıldı.';
+
+  @override
+  String get weekendTitle => 'Hafta sonu işi';
+
+  @override
+  String get weekendCaption => 'CUMADAN PAZARA';
+
+  @override
+  String weekendBody(int coins) {
+    return 'Herkes için aynı, daha büyük beş sayfa. Beşini de pazar gecesine kadar bitir, $coins ¢ bonus kazan.';
+  }
+
+  @override
+  String weekendStart(int n, int total) {
+    return 'Sayfa $n/$total başlat';
+  }
+
+  @override
+  String get weekendDone => 'Beşi de bitti. Sonraki iş cuma günü açılır.';
+
+  @override
+  String get weekendClosed => 'Sonraki hafta sonu işi cuma günü açılır.';
+
+  @override
+  String weekendThemeGoal(int done, int target) {
+    return 'BİTEN HAFTA SONLARI $done/$target';
+  }
+
+  @override
+  String get themeFromWeekend => 'HAFTA SONU İŞİ';
+
+  @override
+  String themeWeekendHow(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Bu temayı kazanmak için $n hafta sonu işi bitir.',
+      one: 'Bu temayı kazanmak için 1 hafta sonu işi bitir.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get themeNameGraphite => 'Grafit Kalem';
+
+  @override
+  String get themeNameBrass => 'Pirinç Atölyesi';
+
+  @override
+  String get proHeadline => 'Tüm günlük sayfalar, istediğin gün.';
+
+  @override
+  String get proPerkArchive => 'Geçmişteki tüm günlük sayfalar';
+
+  @override
+  String get proPerkSaver => 'Her ay bir ücretsiz seri kurtarıcı';
+
+  @override
+  String get proPerkThemes => 'Hafta sonu temaları dahil tüm temalar';
+
+  @override
+  String get proPerkAds => 'Reklamsız';
+
+  @override
+  String get proPerkHelp => 'Sınırsız ipucu ve ücretsiz kurtarma';
+
+  @override
+  String proPerkCoins(int coins) {
+    return 'Her ay $coins ¢';
+  }
+
+  @override
+  String proPerMonth(String price) {
+    return 'AYLIK $price';
+  }
+
+  @override
+  String get proBestValue => 'EN AVANTAJLI';
+
+  @override
+  String get proGet => 'PRO\'YA GEÇ';
+
+  @override
+  String proStartTrial(int days) {
+    return '$days GÜN ÜCRETSİZ BAŞLA';
+  }
+
+  @override
+  String proCancelAnytime(String store) {
+    return 'İptal edene kadar gösterilen fiyattan otomatik yenilenir. $store üzerinden istediğin zaman iptal et.';
+  }
 }

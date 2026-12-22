@@ -2023,4 +2023,145 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get sheetTitle160 => 'Peresmian Akbar';
+
+  @override
+  String get archiveTitle => 'Lembar lampau';
+
+  @override
+  String archiveNote(int days) {
+    return '$days hari terakhir gratis. Pro membuka semua lembar sejak Januari 2026. Lembar lampau tidak pernah mengubah runtunanmu.';
+  }
+
+  @override
+  String get archiveNotePro =>
+      'Semua lembar harian sejak Januari 2026. Lembar lampau tidak pernah mengubah runtunanmu.';
+
+  @override
+  String archiveDone(int done, int total) {
+    return '$done/$total SELESAI';
+  }
+
+  @override
+  String get archiveLocked => 'Perlu Pro';
+
+  @override
+  String get previousMonth => 'Bulan sebelumnya';
+
+  @override
+  String get nextMonth => 'Bulan berikutnya';
+
+  @override
+  String get seePro => 'LIHAT PRO';
+
+  @override
+  String streakSaverTitle(int days) {
+    return 'Pertahankan runtunan $days hari?';
+  }
+
+  @override
+  String get streakSaverBody =>
+      'Kemarin terlewat. Penyelamat runtunan menutup satu hari itu: runtunanmu berlanjut, tetapi harinya tidak dihitung.';
+
+  @override
+  String streakSaverBuy(int coins) {
+    return 'SELAMATKAN · $coins ¢';
+  }
+
+  @override
+  String get streakSaverFree => 'SELAMATKAN · GRATIS DENGAN PRO';
+
+  @override
+  String get streakSavedToast => 'Runtunan terselamatkan.';
+
+  @override
+  String get weekendTitle => 'Proyek akhir pekan';
+
+  @override
+  String get weekendCaption => 'JUMAT SAMPAI MINGGU';
+
+  @override
+  String weekendBody(int coins) {
+    return 'Lima lembar lebih besar, sama untuk semua orang. Selesaikan kelimanya sebelum Minggu malam berakhir untuk bonus $coins ¢.';
+  }
+
+  @override
+  String weekendStart(int n, int total) {
+    return 'Mulai lembar $n dari $total';
+  }
+
+  @override
+  String get weekendDone =>
+      'Kelimanya selesai. Proyek berikutnya dibuka hari Jumat.';
+
+  @override
+  String get weekendClosed =>
+      'Proyek akhir pekan berikutnya dibuka hari Jumat.';
+
+  @override
+  String weekendThemeGoal(int done, int target) {
+    return 'AKHIR PEKAN SELESAI $done/$target';
+  }
+
+  @override
+  String get themeFromWeekend => 'PROYEK AKHIR PEKAN';
+
+  @override
+  String themeWeekendHow(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Selesaikan $n proyek akhir pekan untuk mendapatkan tema ini.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get themeNameGraphite => 'Pensil Grafit';
+
+  @override
+  String get themeNameBrass => 'Bengkel Kuningan';
+
+  @override
+  String get proHeadline => 'Semua lembar harian, kapan pun kamu mau.';
+
+  @override
+  String get proPerkArchive => 'Semua lembar harian lampau';
+
+  @override
+  String get proPerkSaver => 'Satu penyelamat runtunan gratis tiap bulan';
+
+  @override
+  String get proPerkThemes => 'Semua tema, termasuk tema akhir pekan';
+
+  @override
+  String get proPerkAds => 'Tanpa iklan';
+
+  @override
+  String get proPerkHelp => 'Petunjuk tanpa batas dan penyelamatan gratis';
+
+  @override
+  String proPerkCoins(int coins) {
+    return '$coins ¢ tiap bulan';
+  }
+
+  @override
+  String proPerMonth(String price) {
+    return '$price PER BULAN';
+  }
+
+  @override
+  String get proBestValue => 'PALING HEMAT';
+
+  @override
+  String get proGet => 'DAPATKAN PRO';
+
+  @override
+  String proStartTrial(int days) {
+    return 'MULAI $days HARI GRATIS';
+  }
+
+  @override
+  String proCancelAnytime(String store) {
+    return 'Diperpanjang otomatis dengan harga yang tertera sampai kamu membatalkan. Batalkan kapan saja di $store.';
+  }
 }

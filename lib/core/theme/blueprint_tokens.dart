@@ -213,4 +213,14 @@ abstract final class BpThemePalette {
   static const pastelPlates = [Color(0xFFCABDF2), Color(0xFFBCD8F0), Color(0xFFF2C6D6), Color(0xFFA9DFC9)];
   static const pastelScrew = Color(0xFFFFFFFF);
   static const pastelLine = Color(0xFF3D3550);
+
+  static const graphiteBg = Color(0xFFEFEFEC);
+  static const graphitePlates = [Color(0xFF5B6066), Color(0xFF6E747B), Color(0xFF858B92), Color(0xFF9EA4AA)];
+  static const graphiteScrew = Color(0xFFF7F7F4);
+  static const graphiteLine = Color(0xFF26292D);
+
+  static const brassBg = Color(0xFF16302B);
+  static const brassPlates = [Color(0xFF8A6A2C), Color(0xFFA17D38), Color(0xFFB99247), Color(0xFFD0AA5C)];
+  static const brassScrew = Color(0xFFF1E6CB);
+  static const brassLine = Color(0xFF2B2413);
 }

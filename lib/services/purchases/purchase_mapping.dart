@@ -1,4 +1,5 @@
 import 'package:flutter_inapp_purchase/flutter_inapp_purchase.dart';
+import 'package:intl/intl.dart';
 
 import '../../core/network/api_result.dart';
 import '../cosmetics.dart';
@@ -220,6 +221,27 @@ String displayPriceFor(ProductCommon product) {
     _ => null,
   };
   return recurringPriceFromOffers(offers) ?? product.displayPrice;
+}
+
+/// A yearly plan's price per month, from the store's raw amount; null when the
+/// store did not give one.
+String? monthlyPriceFor(ProductCommon product) {
+  double? yearly;
+  var currency = product.currency;
+  if (product is ProductSubscriptionAndroid) {
+    for (final offer in _basePlanFirst(product.subscriptionOffers)) {
+      for (final phase in offer.pricingPhasesAndroid?.pricingPhaseList ?? const <PricingPhaseAndroid>[]) {
+        if (_micros(phase) <= 0) continue;
+        yearly = _micros(phase) / 1e6;
+        currency = phase.priceCurrencyCode;
+      }
+      if (yearly != null) break;
+    }
+  } else {
+    yearly = product.price;
+  }
+  if (yearly == null || yearly <= 0 || currency.isEmpty) return null;
+  return NumberFormat.simpleCurrency(name: currency).format(yearly / 12);
 }
 
 /// Play's recurrenceMode for the perpetual base price.

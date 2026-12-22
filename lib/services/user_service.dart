@@ -32,6 +32,7 @@ class UserService implements AuthPort {
     required SyncEngine sync,
     FirebaseAuth? auth,
     GoogleSignIn? google,
+    this._robot = false,
   }) : _api = api,
        _db = db,
        _sync = sync,
@@ -43,6 +44,9 @@ class UserService implements AuthPort {
   final SyncEngine _sync;
   final FirebaseAuth? _authOverride;
   final GoogleSignIn? _googleOverride;
+
+  /// A test robot (see TestLabDetector): never gets a silent guest account.
+  final bool _robot;
 
   FirebaseAuth get _auth => _authOverride ?? FirebaseAuth.instance;
   GoogleSignIn get _google => _googleOverride ?? GoogleSignIn.instance;
@@ -239,7 +243,7 @@ class UserService implements AuthPort {
   /// Gives a guest a Firebase anonymous identity so pushes and sync reach
   /// them (called when notifications are allowed). No-op when one exists.
   Future<bool> ensureBackendIdentityForPush() async {
-    if (!_firebaseAvailable) return false;
+    if (!_firebaseAvailable || _robot) return false;
     if (_safeCurrentUser != null) return ensureBackendSession();
     try {
       await _auth.signInAnonymously();

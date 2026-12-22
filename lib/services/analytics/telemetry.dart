@@ -80,6 +80,9 @@ class TelemetryRecorder implements AnalyticsClient {
   @override
   void track(String event, Map<String, Object?> params) {
     if (!enabled) return;
+    // Past dailies and weekend sheets are neither campaign levels nor today's
+    // daily: counting them would skew both. GA4 still gets them.
+    if (params['special'] != null) return;
     final levelId = (params['level_id'] as num?)?.toInt();
     // Daily sheets use date keys (yyyyMMdd) as level ids.
     final daily = params['daily'] == true || (levelId != null && levelId > 19000000);
