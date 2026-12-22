@@ -228,6 +228,22 @@ void main() {
       expect(mark().evaluate().length, marked - 1);
     });
 
+    testWidgets('marks the Themes button when the price arrives after Home is drawn', (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      Finder mark() => find.descendant(of: find.byType(ThemesButton), matching: find.byType(ColoredBox));
+      final price = ValueNotifier<String?>(null);
+      addTearDown(price.dispose);
+      await pump(
+        tester,
+        HomeScreen(today: saturday),
+        env: () async => (await ScreenEnv.create())..purchases = FakePurchases(lateStarterPrice: price),
+      );
+      final before = mark().evaluate().length;
+      price.value = r'$1.99';
+      await tester.pump();
+      expect(mark().evaluate().length, before + 1);
+    });
+
     testWidgets('is hidden without a store price, for Pro, for new players and for owners', (tester) async {
       await pump(tester, const ThemesScreen());
       expect(find.byType(StarterPackCard), findsNothing);

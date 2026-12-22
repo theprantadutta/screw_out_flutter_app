@@ -131,18 +131,24 @@ class _ThemesButtonState extends State<ThemesButton> {
   Widget build(BuildContext context) {
     final progress = context.watch<ProgressCubit>().state;
     final isPro = context.watch<PremiumCubit>().state.isPro;
-    final mark = !_seen && StarterPack.offer(progress, context.read<PurchasesPort>(), isPro: isPro) != null;
+    final store = context.read<PurchasesPort>();
     return BpOutlineButton(
       onPressed: _open,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Flexible(child: Text(AppLocalizations.of(context).themes, style: BpType.monoSmallButton)),
-          if (mark) ...[
-            const SizedBox(width: 7),
-            const ColoredBox(color: BpColor.action, child: SizedBox.square(dimension: 8)),
-          ],
-        ],
+      child: ListenableBuilder(
+        listenable: store.pricesChanged,
+        builder: (context, _) {
+          final mark = !_seen && StarterPack.offer(progress, store, isPro: isPro) != null;
+          return Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(child: Text(AppLocalizations.of(context).themes, style: BpType.monoSmallButton)),
+              if (mark) ...[
+                const SizedBox(width: 7),
+                const ColoredBox(color: BpColor.action, child: SizedBox.square(dimension: 8)),
+              ],
+            ],
+          );
+        },
       ),
     );
   }

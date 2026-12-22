@@ -217,6 +217,9 @@ class _GameplayRouteState extends State<GameplayRoute> {
     final callbacks = GameplayCallbacks(
       nextLabel: widget.daily ? l.backHome : special != null ? l.back : (next != null ? l.nextSheet(next.code) : l.sheets),
       onExit: () => special != null ? bpBack(context) : context.go(widget.daily ? AppRoutes.home : AppRoutes.chapterPath(level.chapter)),
+      // Special sheets leave back to where they came from, so their second
+      // button needs its own way to the chapters.
+      onSecondary: special == null ? null : () => context.go(AppRoutes.campaign),
       onReplay: () {
         afterResult();
         unawaited(_start(level.id, resume: false));

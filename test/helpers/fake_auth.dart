@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:screw_out/presentation/bloc/auth/auth_cubit.dart';
 import 'package:screw_out/services/ports.dart';
 import 'package:screw_out/services/sync/sync_report.dart';
@@ -74,6 +75,8 @@ final class RecordingPurchases implements PurchasesPort {
   final bought = <String>[];
   int restores = 0;
 
+  @override
+  Listenable get pricesChanged => Listenable.merge(const []);
   @override
   String? priceOf(String productId) => r'$0.99';
   @override

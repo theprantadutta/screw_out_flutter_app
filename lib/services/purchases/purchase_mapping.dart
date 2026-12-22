@@ -242,7 +242,13 @@ String? monthlyPriceFor(ProductCommon product) {
     yearly = product.price;
   }
   if (yearly == null || yearly <= 0 || currency.isEmpty) return null;
-  return NumberFormat.simpleCurrency(name: currency).format(yearly / 12);
+  // Written like the store's own price: "BDT 241.67" beside "BDT 2,900.00".
+  final code = displayPriceFor(product).contains(currency);
+  return NumberFormat.currency(
+    name: currency,
+    symbol: code ? '$currency ' : NumberFormat.simpleCurrency(name: currency).currencySymbol,
+    decimalDigits: NumberFormat.simpleCurrency(name: currency).decimalDigits,
+  ).format(yearly / 12);
 }
 
 /// Play's recurrenceMode for the perpetual base price.

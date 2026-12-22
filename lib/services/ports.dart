@@ -38,6 +38,10 @@ abstract interface class AnalyticsPort {
 
 /// Store purchases (flutter_inapp_purchase) verified by the API.
 abstract interface class PurchasesPort {
+  /// Fires when the store's prices have loaded. They arrive after Home is
+  /// first drawn.
+  Listenable get pricesChanged;
+
   /// Localised price string ("$2.99") or null before products load.
   String? priceOf(String productId);
 
@@ -143,6 +147,8 @@ final class NoAnalytics implements AnalyticsPort {
 
 final class NoPurchases implements PurchasesPort {
   const NoPurchases();
+  @override
+  Listenable get pricesChanged => Listenable.merge(const []);
   @override
   String? priceOf(String productId) => null;
   @override

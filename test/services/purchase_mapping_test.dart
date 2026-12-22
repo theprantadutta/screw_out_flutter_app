@@ -122,6 +122,35 @@ void main() {
       expect(pickSubscriptionOffer([]), isNull);
     });
 
+    test('the monthly equivalent is written like the store price', () {
+      ProductSubscriptionAndroid yearly(String formatted, String currency, String micros) => ProductSubscriptionAndroid(
+        currency: currency,
+        description: '',
+        displayPrice: formatted,
+        id: 'com.pranta.screwout.pro_yearly',
+        nameAndroid: 'Pro',
+        title: 'Pro',
+        subscriptionOffers: [
+          offer(
+            id: 'yearly',
+            phases: [
+              PricingPhaseAndroid(
+                billingCycleCount: 0,
+                billingPeriod: 'P1Y',
+                formattedPrice: formatted,
+                priceAmountMicros: micros,
+                priceCurrencyCode: currency,
+                recurrenceMode: 1,
+              ),
+            ],
+          ),
+        ],
+      );
+      expect(monthlyPriceFor(yearly('BDT 2,900.00', 'BDT', '2900000000')), 'BDT 241.67');
+      expect(monthlyPriceFor(yearly(r'$19.99', 'USD', '19990000')), r'$1.67');
+      expect(monthlyPriceFor(yearly('¥3,000', 'JPY', '3000000000')), '¥250');
+    });
+
     test('a free base plan (infinite recurrence) is not a trial', () {
       final freeForever = offer(id: 'free', phases: [phase(micros: '0', recurrence: 1)]);
       expect(trialDaysFromOffer(freeForever), isNull);

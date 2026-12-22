@@ -67,6 +67,7 @@ class PurchaseService implements PurchasesPort {
   bool _initialized = false;
   bool _reconciling = false;
   final Map<String, ProductCommon> _products = {};
+  final ValueNotifier<int> _pricesChanged = ValueNotifier(0);
 
   /// iOS subscription groups whose introductory offer this player can use.
   final Set<String> _introEligibleGroups = {};
@@ -114,6 +115,7 @@ class PurchaseService implements PurchasesPort {
         ..clear()
         ..addEntries([...oneTime, ...subs].map((p) => MapEntry(ProductIds.stripPrefix(p.id), p)));
       await _loadIntroEligibility(subs);
+      _pricesChanged.value++;
     } on Object catch (e) {
       AppLog.warn('Loading products failed: $e');
     }
@@ -138,6 +140,9 @@ class PurchaseService implements PurchasesPort {
   }
 
   // -------------------------------------------------------------- port
+
+  @override
+  Listenable get pricesChanged => _pricesChanged;
 
   @override
   String? priceOf(String productId) {
