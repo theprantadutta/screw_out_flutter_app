@@ -109,13 +109,37 @@ machine did not record them.
 Archive clears, saved days and weekend sheets sync as `unlocked_items`
 (`daily_archive`, `streak_saver`, `weekend_sheet`), so they needed no new tables.
 
+## 11. After the 1.6.0 release
+
+Sent to Google for review on 2026-12-22 (16 / 1.6.0, new listing graphics, and
+listing text in 15 languages). It goes live by itself once approved.
+
+- [x] API and dashboard deployed, database migrated (2026-12-22).
+- [x] New GA4 fields registered (`docs/ANALYTICS_EVENTS.md`).
+- [ ] Once 1.6.0 is live: Dashboard > App releases > Android, set "latest
+      version" to 1.6.0. Leave the minimum version alone: it blocks players
+      from opening the game.
+- [ ] Play a weekend job on a real phone (opens Friday). Not yet played on a
+      device, only in tests.
+- [ ] Buy the Starter Pack once with a Play licence tester: 1,500 coins and
+      Warm Copper must arrive, and the offer must disappear.
+- [ ] After the first full week, check the league: groups close, results show
+      and the prize coins arrive.
+- [ ] Play a few sheets of chapters 6 to 8 on a phone and a tablet.
+- [ ] Have native speakers read the new texts (translations were not checked
+      by one).
+- [ ] iOS: `docs/MACOS_NOTES.md`, "Start here", including the App Store
+      Starter Pack.
+- [ ] A week or two after release: compare `install_source` = `play` players
+      before and after in GA4 (day-1 return, daily sheet, league, Pro screen
+      views).
+
 ## Later
 
 - Sheet timer: an idle app left open on a sheet keeps counting (a tablet on
   the charger showed 137 minutes on the tutorial). Consider pausing after
   ~2 minutes without a tap, or starting the clock at the first move.
 - Accessibility pass (screen-reader labels on screws and plates, contrast).
-- Crash reporting (Firebase Crashlytics) now that both stores are live.
 - Update the six plugins behind the "Kotlin Gradle Plugin" build warning
   when they publish Built-in Kotlin support.
 - Android monetization once Play billing is live (products already exist).

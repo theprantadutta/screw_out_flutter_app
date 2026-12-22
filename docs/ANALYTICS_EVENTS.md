@@ -210,56 +210,64 @@ events. One definition covers a param name across every event that uses it
 
 Event-scoped custom dimensions (dimension name: param):
 
-- [ ] `abandon_reason`: `reason`
-- [ ] `ad_outcome`: `outcome`
-- [ ] `ad_format`: `format`
-- [ ] `ad_top_error_code`: `top_error_code`
-- [ ] `funnel_stage`: `stage` (also covers `play_update` and `ios_update`)
-- [ ] `permission_placement`: `placement`
-- [ ] `push_type`: `push_type`
-- [ ] `push_cold_start`: `cold_start`
-- [ ] `first_input_result`: `result` (also covers `play_update`)
-- [ ] `sheet_number`: `sheet_number`
-- [ ] `onboarding_sheet`: `onboarding`
-- [ ] `is_daily`: `is_daily`
-- [ ] `level_id`: `level_id`
-- [ ] `chapter`: `chapter`
-- [ ] `resumed`: `resumed`
-- [ ] `used_rescue`: `used_rescue`
-- [ ] `mastered`: `mastered`
-- [ ] `theme_id`: `theme_id`
-- [ ] `rescue_via`: `via`
-- [ ] `product_id`: `product_id`
-- [ ] `product_type`: `product_type`
+- [x] `abandon_reason`: `reason`
+- [x] `ad_outcome`: `outcome`
+- [x] `ad_format`: `format`
+- [x] `ad_top_error_code`: `top_error_code`
+- [x] `funnel_stage`: `stage` (also covers `play_update` and `ios_update`)
+- [x] `permission_placement`: `placement`
+- [x] `push_type`: `push_type`
+- [x] `push_cold_start`: `cold_start`
+- [x] `first_input_result`: `result` (also covers `play_update`)
+- [x] `sheet_number`: `sheet_number`
+- [x] `onboarding_sheet`: `onboarding`
+- [x] `is_daily`: `is_daily`
+- [x] `level_id`: `level_id`
+- [x] `chapter`: `chapter`
+- [x] `resumed`: `resumed`
+- [x] `used_rescue`: `used_rescue`
+- [x] `mastered`: `mastered`
+- [x] `theme_id`: `theme_id`
+- [x] `rescue_via`: `via`
+- [x] `product_id`: `product_id`
+- [x] `product_type`: `product_type`
+- [x] `special_sheet`: `special` (2026-12-22)
+- [x] `pro_screen_source`: `source` (2026-12-22; Firebase's own install events
+  also send `source`, so filter reports to the `pro_viewed` event)
+- [x] `league_tier`: `tier` (2026-12-22)
+- [x] `league_status`: `status` (2026-12-22)
 
 Event-scoped custom metrics (metric name: param, unit):
 
-- [ ] `level_moves`: `moves` (standard)
-- [ ] `level_duration_seconds`: `duration_seconds` (seconds)
-- [ ] `level_time_ms`: `time_ms` (milliseconds)
-- [ ] `level_hints_used`: `hints_used` (standard)
-- [ ] `level_undos`: `undos` (standard)
-- [ ] `level_restarts`: `restarts` (standard)
-- [ ] `first_input_seconds`: `seconds_since_start` (seconds)
-- [ ] `ad_load_requests`: `requests` (standard)
-- [ ] `ad_load_filled`: `filled` (standard)
-- [ ] `ad_load_failed`: `failed` (standard)
-- [ ] `push_age_minutes`: `age_minutes` (standard; GA4 has no minutes unit)
-- [ ] `theme_coin_price`: `price` (standard)
-- [ ] `previous_streak`: `previous_streak` (standard)
+- [x] `level_moves`: `moves` (standard)
+- [x] `level_duration_seconds`: `duration_seconds` (seconds)
+- [x] `level_time_ms`: `time_ms` (milliseconds)
+- [x] `level_hints_used`: `hints_used` (standard)
+- [x] `level_undos`: `undos` (standard)
+- [x] `level_restarts`: `restarts` (standard)
+- [x] `first_input_seconds`: `seconds_since_start` (seconds)
+- [x] `ad_load_requests`: `requests` (standard)
+- [x] `ad_load_filled`: `filled` (standard)
+- [x] `ad_load_failed`: `failed` (standard)
+- [x] `push_age_minutes`: `age_minutes` (minutes)
+- [x] `theme_coin_price`: `price` (standard)
+- [x] `previous_streak`: `previous_streak` (standard)
 
 User-scoped custom dimensions:
 
-- [ ] `install_week`
-- [ ] `onboarding_done`
-- [ ] `notif_permission`
-- [ ] `install_source`
+- [x] `install_week`
+- [x] `onboarding_done`
+- [x] `notif_permission`
+- [x] `install_source` (2026-12-22)
 
 The update events (`play_update`, `ios_update`) need no new definitions:
 their `stage` and `result` params are covered by `funnel_stage` and
 `first_input_result` above.
 
-That is 21 event-scoped dimensions, 13 metrics and 4 user-scoped
+All of these are registered (checked in GA4 on 2026-12-22; the ones without a
+date were added 2026-12-11). Tick new ones here as they are added.
+
+That is 25 event-scoped dimensions, 13 metrics and 4 user-scoped
 dimensions, inside a standard property's limits (50 / 50 / 25).
 
 ## Archive, streak saver, weekend job, Pro screen (2026-12-22)
@@ -274,7 +282,8 @@ dimensions, inside a standard property's limits (50 / 50 / 25).
 
 Level events carry `special` (`archive` or `weekend`) on these sheets. They
 are left out of our own dashboard telemetry, whose ids mean campaign sheets.
-To register in GA4: event-scoped dimensions `special`, `via`, `source`.
+In GA4: `special_sheet`, `rescue_via` (covers `via` here too) and
+`pro_screen_source`.
 
 ## Useful reports
 
