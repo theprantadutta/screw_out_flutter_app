@@ -178,6 +178,33 @@ class RetentionEvents {
   void dailyEntry({required String stage, required String placement, required int streak}) =>
       _send('daily_entry', {'stage': stage, 'placement': placement, 'streak': streak});
 
+  // --------------------------------------------------------------- league
+
+  /// The league screen loaded. [status]: `active`, `notJoined`, `settling`,
+  /// `signedOut`, `offline` or `unsupported`; tier and place when known.
+  void leagueViewed({required String status, int? tier, int? rank, int? groupSize}) =>
+      _send('league_viewed', {'status': status, 'tier': ?tier, 'rank': ?rank, 'group_size': ?groupSize});
+
+  /// A finished week's result is on screen. [outcome]: `promoted`, `stayed`
+  /// or `relegated`; [tier] is the tier after it.
+  void leagueResultShown({
+    required String outcome,
+    required int tier,
+    required int rank,
+    required int groupSize,
+    required int prizeCoins,
+  }) => _send('league_result_shown', {
+    'outcome': outcome,
+    'tier': tier,
+    'rank': rank,
+    'group_size': groupSize,
+    'prize_coins': prizeCoins,
+  });
+
+  /// The result was collected; [prizeCoins] is what the server paid.
+  void leagueResultCollected({required String outcome, required int prizeCoins}) =>
+      _send('league_result_collected', {'outcome': outcome, 'prize_coins': prizeCoins});
+
   // --------------------------------------------------------------- updates
 
   /// Android update funnel (Play in-app updates plus the dashboard's

@@ -720,6 +720,125 @@ class AppLocalizationsId extends AppLocalizations {
   String get boardOffline => 'Papan peringkat tidak bisa dijangkau saat ini.';
 
   @override
+  String get leagueTitle => 'Liga';
+
+  @override
+  String get leagueCaption => 'LIGA MINGGUAN';
+
+  @override
+  String get leagueTierSketch => 'Sketsa';
+
+  @override
+  String get leagueTierDraft => 'Draf';
+
+  @override
+  String get leagueTierBlueprint => 'Cetak Biru';
+
+  @override
+  String get leagueTierPrototype => 'Prototipe';
+
+  @override
+  String get leagueTierMasterPlan => 'Rencana Induk';
+
+  @override
+  String leagueLeftDays(int days, int hours) {
+    return 'SISA $days HR $hours JAM';
+  }
+
+  @override
+  String leagueLeftHours(int hours, int minutes) {
+    return 'SISA $hours JAM $minutes MNT';
+  }
+
+  @override
+  String get leagueStripJoin => 'SELESAIKAN LEMBAR UNTUK IKUT';
+
+  @override
+  String get leagueStripSignIn => 'MASUK UNTUK IKUT';
+
+  @override
+  String get leagueStripResult => 'HASILMU SUDAH ADA';
+
+  @override
+  String get leagueStripSettling => 'MEMERIKSA MINGGU LALU';
+
+  @override
+  String get leagueZoneUp => 'NAIK';
+
+  @override
+  String get leagueZoneDown => 'TURUN';
+
+  @override
+  String get leagueHowTo =>
+      'Selesaikan lembar baru untuk naik. Saat minggu berakhir, peringkat atas grup naik satu tingkat dan mendapat koin.';
+
+  @override
+  String get leagueNotJoined =>
+      'Selesaikan lembar baru minggu ini untuk masuk ke sebuah grup.';
+
+  @override
+  String get leaguePlay => 'MAIN SATU LEMBAR';
+
+  @override
+  String get leagueSolo =>
+      'Baru kamu yang ada di sini. Pemain lain masuk saat mereka bermain. Kalau tidak ada, tingkatmu tetap dan tidak ada hadiah.';
+
+  @override
+  String get leagueSettling =>
+      'Minggu lalu sedang diperiksa. Kembali lagi beberapa menit lagi.';
+
+  @override
+  String get leagueGuest =>
+      'Masuk untuk ikut grup mingguan. Progresmu ikut terbawa.';
+
+  @override
+  String get leagueResultCaption => 'HASIL LIGA';
+
+  @override
+  String leagueResultUp(String tier) {
+    return 'Naik ke $tier';
+  }
+
+  @override
+  String leagueResultStay(String tier) {
+    return 'Tetap di $tier';
+  }
+
+  @override
+  String leagueResultDown(String tier) {
+    return 'Turun ke $tier';
+  }
+
+  @override
+  String leagueResultLine(int rank, int size, int sheets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sheets,
+      locale: localeName,
+      other: '$sheets lembar',
+    );
+    return 'Peringkat $rank dari $size · $_temp0';
+  }
+
+  @override
+  String get leagueResultSolo =>
+      'Tidak ada pemain lain di grupmu, jadi tingkatmu tetap.';
+
+  @override
+  String get leagueCollect => 'AMBIL';
+
+  @override
+  String get leagueContinue => 'LANJUT';
+
+  @override
+  String get leagueCollectFailed =>
+      'Belum bisa diambil sekarang. Periksa koneksimu lalu coba lagi.';
+
+  @override
+  String leagueCollected(int coins) {
+    return '+$coins koin';
+  }
+
+  @override
   String get tryAgainCaps => 'COBA LAGI';
 
   @override

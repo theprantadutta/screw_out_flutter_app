@@ -14,6 +14,7 @@ abstract final class AppRoutes {
   static const licenses = '/licenses';
   static const debug = '/debug';
   static const leaderboard = '/leaderboard';
+  static const league = '/league';
   static const record = '/record';
 
   static String chapterPath(int chapter) => '/chapter/$chapter';

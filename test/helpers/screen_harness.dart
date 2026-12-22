@@ -13,6 +13,7 @@ import 'package:screw_out/presentation/bloc/premium/premium_cubit.dart';
 import 'package:screw_out/presentation/bloc/progress/progress_cubit.dart';
 import 'package:screw_out/presentation/bloc/settings/settings_cubit.dart';
 import 'package:screw_out/services/leaderboard_service.dart';
+import 'package:screw_out/services/league_service.dart';
 import 'package:screw_out/services/level_repository.dart';
 import 'package:screw_out/services/ports.dart';
 import 'package:screw_out/services/progress_service.dart';
@@ -31,6 +32,8 @@ class ScreenEnv {
   late final DisplayCubit display = DisplayCubit(DriftDisplayPreferenceStore(db), backend: const NoRefreshRate());
   AdsPort ads = const NoAds();
   LeaderboardPort leaderboard = FakeLeaderboard();
+  LeaguePort league = FakeLeague(const LeagueFetch(LeagueAccess.unsupported));
+  AnalyticsPort analytics = const NoAnalytics();
   PurchasesPort purchases = const FakePurchases();
 
   /// Creates the env. Must run inside `tester.runAsync`.
@@ -95,10 +98,11 @@ class ScreenEnv {
       RepositoryProvider<LevelRepository>.value(value: repo),
       RepositoryProvider<ProgressService>.value(value: progress),
       RepositoryProvider<AdsPort>.value(value: ads),
-      RepositoryProvider<AnalyticsPort>.value(value: const NoAnalytics()),
+      RepositoryProvider<AnalyticsPort>.value(value: analytics),
       RepositoryProvider<PurchasesPort>.value(value: purchases),
       RepositoryProvider<SoundPort>.value(value: const SilentSound()),
       RepositoryProvider<LeaderboardPort>.value(value: leaderboard),
+      RepositoryProvider<LeaguePort>.value(value: league),
     ],
     child: MultiBlocProvider(
       providers: [
@@ -176,6 +180,73 @@ class NoRefreshRate implements RefreshRateBackend {
   @override
   Stream<DisplayInfo> get changes => const Stream.empty();
 }
+
+/// Scripted league: answers [fetched]; collecting answers [collects].
+class FakeLeague implements LeaguePort {
+  FakeLeague(this.fetched, {this.collects = 0});
+
+  LeagueFetch fetched;
+  int? collects;
+  int fetches = 0;
+  final collected = <String>[];
+
+  @override
+  Future<LeagueFetch> fetch() async {
+    fetches++;
+    return fetched;
+  }
+
+  @override
+  Future<int?> collect(LeagueResult result) async {
+    collected.add(result.weekStart);
+    return collects;
+  }
+}
+
+/// A group of [size] in the Blueprint tier with the player at [me], moving
+/// up and down by the server's rules.
+League sampleLeague({int size = 10, int me = 3, LeagueTier tier = LeagueTier.blueprint, LeagueResult? result}) {
+  final up = size < 2 || tier == LeagueTier.masterPlan ? 0 : (size ~/ 4).clamp(1, 5);
+  final down = size < 5 || tier == LeagueTier.sketch ? 0 : size ~/ 5;
+  const prizes = [200, 120, 80];
+  return League(
+    status: LeagueStatus.active,
+    tier: tier,
+    timeLeft: const Duration(days: 3, hours: 4),
+    result: result,
+    group: LeagueGroup(
+      promotedPlaces: up,
+      relegatedPlaces: down,
+      entries: [
+        for (var i = 0; i < size; i++)
+          LeagueEntry(
+            rank: i + 1,
+            username: FakeLeaderboard._names[i % FakeLeaderboard._names.length],
+            isMe: i + 1 == me,
+            sheets: 40 - i,
+            mastered: 20 - i ~/ 2,
+            tier: tier,
+            outcome: i < up
+                ? LeagueOutcome.promoted
+                : i >= size - down
+                ? LeagueOutcome.relegated
+                : LeagueOutcome.stayed,
+            prizeCoins: size > 5 && i < 3 ? prizes[i] : 0,
+          ),
+      ],
+    ),
+  );
+}
+
+const sampleLeagueResult = LeagueResult(
+  weekStart: '2026-10-05',
+  rank: 1,
+  groupSize: 7,
+  sheets: 12,
+  outcome: LeagueOutcome.promoted,
+  tierAfter: LeagueTier.blueprint,
+  prizeCoins: 150,
+);
 
 /// Deterministic boards for goldens; [offline] simulates no connection.
 class FakeLeaderboard implements LeaderboardPort {

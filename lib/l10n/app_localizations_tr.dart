@@ -719,6 +719,126 @@ class AppLocalizationsTr extends AppLocalizations {
   String get boardOffline => 'Liderlik tablosuna şu an ulaşılamıyor.';
 
   @override
+  String get leagueTitle => 'Lig';
+
+  @override
+  String get leagueCaption => 'HAFTALIK LİG';
+
+  @override
+  String get leagueTierSketch => 'Eskiz';
+
+  @override
+  String get leagueTierDraft => 'Taslak';
+
+  @override
+  String get leagueTierBlueprint => 'Teknik Çizim';
+
+  @override
+  String get leagueTierPrototype => 'Prototip';
+
+  @override
+  String get leagueTierMasterPlan => 'Ana Plan';
+
+  @override
+  String leagueLeftDays(int days, int hours) {
+    return '$days G $hours SA KALDI';
+  }
+
+  @override
+  String leagueLeftHours(int hours, int minutes) {
+    return '$hours SA $minutes DK KALDI';
+  }
+
+  @override
+  String get leagueStripJoin => 'KATILMAK İÇİN SAYFA BİTİR';
+
+  @override
+  String get leagueStripSignIn => 'KATILMAK İÇİN GİRİŞ YAP';
+
+  @override
+  String get leagueStripResult => 'SONUCUN HAZIR';
+
+  @override
+  String get leagueStripSettling => 'GEÇEN HAFTA KONTROL EDİLİYOR';
+
+  @override
+  String get leagueZoneUp => 'YÜKSELENLER';
+
+  @override
+  String get leagueZoneDown => 'DÜŞENLER';
+
+  @override
+  String get leagueHowTo =>
+      'Yükselmek için yeni sayfalar bitir. Hafta bitince grubun en iyileri bir kademe yükselir ve jeton kazanır.';
+
+  @override
+  String get leagueNotJoined =>
+      'Bir gruba katılmak için bu hafta yeni bir sayfa bitir.';
+
+  @override
+  String get leaguePlay => 'SAYFA OYNA';
+
+  @override
+  String get leagueSolo =>
+      'Şimdilik burada yalnızsın. Diğerleri oynadıkça katılır. Kimse gelmezse kademen korunur ve ödül verilmez.';
+
+  @override
+  String get leagueSettling =>
+      'Geçen hafta kontrol ediliyor. Birkaç dakika sonra tekrar bak.';
+
+  @override
+  String get leagueGuest =>
+      'Haftalık bir gruba katılmak için giriş yap. İlerlemen de seninle gelir.';
+
+  @override
+  String get leagueResultCaption => 'LİG SONUCU';
+
+  @override
+  String leagueResultUp(String tier) {
+    return 'Yükseldin: $tier';
+  }
+
+  @override
+  String leagueResultStay(String tier) {
+    return 'Yerini korudun: $tier';
+  }
+
+  @override
+  String leagueResultDown(String tier) {
+    return 'Düştün: $tier';
+  }
+
+  @override
+  String leagueResultLine(int rank, int size, int sheets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sheets,
+      locale: localeName,
+      other: '$sheets sayfa',
+      one: '1 sayfa',
+    );
+    return '$size oyuncuda $rank. sıra · $_temp0';
+  }
+
+  @override
+  String get leagueResultSolo =>
+      'Grubuna başka kimse katılmadı, bu yüzden kademen aynı kalıyor.';
+
+  @override
+  String get leagueCollect => 'TOPLA';
+
+  @override
+  String get leagueContinue => 'DEVAM';
+
+  @override
+  String get leagueCollectFailed =>
+      'Şu anda alınamadı. Bağlantını kontrol edip tekrar dene.';
+
+  @override
+  String leagueCollected(int coins) {
+    return '+$coins jeton';
+  }
+
+  @override
   String get tryAgainCaps => 'TEKRAR DENE';
 
   @override

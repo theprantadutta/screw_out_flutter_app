@@ -702,6 +702,120 @@ class AppLocalizationsJa extends AppLocalizations {
   String get boardOffline => '現在ランキングに接続できません。';
 
   @override
+  String get leagueTitle => 'リーグ';
+
+  @override
+  String get leagueCaption => '週間リーグ';
+
+  @override
+  String get leagueTierSketch => 'スケッチ';
+
+  @override
+  String get leagueTierDraft => '下書き';
+
+  @override
+  String get leagueTierBlueprint => '設計図';
+
+  @override
+  String get leagueTierPrototype => '試作品';
+
+  @override
+  String get leagueTierMasterPlan => 'マスタープラン';
+
+  @override
+  String leagueLeftDays(int days, int hours) {
+    return '残り$days日$hours時間';
+  }
+
+  @override
+  String leagueLeftHours(int hours, int minutes) {
+    return '残り$hours時間$minutes分';
+  }
+
+  @override
+  String get leagueStripJoin => 'シートをクリアして参加';
+
+  @override
+  String get leagueStripSignIn => 'ログインして参加';
+
+  @override
+  String get leagueStripResult => '結果が出ました';
+
+  @override
+  String get leagueStripSettling => '先週の結果を確認中';
+
+  @override
+  String get leagueZoneUp => '昇格';
+
+  @override
+  String get leagueZoneDown => '降格';
+
+  @override
+  String get leagueHowTo =>
+      '新しいシートをクリアして上を目指そう。週の終わりに、グループの上位は1段階昇格してコインを獲得します。';
+
+  @override
+  String get leagueNotJoined => '今週、新しいシートをクリアするとグループに参加できます。';
+
+  @override
+  String get leaguePlay => 'シートをプレイ';
+
+  @override
+  String get leagueSolo =>
+      'まだあなただけです。ほかの人はプレイすると参加します。誰も来なければランクはそのままで、賞品はありません。';
+
+  @override
+  String get leagueSettling => '先週の結果を確認しています。数分後にもう一度お試しください。';
+
+  @override
+  String get leagueGuest => 'ログインすると週間グループに参加できます。進行状況も引き継がれます。';
+
+  @override
+  String get leagueResultCaption => 'リーグの結果';
+
+  @override
+  String leagueResultUp(String tier) {
+    return '昇格：$tier';
+  }
+
+  @override
+  String leagueResultStay(String tier) {
+    return '維持：$tier';
+  }
+
+  @override
+  String leagueResultDown(String tier) {
+    return '降格：$tier';
+  }
+
+  @override
+  String leagueResultLine(int rank, int size, int sheets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sheets,
+      locale: localeName,
+      other: '$sheetsシート',
+    );
+    return '$size人中$rank位 · $_temp0';
+  }
+
+  @override
+  String get leagueResultSolo => 'ほかに参加者がいなかったため、ランクはそのままです。';
+
+  @override
+  String get leagueCollect => '受け取る';
+
+  @override
+  String get leagueContinue => '続ける';
+
+  @override
+  String get leagueCollectFailed => '今は受け取れませんでした。接続を確認して、もう一度お試しください。';
+
+  @override
+  String leagueCollected(int coins) {
+    return '+$coinsコイン';
+  }
+
+  @override
   String get tryAgainCaps => '再試行';
 
   @override

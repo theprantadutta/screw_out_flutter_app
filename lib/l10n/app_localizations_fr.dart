@@ -725,6 +725,126 @@ class AppLocalizationsFr extends AppLocalizations {
       'Impossible de joindre le classement pour le moment.';
 
   @override
+  String get leagueTitle => 'Ligue';
+
+  @override
+  String get leagueCaption => 'LIGUE DE LA SEMAINE';
+
+  @override
+  String get leagueTierSketch => 'Croquis';
+
+  @override
+  String get leagueTierDraft => 'Ébauche';
+
+  @override
+  String get leagueTierBlueprint => 'Plan';
+
+  @override
+  String get leagueTierPrototype => 'Prototype';
+
+  @override
+  String get leagueTierMasterPlan => 'Plan maître';
+
+  @override
+  String leagueLeftDays(int days, int hours) {
+    return '$days J $hours H RESTANTS';
+  }
+
+  @override
+  String leagueLeftHours(int hours, int minutes) {
+    return '$hours H $minutes MIN RESTANTES';
+  }
+
+  @override
+  String get leagueStripJoin => 'TERMINEZ UNE PLANCHE POUR ENTRER';
+
+  @override
+  String get leagueStripSignIn => 'CONNECTEZ-VOUS POUR ENTRER';
+
+  @override
+  String get leagueStripResult => 'VOTRE RÉSULTAT EST LÀ';
+
+  @override
+  String get leagueStripSettling => 'VÉRIFICATION DE LA SEMAINE PASSÉE';
+
+  @override
+  String get leagueZoneUp => 'MONTENT';
+
+  @override
+  String get leagueZoneDown => 'DESCENDENT';
+
+  @override
+  String get leagueHowTo =>
+      'Terminez de nouvelles planches pour grimper. À la fin de la semaine, les premiers du groupe montent d\'un niveau et gagnent des pièces.';
+
+  @override
+  String get leagueNotJoined =>
+      'Terminez une nouvelle planche cette semaine pour rejoindre un groupe.';
+
+  @override
+  String get leaguePlay => 'JOUER UNE PLANCHE';
+
+  @override
+  String get leagueSolo =>
+      'Vous êtes seul ici pour l\'instant. D\'autres arriveront en jouant. Sinon, vous gardez votre niveau et il n\'y a pas de prix.';
+
+  @override
+  String get leagueSettling =>
+      'La semaine passée est en cours de vérification. Revenez dans quelques minutes.';
+
+  @override
+  String get leagueGuest =>
+      'Connectez-vous pour rejoindre un groupe chaque semaine. Votre progression vous suit.';
+
+  @override
+  String get leagueResultCaption => 'RÉSULTAT DE LA LIGUE';
+
+  @override
+  String leagueResultUp(String tier) {
+    return 'Vous montez : $tier';
+  }
+
+  @override
+  String leagueResultStay(String tier) {
+    return 'Vous restez : $tier';
+  }
+
+  @override
+  String leagueResultDown(String tier) {
+    return 'Vous descendez : $tier';
+  }
+
+  @override
+  String leagueResultLine(int rank, int size, int sheets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sheets,
+      locale: localeName,
+      other: '$sheets planches',
+      one: '$sheets planche',
+    );
+    return 'Place $rank sur $size · $_temp0';
+  }
+
+  @override
+  String get leagueResultSolo =>
+      'Personne d\'autre n\'a rejoint votre groupe : votre niveau ne change pas.';
+
+  @override
+  String get leagueCollect => 'RÉCUPÉRER';
+
+  @override
+  String get leagueContinue => 'CONTINUER';
+
+  @override
+  String get leagueCollectFailed =>
+      'Impossible de récupérer pour le moment. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String leagueCollected(int coins) {
+    return '+$coins pièces';
+  }
+
+  @override
   String get tryAgainCaps => 'RÉESSAYER';
 
   @override

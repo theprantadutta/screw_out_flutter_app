@@ -144,6 +144,14 @@ known. GA's automatic `notification_open` has no type.
 
 A daily sheet completed is `level_completed` with `is_daily` = 1.
 
+## Weekly league
+
+| Event | When | Params |
+|---|---|---|
+| `league_viewed` | The league screen loaded, once per visit | `status` (`active` / `notJoined` / `settling` / `signedOut` / `offline` / `unsupported`), `tier` (1 to 5), `rank`, `group_size` (only when known) |
+| `league_result_shown` | A finished week's result sheet opens (again if it was closed without collecting) | `outcome` (`promoted` / `stayed` / `relegated`), `tier` (after the week), `rank`, `group_size`, `prize_coins` (0 = no prize) |
+| `league_result_collected` | The result was collected | `outcome`, `prize_coins` (what the server paid; 0 when another device collected first) |
+
 ## App updates
 
 The update prompts on Home (`lib/services/update/`, see `UpdatePrompts`).

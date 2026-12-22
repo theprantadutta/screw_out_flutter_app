@@ -12,6 +12,7 @@ import '../screens/gameplay/gameplay_route.dart';
 import '../screens/home/home_screen.dart';
 import '../screens/debug/debug_screen.dart';
 import '../screens/leaderboard/leaderboard_screen.dart';
+import '../screens/league/league_screen.dart';
 import '../services/leaderboard_service.dart';
 import '../screens/licenses/licenses_screen.dart';
 import '../screens/settings/settings_screen.dart';
@@ -111,6 +112,11 @@ GoRouter createAppRouter({
       name: 'leaderboard',
       pageBuilder: (context, state) =>
           _slide(state, LeaderboardScreen(initial: Board.fromName(state.uri.queryParameters['board']))),
+    ),
+    GoRoute(
+      path: AppRoutes.league,
+      name: 'league',
+      pageBuilder: (context, state) => _slide(state, const LeagueScreen()),
     ),
     GoRoute(
       path: AppRoutes.record,

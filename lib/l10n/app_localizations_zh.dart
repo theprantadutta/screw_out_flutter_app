@@ -700,6 +700,118 @@ class AppLocalizationsZh extends AppLocalizations {
   String get boardOffline => '目前無法連線到排行榜。';
 
   @override
+  String get leagueTitle => '聯賽';
+
+  @override
+  String get leagueCaption => '每週聯賽';
+
+  @override
+  String get leagueTierSketch => '草圖';
+
+  @override
+  String get leagueTierDraft => '初稿';
+
+  @override
+  String get leagueTierBlueprint => '藍圖';
+
+  @override
+  String get leagueTierPrototype => '原型';
+
+  @override
+  String get leagueTierMasterPlan => '總圖';
+
+  @override
+  String leagueLeftDays(int days, int hours) {
+    return '剩 $days 天 $hours 小時';
+  }
+
+  @override
+  String leagueLeftHours(int hours, int minutes) {
+    return '剩 $hours 小時 $minutes 分';
+  }
+
+  @override
+  String get leagueStripJoin => '完成一張圖紙即可加入';
+
+  @override
+  String get leagueStripSignIn => '登入即可加入';
+
+  @override
+  String get leagueStripResult => '你的結果出爐了';
+
+  @override
+  String get leagueStripSettling => '正在核對上週結果';
+
+  @override
+  String get leagueZoneUp => '晉級';
+
+  @override
+  String get leagueZoneDown => '降級';
+
+  @override
+  String get leagueHowTo => '完成新圖紙來往上爬。一週結束時，小組前幾名會晉升一級並獲得金幣。';
+
+  @override
+  String get leagueNotJoined => '本週完成一張新圖紙，即可加入小組。';
+
+  @override
+  String get leaguePlay => '玩一張圖紙';
+
+  @override
+  String get leagueSolo => '目前這裡只有你。其他人開始玩就會加入。如果沒有人來，你的等級不變，也沒有獎勵。';
+
+  @override
+  String get leagueSettling => '正在核對上週結果，請過幾分鐘再回來。';
+
+  @override
+  String get leagueGuest => '登入即可加入每週小組，進度也會跟著你。';
+
+  @override
+  String get leagueResultCaption => '聯賽結果';
+
+  @override
+  String leagueResultUp(String tier) {
+    return '晉級：$tier';
+  }
+
+  @override
+  String leagueResultStay(String tier) {
+    return '維持：$tier';
+  }
+
+  @override
+  String leagueResultDown(String tier) {
+    return '降級：$tier';
+  }
+
+  @override
+  String leagueResultLine(int rank, int size, int sheets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sheets,
+      locale: localeName,
+      other: '$sheets 張圖紙',
+    );
+    return '$size 人中第 $rank 名 · $_temp0';
+  }
+
+  @override
+  String get leagueResultSolo => '沒有其他人加入你的小組，所以等級不變。';
+
+  @override
+  String get leagueCollect => '領取';
+
+  @override
+  String get leagueContinue => '繼續';
+
+  @override
+  String get leagueCollectFailed => '目前無法領取。請檢查網路連線後再試一次。';
+
+  @override
+  String leagueCollected(int coins) {
+    return '+$coins 金幣';
+  }
+
+  @override
   String get tryAgainCaps => '再試一次';
 
   @override

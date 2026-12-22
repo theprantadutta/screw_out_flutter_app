@@ -717,6 +717,125 @@ class AppLocalizationsHi extends AppLocalizations {
   String get boardOffline => 'अभी लीडरबोर्ड तक नहीं पहुंच पा रहे।';
 
   @override
+  String get leagueTitle => 'लीग';
+
+  @override
+  String get leagueCaption => 'साप्ताहिक लीग';
+
+  @override
+  String get leagueTierSketch => 'स्केच';
+
+  @override
+  String get leagueTierDraft => 'ड्राफ़्ट';
+
+  @override
+  String get leagueTierBlueprint => 'ब्लूप्रिंट';
+
+  @override
+  String get leagueTierPrototype => 'प्रोटोटाइप';
+
+  @override
+  String get leagueTierMasterPlan => 'मास्टर प्लान';
+
+  @override
+  String leagueLeftDays(int days, int hours) {
+    return '$days दिन $hours घंटे बाकी';
+  }
+
+  @override
+  String leagueLeftHours(int hours, int minutes) {
+    return '$hours घंटे $minutes मिनट बाकी';
+  }
+
+  @override
+  String get leagueStripJoin => 'जुड़ने के लिए एक शीट पूरी करें';
+
+  @override
+  String get leagueStripSignIn => 'जुड़ने के लिए साइन इन करें';
+
+  @override
+  String get leagueStripResult => 'आपका नतीजा आ गया';
+
+  @override
+  String get leagueStripSettling => 'पिछला हफ़्ता जांचा जा रहा है';
+
+  @override
+  String get leagueZoneUp => 'ऊपर जाएंगे';
+
+  @override
+  String get leagueZoneDown => 'नीचे जाएंगे';
+
+  @override
+  String get leagueHowTo =>
+      'ऊपर चढ़ने के लिए नई शीट पूरी करें। हफ़्ता खत्म होने पर ग्रुप के सबसे आगे वाले एक स्तर ऊपर जाते हैं और सिक्के जीतते हैं।';
+
+  @override
+  String get leagueNotJoined =>
+      'ग्रुप में शामिल होने के लिए इस हफ़्ते एक नई शीट पूरी करें।';
+
+  @override
+  String get leaguePlay => 'शीट खेलें';
+
+  @override
+  String get leagueSolo =>
+      'अभी यहां सिर्फ़ आप हैं। बाकी लोग खेलते ही जुड़ेंगे। कोई नहीं आया तो आपका स्तर वही रहेगा और कोई इनाम नहीं मिलेगा।';
+
+  @override
+  String get leagueSettling =>
+      'पिछले हफ़्ते की जांच चल रही है। कुछ मिनट बाद देखें।';
+
+  @override
+  String get leagueGuest =>
+      'साप्ताहिक ग्रुप में शामिल होने के लिए साइन इन करें। आपकी प्रगति साथ रहेगी।';
+
+  @override
+  String get leagueResultCaption => 'लीग का नतीजा';
+
+  @override
+  String leagueResultUp(String tier) {
+    return 'ऊपर पहुंचे: $tier';
+  }
+
+  @override
+  String leagueResultStay(String tier) {
+    return 'अब भी: $tier';
+  }
+
+  @override
+  String leagueResultDown(String tier) {
+    return 'नीचे आए: $tier';
+  }
+
+  @override
+  String leagueResultLine(int rank, int size, int sheets) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sheets,
+      locale: localeName,
+      other: '$sheets शीट',
+    );
+    return '$size में से स्थान $rank · $_temp0';
+  }
+
+  @override
+  String get leagueResultSolo =>
+      'आपके ग्रुप में कोई और नहीं आया, इसलिए आपका स्तर वही रहेगा।';
+
+  @override
+  String get leagueCollect => 'लें';
+
+  @override
+  String get leagueContinue => 'आगे बढ़ें';
+
+  @override
+  String get leagueCollectFailed =>
+      'अभी नहीं मिल सका। कनेक्शन जांचकर फिर कोशिश करें।';
+
+  @override
+  String leagueCollected(int coins) {
+    return '+$coins सिक्के';
+  }
+
+  @override
   String get tryAgainCaps => 'फिर कोशिश';
 
   @override

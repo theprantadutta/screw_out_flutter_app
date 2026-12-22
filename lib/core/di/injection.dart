@@ -10,6 +10,7 @@ import '../../presentation/bloc/settings/settings_cubit.dart';
 import '../../router/app_router.dart';
 import '../../services/audio/audio_service.dart';
 import '../../services/leaderboard_service.dart';
+import '../../services/league_service.dart';
 import '../../services/ads/ad_service.dart';
 import '../../services/analytics/analytics.dart';
 import '../../services/analytics/player_journey.dart';
@@ -73,7 +74,10 @@ void configureDependencies({
       () => SyncEngine(getIt<AppDatabase>(), getIt<ApiService>(), getIt<ConnectivityService>()),
     )
     ..registerLazySingleton<LevelPackService>(() => LevelPackService(getIt<ApiService>(), getIt<LevelRepository>()))
-    ..registerLazySingleton<LeaderboardPort>(() => LeaderboardService(getIt<ApiService>()));
+    ..registerLazySingleton<LeaderboardPort>(() => LeaderboardService(getIt<ApiService>()))
+    ..registerLazySingleton<LeaguePort>(
+      () => LeagueService(getIt<ApiService>(), getIt<AppDatabase>(), pushFirst: getIt<SyncEngine>().syncNow),
+    );
 
   // Analytics: Firebase in release, console in debug, plus backend telemetry.
   getIt
