@@ -178,6 +178,11 @@ URL first (Dashboard > App releases > iOS).
       `flutter test --update-goldens test/golden/leaderboard_golden_test.dart`
       on the Mac so the reference images are Mac renders again.
 
+- [ ] `02-home` and `04-campaign` goldens were re-recorded on Windows for
+      the daily entry and chapters 6 to 8. Re-record on the Mac:
+      `flutter test --update-goldens test/golden/screens_golden_test.dart`.
+      Also look at Home, the result card and a chapter 8 sheet on iPhone and iPad.
+
 ### 5 to 7. Streak rewards, weekly board, workshop record
 - [ ] Check the new UI on iPhone and iPad (fits, nothing clipped).
 
