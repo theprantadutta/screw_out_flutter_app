@@ -2180,4 +2180,36 @@ class AppLocalizationsPt extends AppLocalizations {
   String starterBody(int coins, String theme) {
     return '$coins ¢ e o tema $theme. Só uma vez.';
   }
+
+  @override
+  String get giftTomorrow => 'AMANHÃ';
+
+  @override
+  String giftTitle(int coins) {
+    return '$coins moedas na bancada';
+  }
+
+  @override
+  String get giftRemind => 'Toque para receber um lembrete discreto.';
+
+  @override
+  String get giftReminderSet => 'Lembrete ativado.';
+
+  @override
+  String get giftAnyDay => 'Volte em qualquer dia desta semana para pegá-las.';
+
+  @override
+  String giftCollected(int coins, String code) {
+    return '+$coins moedas. Agora, $code.';
+  }
+
+  @override
+  String comebackReminderSheetTitle(String code) {
+    return '$code está na bancada';
+  }
+
+  @override
+  String comebackReminderGiftBody(int coins) {
+    return '$coins moedas também esperam por você. Continue de onde parou.';
+  }
 }

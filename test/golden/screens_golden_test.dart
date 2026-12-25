@@ -62,7 +62,7 @@ void main() {
   });
 
   testWidgets('04 campaign', (tester) async {
-    await pumpScreen(tester, const CampaignScreen());
+    await pumpScreen(tester, CampaignScreen(now: DateTime(2026, 10, 15)));
     await expectLater(find.byType(CampaignScreen), matchesGoldenFile('goldens/04-campaign.png'));
   });
 
@@ -99,7 +99,7 @@ void main() {
   testWidgets('text scale 1.3 does not overflow (campaign, home, settings)', (tester) async {
     tester.platformDispatcher.textScaleFactorTestValue = 1.3;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    for (final screen in [const CampaignScreen(), HomeScreen(today: DateTime(2026, 10, 15)), const SettingsScreen(), DailyScreen(now: DateTime(2026, 10, 15))]) {
+    for (final screen in [CampaignScreen(now: DateTime(2026, 10, 15)), HomeScreen(today: DateTime(2026, 10, 15)), const SettingsScreen(), DailyScreen(now: DateTime(2026, 10, 15))]) {
       await pumpScreen(tester, screen);
       expect(tester.takeException(), isNull, reason: screen.runtimeType.toString());
     }

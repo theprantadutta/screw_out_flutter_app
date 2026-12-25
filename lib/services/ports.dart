@@ -91,6 +91,19 @@ abstract interface class SoundPort {
 
 /// One file per cue (assets/audio/sfx_*.wav). MOTION_SPEC §12 plus the
 /// game's own moments: level start, stuck, new best, chapter, daily.
+/// Asks for notification permission from inside a screen, instead of the
+/// soft-ask sheet.
+abstract interface class ReminderAsk {
+  /// Permission is missing and the player was never asked.
+  Future<bool> canAsk();
+
+  /// The offer is on screen: it counts as the one time we ask.
+  Future<void> offerShown();
+
+  /// The player said yes: shows the OS prompt. True when allowed.
+  Future<bool> accept();
+}
+
 enum Sfx {
   tick('sfx_tick'),
   toggle('sfx_toggle'),

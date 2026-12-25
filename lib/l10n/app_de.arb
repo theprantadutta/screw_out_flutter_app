@@ -601,5 +601,13 @@
   "proStartTrial": "{days} TAGE GRATIS STARTEN",
   "proCancelAnytime": "Verlängert sich automatisch zum angezeigten Preis, bis du kündigst. Jederzeit kündbar in {store}.",
   "starterTitle": "Starterpaket",
-  "starterBody": "{coins} ¢ und das Design {theme}. Nur einmal erhältlich."
+  "starterBody": "{coins} ¢ und das Design {theme}. Nur einmal erhältlich.",
+  "giftTomorrow": "MORGEN",
+  "giftTitle": "{coins} Münzen auf der Werkbank",
+  "giftRemind": "Tippe für eine leise Erinnerung.",
+  "giftReminderSet": "Erinnerung eingestellt.",
+  "giftAnyDay": "Hol sie dir an einem beliebigen Tag dieser Woche ab.",
+  "giftCollected": "+{coins} Münzen. Weiter mit {code}.",
+  "comebackReminderSheetTitle": "{code} liegt auf der Werkbank",
+  "comebackReminderGiftBody": "{coins} Münzen warten auch auf dich. Mach da weiter, wo du aufgehört hast."
 }

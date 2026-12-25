@@ -2162,4 +2162,36 @@ class AppLocalizationsBn extends AppLocalizations {
   String starterBody(int coins, String theme) {
     return '$coins ¢ এবং $theme থিম। শুধু একবার।';
   }
+
+  @override
+  String get giftTomorrow => 'আগামীকাল';
+
+  @override
+  String giftTitle(int coins) {
+    return 'বেঞ্চে $coins কয়েন';
+  }
+
+  @override
+  String get giftRemind => 'একটা শান্ত রিমাইন্ডারের জন্য ট্যাপ করুন।';
+
+  @override
+  String get giftReminderSet => 'রিমাইন্ডার সেট হয়েছে।';
+
+  @override
+  String get giftAnyDay => 'এই সপ্তাহের যেকোনো দিন ফিরে এসে নিয়ে নিন।';
+
+  @override
+  String giftCollected(int coins, String code) {
+    return '+$coins কয়েন। এরপর $code।';
+  }
+
+  @override
+  String comebackReminderSheetTitle(String code) {
+    return '$code বেঞ্চে অপেক্ষা করছে';
+  }
+
+  @override
+  String comebackReminderGiftBody(int coins) {
+    return '$coins কয়েনও অপেক্ষা করছে। যেখানে থেমেছিলেন সেখান থেকে শুরু করুন।';
+  }
 }

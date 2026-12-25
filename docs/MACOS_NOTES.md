@@ -17,6 +17,11 @@ its half of the work below; this is the iOS half, in order.
        with `--dart-define=API_BACKEND_URL=<production API URL>` (read in
        `lib/core/network/api_service.dart`). Use an iPhone and an iPad.
 3. [ ] **Language list:** do the "Language list on the App Store" checks.
+   - **1.7.0, next-day return:** on a fresh install clear 3 sheets. The result
+     card shows "50 coins on the bench" with a reminder line; tapping it must
+     open the iOS permission prompt, once. Move the date to the next day: Home
+     shows the gift, one tap collects it. Check iPhone SE size (the gift is a
+     button in the bottom row there), iPad and Arabic.
 4. [ ] **Icon 3** (approved by Pranta 2026-12-22). The iOS icon set was already
        regenerated on Windows (`tools/launcher.py`, then
        `dart run flutter_launcher_icons`). Check it on a home screen, in
@@ -27,7 +32,7 @@ its half of the work below; this is the iOS half, in order.
        says 160 drawings in eight chapters and mentions the weekend job and
        leagues (15 languages, updated 2026-12-22). Run `check.py`, then paste
        it into App Store Connect. Write "What's New" fresh from the ROADMAP
-       section 10 list: don't copy Play's `release-notes-1.6.0.txt`.
+       section 10 list: don't copy Play's `release-notes-*.txt`.
        Then create the **Starter Pack** product: steps in "To do in App Store
        Connect: Starter Pack" below.
 7. [ ] **Build, upload, submit.** Pranta decides when to submit.

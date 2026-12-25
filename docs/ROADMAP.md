@@ -138,6 +138,27 @@ listing text in 15 languages).
       before and after in GA4 (day-1 return, daily sheet, league, Pro screen
       views).
 
+## 12. Next-day return (1.7.0)
+
+Why: almost nobody comes back the next day, most new players stop before
+sheet 6, and few were ever asked about reminders (the question waited for a
+menu screen). Numbers: private API repo, `docs/CHECKINS.md`.
+
+- [x] Reminder offer on the result card after sheet 3, as a quiet row. It
+      replaces the soft-ask sheet, which stays as the fallback; nobody gets both.
+- [x] Welcome gift: 50 coins, promised on that row on day one, collected once
+      from Home on any of the next 7 days. Syncs as the unlocked item
+      `welcome_gift`, so an account is paid once.
+- [x] First-week reminders: one about 24 hours after the last visit, naming the
+      next sheet and the gift. The 19:00 daily reminder waits until the player
+      has opened a daily (first week only).
+- [x] Daily invite from sheet 8 instead of 10. Not 5: tapping at random clears
+      a typical daily about 8% of the time, against 68 to 100% for sheets 5 to 10.
+- [ ] After release: GA4 `notification_permission` (placement `result_card`),
+      `welcome_gift` promised to claimed, `push_opened` with
+      `comeback_reminder`, `daily_entry` shown to opened.
+- [ ] Review after 30 new store installs. A hint, not proof.
+
 ## Later
 
 - Sheet timer: an idle app left open on a sheet keeps counting (a tablet on

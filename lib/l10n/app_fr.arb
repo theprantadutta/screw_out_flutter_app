@@ -601,5 +601,13 @@
   "proStartTrial": "COMMENCER {days} JOURS GRATUITS",
   "proCancelAnytime": "Renouvelé automatiquement au prix affiché jusqu'à résiliation. Résiliable à tout moment dans {store}.",
   "starterTitle": "Pack de départ",
-  "starterBody": "{coins} ¢ et le thème {theme}. Une seule fois."
+  "starterBody": "{coins} ¢ et le thème {theme}. Une seule fois.",
+  "giftTomorrow": "DEMAIN",
+  "giftTitle": "{coins} pièces sur l'établi",
+  "giftRemind": "Touchez pour un rappel discret.",
+  "giftReminderSet": "Rappel activé.",
+  "giftAnyDay": "Revenez les récupérer n'importe quel jour cette semaine.",
+  "giftCollected": "+{coins} pièces. Place à {code}.",
+  "comebackReminderSheetTitle": "{code} vous attend sur l'établi",
+  "comebackReminderGiftBody": "{coins} pièces vous attendent aussi. Reprenez là où vous en étiez."
 }

@@ -18,10 +18,13 @@ import '../../services/analytics/retention_events.dart';
 import '../../services/cosmetics.dart';
 import '../../services/level_repository.dart';
 import '../../services/ports.dart';
+import '../../services/progress_service.dart';
+import '../../services/welcome_gift.dart';
 import '../../widgets/bp/bp_buttons.dart';
 import '../../widgets/bp/bp_daily_strip.dart';
 import '../../widgets/bp/bp_directional.dart';
 import '../../widgets/bp/bp_fit.dart';
+import '../../widgets/bp/bp_gift_strip.dart';
 import '../../widgets/bp/bp_grid.dart';
 import '../../widgets/bp/bp_mini_board.dart';
 import '../../widgets/bp/bp_screen.dart';
@@ -61,6 +64,23 @@ class HomeScreen extends StatelessWidget {
     void openDaily() {
       RetentionEvents.of(context.read<AnalyticsPort>()).dailyEntry(stage: 'opened', placement: 'home', streak: streak);
       context.push(AppRoutes.daily);
+    }
+
+    final gift = WelcomeGift.readyAt(progress, now);
+    // Too short for one more row: the gift borrows the daily's button.
+    final giftRow = gift && MediaQuery.sizeOf(context).height - (banner == null ? 0 : 60) >= 700;
+    Future<void> collectGift() async {
+      final sound = context.read<SoundPort>();
+      final events = RetentionEvents.of(context.read<AnalyticsPort>());
+      if (!await context.read<ProgressService>().claimWelcomeGift(now)) return;
+      sound.play(Sfx.coin);
+      events.welcomeGift(stage: 'claimed');
+      if (!context.mounted) return;
+      showBpToast(
+        context,
+        allDone ? l.leagueCollected(WelcomeGift.coins) : l.giftCollected(WelcomeGift.coins, codeFor(currentId)),
+        kind: BpToastKind.success,
+      );
     }
 
     final theme = Cosmetics.resolve(progress.equippedTheme);
@@ -165,7 +185,17 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 12),
-            if (roomy) ...[
+            // The gift takes the daily's row for as long as it waits.
+            if (giftRow) ...[
+              BpGiftStrip(
+                // Capitals like every caption; Turkish i becomes İ.
+                caption: (l.localeName == 'tr' ? l.welcomeBack.replaceAll('i', 'İ') : l.welcomeBack).toUpperCase(),
+                title: l.giftTitle(WelcomeGift.coins),
+                trailing: Text(l.leagueCollect, style: BpType.monoSmallButton.copyWith(color: BpColor.action)),
+                onPressed: collectGift,
+              ),
+              const SizedBox(height: 10),
+            ] else if (roomy) ...[
               if (dailyDone && WeekendStrip.openOn(now))
                 WeekendStrip(now: now)
               else
@@ -174,10 +204,12 @@ class HomeScreen extends StatelessWidget {
             ],
             Row(
               children: [
-                if (!roomy) ...[
+                if (!roomy || giftRow) ...[
                   Expanded(
                     flex: 5,
-                    child: _DailyButton(day: now.day, streak: streak, done: dailyDone, onPressed: openDaily),
+                    child: gift && !giftRow
+                        ? _GiftButton(onPressed: collectGift)
+                        : _DailyButton(day: now.day, streak: streak, done: dailyDone, onPressed: openDaily),
                   ),
                   const SizedBox(width: 8),
                 ],
@@ -201,6 +233,43 @@ class HomeScreen extends StatelessWidget {
               SizedBox(height: MediaQuery.paddingOf(context).bottom),
             ],
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The welcome gift where there is no room for its row.
+class _GiftButton extends StatelessWidget {
+  const _GiftButton({required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return BpOutlineButton(
+      onPressed: onPressed,
+      semanticLabel: '${l.giftTitle(WelcomeGift.coins)}, ${l.leagueCollect}',
+      padding: const EdgeInsets.symmetric(horizontal: 6),
+      child: ExcludeSemantics(
+        child: BpShrinkToFit(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Symbols.redeem_sharp, size: 24, color: BpColor.action),
+              const SizedBox(width: 8),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l.leagueCollect, style: BpType.monoSmallButton),
+                  const SizedBox(height: 2),
+                  Text('+${WelcomeGift.coins}\u00a0¢', style: BpType.label.copyWith(letterSpacing: 0, color: BpColor.action)),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

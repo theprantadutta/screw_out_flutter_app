@@ -2104,6 +2104,38 @@ class AppLocalizationsZh extends AppLocalizations {
   String starterBody(int coins, String theme) {
     return '$coins ¢ 加上「$theme」主題，僅限一次。';
   }
+
+  @override
+  String get giftTomorrow => '明天';
+
+  @override
+  String giftTitle(int coins) {
+    return '工作檯上有 $coins 枚金幣';
+  }
+
+  @override
+  String get giftRemind => '點一下，我們只會安靜地提醒一次。';
+
+  @override
+  String get giftReminderSet => '提醒已設定。';
+
+  @override
+  String get giftAnyDay => '本週任何一天回來都能領取。';
+
+  @override
+  String giftCollected(int coins, String code) {
+    return '+$coins 枚金幣。下一張是 $code。';
+  }
+
+  @override
+  String comebackReminderSheetTitle(String code) {
+    return '$code 正在工作檯上等你';
+  }
+
+  @override
+  String comebackReminderGiftBody(int coins) {
+    return '還有 $coins 枚金幣在等你。從上次停下的地方繼續吧。';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2253,5 +2285,37 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String starterBody(int coins, String theme) {
     return '$coins ¢ 加上「$theme」主題，僅限一次。';
+  }
+
+  @override
+  String get giftTomorrow => '明天';
+
+  @override
+  String giftTitle(int coins) {
+    return '工作檯上有 $coins 枚金幣';
+  }
+
+  @override
+  String get giftRemind => '點一下，我們只會安靜地提醒一次。';
+
+  @override
+  String get giftReminderSet => '提醒已設定。';
+
+  @override
+  String get giftAnyDay => '本週任何一天回來都能領取。';
+
+  @override
+  String giftCollected(int coins, String code) {
+    return '+$coins 枚金幣。下一張是 $code。';
+  }
+
+  @override
+  String comebackReminderSheetTitle(String code) {
+    return '$code 正在工作檯上等你';
+  }
+
+  @override
+  String comebackReminderGiftBody(int coins) {
+    return '還有 $coins 枚金幣在等你。從上次停下的地方繼續吧。';
   }
 }

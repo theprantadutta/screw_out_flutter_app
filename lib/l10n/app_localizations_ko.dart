@@ -2117,4 +2117,36 @@ class AppLocalizationsKo extends AppLocalizations {
   String starterBody(int coins, String theme) {
     return '$coins ¢와 $theme 테마. 한 번만 구매할 수 있습니다.';
   }
+
+  @override
+  String get giftTomorrow => '내일';
+
+  @override
+  String giftTitle(int coins) {
+    return '작업대 위에 코인 $coins개';
+  }
+
+  @override
+  String get giftRemind => '탭하면 조용히 한 번 알려 드려요.';
+
+  @override
+  String get giftReminderSet => '알림을 설정했습니다.';
+
+  @override
+  String get giftAnyDay => '이번 주 아무 날이나 돌아와서 받으세요.';
+
+  @override
+  String giftCollected(int coins, String code) {
+    return '코인 +$coins개. 다음은 $code입니다.';
+  }
+
+  @override
+  String comebackReminderSheetTitle(String code) {
+    return '$code이(가) 작업대에서 기다려요';
+  }
+
+  @override
+  String comebackReminderGiftBody(int coins) {
+    return '코인 $coins개도 기다리고 있어요. 멈춘 곳에서 이어서 해 보세요.';
+  }
 }

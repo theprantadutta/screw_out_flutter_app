@@ -2164,4 +2164,36 @@ class AppLocalizationsTr extends AppLocalizations {
   String starterBody(int coins, String theme) {
     return '$coins ¢ ve $theme teması. Yalnızca bir kez.';
   }
+
+  @override
+  String get giftTomorrow => 'YARIN';
+
+  @override
+  String giftTitle(int coins) {
+    return 'Tezgâhta $coins jeton';
+  }
+
+  @override
+  String get giftRemind => 'Sessiz bir hatırlatma için dokun.';
+
+  @override
+  String get giftReminderSet => 'Hatırlatma ayarlandı.';
+
+  @override
+  String get giftAnyDay => 'Almak için bu hafta istediğin gün geri gel.';
+
+  @override
+  String giftCollected(int coins, String code) {
+    return '+$coins jeton. Sırada $code var.';
+  }
+
+  @override
+  String comebackReminderSheetTitle(String code) {
+    return '$code tezgâhta seni bekliyor';
+  }
+
+  @override
+  String comebackReminderGiftBody(int coins) {
+    return '$coins jeton da seni bekliyor. Kaldığın yerden devam et.';
+  }
 }

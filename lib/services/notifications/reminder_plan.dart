@@ -1,7 +1,9 @@
 /// When the local reminders fire. Pure, so the rules are unit-tested.
 ///
 /// * The **daily** reminder: 19:00 local for today's sheet (tomorrow when
-///   today's is done or 19:00 has passed).
+///   today's is done or 19:00 has passed). Held back in the first week until
+///   the player has opened a daily: it used to arrive hours after the
+///   install, about something they had never seen.
 /// * The **comeback** reminder for new players: about a day after they last
 ///   played, during the install's first week. A local nudge reaches guests
 ///   who have no backend identity, and lands while the game is still fresh.
@@ -21,18 +23,25 @@ abstract final class ReminderPlan {
     return fire;
   }
 
-  /// Null = no comeback reminder this time.
+  static bool _firstWeek(DateTime now, DateTime? installedAt) =>
+      installedAt != null && now.difference(installedAt) < comebackWindow;
+
+  /// Whether the daily reminder waits (see above).
+  static bool holdDaily({required DateTime now, required DateTime? installedAt, required bool dailyOpened}) =>
+      !dailyOpened && _firstWeek(now, installedAt);
+
+  /// Null = no comeback reminder this time. [dailyAt]: when the daily
+  /// reminder fires, null while it is held back.
   static DateTime? comebackAt({
     required DateTime now,
     required DateTime? installedAt,
     required bool enabled,
     required bool permitted,
-    required DateTime dailyAt,
+    required DateTime? dailyAt,
   }) {
-    if (!enabled || !permitted || installedAt == null) return null;
-    if (now.difference(installedAt) >= comebackWindow) return null;
+    if (!enabled || !permitted || !_firstWeek(now, installedAt)) return null;
     final fire = now.add(comebackAfter);
-    if (_sameDay(fire, dailyAt)) return null;
+    if (dailyAt != null && _sameDay(fire, dailyAt)) return null;
     return fire;
   }
 

@@ -137,6 +137,7 @@ void configureDependencies({
     ..registerLazySingleton<PurchasesPort>(() => getIt<PurchaseService>())
     ..registerLazySingleton<AudioService>(() => AudioService(getIt<SettingsCubit>()))
     ..registerLazySingleton<SoundPort>(() => getIt<AudioService>())
+    ..registerLazySingleton<ReminderAsk>(() => getIt<NotificationService>())
     ..registerLazySingleton<NotificationService>(
       () => NotificationService(api: getIt<ApiService>(), user: getIt<UserService>(), analytics: getIt<AnalyticsPort>()),
     )

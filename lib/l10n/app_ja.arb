@@ -601,5 +601,13 @@
   "proStartTrial": "{days}日間無料で始める",
   "proCancelAnytime": "解約するまで表示価格で自動更新されます。{store}でいつでも解約できます。",
   "starterTitle": "スターターパック",
-  "starterBody": "{coins} ¢とテーマ「{theme}」のセット。購入は1回限り。"
+  "starterBody": "{coins} ¢とテーマ「{theme}」のセット。購入は1回限り。",
+  "giftTomorrow": "明日",
+  "giftTitle": "作業台に{coins}コイン",
+  "giftRemind": "タップすると、控えめに1回お知らせします。",
+  "giftReminderSet": "お知らせを設定しました。",
+  "giftAnyDay": "今週中ならいつでも受け取れます。",
+  "giftCollected": "+{coins}コイン。次は{code}です。",
+  "comebackReminderSheetTitle": "{code}が作業台で待っています",
+  "comebackReminderGiftBody": "{coins}コインも待っています。続きから始めましょう。"
 }

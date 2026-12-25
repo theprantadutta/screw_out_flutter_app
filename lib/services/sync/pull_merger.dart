@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:drift/drift.dart';
 
 import '../../data/database/app_database.dart';
+import '../welcome_gift.dart';
 import 'sync_payloads.dart';
 import 'sync_report.dart';
 import 'wire_ids.dart';
@@ -162,7 +163,10 @@ class PullMerger {
         final id = type == 'theme' ? WireIds.themeFromServer(rawId) : rawId;
         final key = '$type:$id';
         remote.add(key);
-        if (local.containsKey(key)) continue;
+        if (local[key] case final mine?) {
+          if (type == WelcomeGift.itemType) await _dropSecondGift(mine, _time(i['unlocked_at']));
+          continue;
+        }
         if (type == 'theme') _themesAdded++;
         await _db.into(_db.unlockedItems).insert(
           UnlockedItemsCompanion.insert(
@@ -192,6 +196,27 @@ class PullMerger {
           'source': i.source,
           'unlocked_at': WireIds.iso(i.unlockedAt),
         },
+      );
+    }
+  }
+
+  /// The account already collected the welcome gift somewhere else, and this
+  /// device paid it again before the two met: takes the unpushed copy back.
+  /// The same moment means it is this device's own claim coming back.
+  Future<void> _dropSecondGift(UnlockedItem mine, DateTime? remoteAt) async {
+    if (remoteAt == null || remoteAt.difference(mine.unlockedAt).inSeconds.abs() <= 2) return;
+    final pending = await (_db.select(_db.syncQueue)
+          ..where((q) => q.dataType.equals(SyncDataType.coinTransaction) & q.status.equals(0)))
+        .get();
+    for (final row in pending) {
+      final p = row.payload == null ? null : jsonDecode(row.payload!);
+      if (p is! Map || p['reason'] != WelcomeGift.reason) continue;
+      await (_db.delete(_db.syncQueue)..where((q) => q.id.equals(row.id))).go();
+      await (_db.delete(_db.coinTransactions)..where((t) => t.id.equals(row.entityKey))).go();
+      await _db.customUpdate(
+        'UPDATE player_profile SET coins = MAX(0, coins - ?) WHERE id = 1',
+        variables: [Variable.withInt(WelcomeGift.coins)],
+        updates: {_db.playerProfile},
       );
     }
   }

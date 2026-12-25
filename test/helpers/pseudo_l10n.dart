@@ -1813,4 +1813,28 @@ class PseudoLongL10n extends AppLocalizationsEn {
 
   @override
   String starterBody(int coins, String theme) => stretch(super.starterBody(coins, theme));
+
+  @override
+  String get giftTomorrow => stretch(super.giftTomorrow);
+
+  @override
+  String giftTitle(int coins) => stretch(super.giftTitle(coins));
+
+  @override
+  String get giftRemind => stretch(super.giftRemind);
+
+  @override
+  String get giftReminderSet => stretch(super.giftReminderSet);
+
+  @override
+  String get giftAnyDay => stretch(super.giftAnyDay);
+
+  @override
+  String giftCollected(int coins, String code) => stretch(super.giftCollected(coins, code));
+
+  @override
+  String comebackReminderSheetTitle(String code) => stretch(super.comebackReminderSheetTitle(code));
+
+  @override
+  String comebackReminderGiftBody(int coins) => stretch(super.comebackReminderGiftBody(coins));
 }

@@ -26,11 +26,13 @@ import '../../services/ports.dart';
 import '../../services/progress_service.dart';
 import '../../services/review_service.dart';
 import '../../services/share_result.dart';
+import '../../services/welcome_gift.dart';
 import '../../core/di/injection.dart';
 import '../../widgets/bp/bp_daily_strip.dart';
 import '../../widgets/bp/bp_grid.dart';
 import '../../widgets/bp/bp_screen.dart';
 import 'gameplay_screen.dart';
+import 'widgets/gift_promise.dart';
 import 'widgets/tutorial_overlay.dart';
 
 /// `/play/:level` and `/daily/play`. Loads the sheet, resumes a saved
@@ -67,6 +69,9 @@ class _GameplayRouteState extends State<GameplayRoute> {
 
   /// Streak to show on the daily row of the result card; null = no row.
   int? _inviteStreak;
+
+  /// The welcome gift row of the result card; null = no row.
+  Widget? _gift;
 
   @override
   void initState() {
@@ -153,17 +158,51 @@ class _GameplayRouteState extends State<GameplayRoute> {
         final reward = s.reward;
         if (result == null || reward == null) return;
         unawaited(_inviteSub?.cancel());
-        unawaited(_maybeInviteToDaily(cubit, result, reward));
+        unawaited(_resultRow(cubit, result, reward));
       });
     }
     setState(() {
       _level = level;
       _cubit = cubit;
       _inviteStreak = null;
+      _gift = null;
       _session++;
       _tutorial = showTutorial;
     });
     await old?.close();
+  }
+
+  /// At most one extra row on the result card.
+  Future<void> _resultRow(GameCubit cubit, LevelResult result, LevelReward reward) async {
+    if (!await _maybePromiseGift(cubit, result, reward) && mounted) await _maybeInviteToDaily(cubit, result, reward);
+  }
+
+  /// Day one: what waits tomorrow, with the reminder offer while the player
+  /// can still be asked. Same timing rule as the daily row below.
+  Future<bool> _maybePromiseGift(GameCubit cubit, LevelResult result, LevelReward reward) async {
+    final events = RetentionEvents.of(context.read<AnalyticsPort>());
+    final settings = context.read<SettingsCubit>();
+    final progress = context.read<ProgressCubit>().state;
+    if (!WelcomeGift.promiseOn(result: result, reward: reward, progress: progress, today: DateTime.now())) return false;
+    if (!await WelcomeGift.promiseUnused()) return false;
+    final ask = getIt.isRegistered<ReminderAsk>() ? getIt<ReminderAsk>() : null;
+    final canAsk = await ask?.canAsk() ?? false;
+    if (!mounted || cubit != _cubit || cubit.state.overlay != GameOverlay.none) return false;
+    setState(
+      () => _gift = GiftPromise(
+        onRemind: !canAsk
+            ? null
+            : () async {
+                final ok = await ask!.accept();
+                if (ok && !settings.state.dailyReminder) await settings.setDailyReminder(true);
+                return ok;
+              },
+      ),
+    );
+    await WelcomeGift.markPromised();
+    if (canAsk) await ask!.offerShown();
+    events.welcomeGift(stage: 'promised');
+    return true;
   }
 
   /// Puts today's daily on the result card when [DailyInvite] allows it. The
@@ -242,8 +281,8 @@ class _GameplayRouteState extends State<GameplayRoute> {
               );
             }
           : null,
-      dailyInvite: inviteStreak == null
-          ? null
+      extraRow: inviteStreak == null
+          ? _gift
           : BpDailyStrip(
               date: DateTime.now(),
               streak: inviteStreak,

@@ -601,5 +601,13 @@
   "proStartTrial": "НАЧАТЬ БЕСПЛАТНО · ДНЕЙ: {days}",
   "proCancelAnytime": "Продлевается автоматически по указанной цене, пока вы не отмените. Отменить можно в любой момент: {store}.",
   "starterTitle": "Стартовый набор",
-  "starterBody": "{coins} ¢ и тема «{theme}». Только один раз."
+  "starterBody": "{coins} ¢ и тема «{theme}». Только один раз.",
+  "giftTomorrow": "ЗАВТРА",
+  "giftTitle": "Монеты на верстаке: {coins}",
+  "giftRemind": "Нажмите, чтобы получить одно тихое напоминание.",
+  "giftReminderSet": "Напоминание включено.",
+  "giftAnyDay": "Заберите их в любой день на этой неделе.",
+  "giftCollected": "Монеты: +{coins}. Дальше {code}.",
+  "comebackReminderSheetTitle": "{code} ждёт на верстаке",
+  "comebackReminderGiftBody": "Монеты тоже ждут вас: {coins}. Продолжите с того же места."
 }

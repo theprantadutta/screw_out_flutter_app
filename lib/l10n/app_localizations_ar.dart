@@ -2223,4 +2223,36 @@ class AppLocalizationsAr extends AppLocalizations {
   String starterBody(int coins, String theme) {
     return '$coins ¢ وسمة $theme. مرة واحدة فقط.';
   }
+
+  @override
+  String get giftTomorrow => 'غدًا';
+
+  @override
+  String giftTitle(int coins) {
+    return '$coins عملة على طاولة العمل';
+  }
+
+  @override
+  String get giftRemind => 'اضغط لتذكير هادئ واحد.';
+
+  @override
+  String get giftReminderSet => 'تم ضبط التذكير.';
+
+  @override
+  String get giftAnyDay => 'عد في أي يوم هذا الأسبوع لاستلامها.';
+
+  @override
+  String giftCollected(int coins, String code) {
+    return '+$coins عملة. التالي $code.';
+  }
+
+  @override
+  String comebackReminderSheetTitle(String code) {
+    return '$code على طاولة العمل';
+  }
+
+  @override
+  String comebackReminderGiftBody(int coins) {
+    return '$coins عملة بانتظارك أيضًا. تابع من حيث توقفت.';
+  }
 }

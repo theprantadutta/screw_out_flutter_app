@@ -176,6 +176,10 @@ class RetentionEvents {
   void streakBroken({required int previousStreak}) =>
       _send('streak_broken', {'previous_streak': previousStreak});
 
+  /// The first-week gift. [stage]: `promised` (result card, day one) or
+  /// `claimed` (Home).
+  void welcomeGift({required String stage}) => _send('welcome_gift', {'stage': stage});
+
   /// The daily sheet's entry points. [stage]: `shown` or `opened`;
   /// [placement]: `home` (opened only) or `result_card`.
   void dailyEntry({required String stage, required String placement, required int streak}) =>

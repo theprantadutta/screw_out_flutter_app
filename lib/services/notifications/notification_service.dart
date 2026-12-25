@@ -20,6 +20,7 @@ import '../app_log.dart';
 import '../ports.dart';
 import '../user_service.dart';
 import 'notification_primer.dart';
+import '../welcome_gift.dart';
 import 'reminder_plan.dart';
 
 /// FCM + local notifications (ported from snake-classic).
@@ -34,7 +35,7 @@ import 'reminder_plan.dart';
 ///   server's reminder covers players with a backend session.
 /// * New players also get a local comeback reminder about a day after they
 ///   last played, during their first week ([ReminderPlan]).
-class NotificationService {
+class NotificationService implements ReminderAsk {
   NotificationService({required ApiService api, required UserService user, AnalyticsPort? analytics})
     : _api = api,
       _user = user,
@@ -46,6 +47,7 @@ class NotificationService {
 
   /// GA4 `notification_permission` placement of the soft-ask.
   static const primerPlacement = 'third_clear';
+  static const cardPlacement = 'result_card';
 
   static const channelId = 'screw_out_notifications';
   static const _channelName = 'Screw Out';
@@ -278,6 +280,29 @@ class NotificationService {
     unawaited(_reportPermissionState());
   }
 
+  @override
+  Future<bool> canAsk() async {
+    if (!_mobile || !_initialized) return false;
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_primerAskedKey) != true && !await areNotificationsEnabled();
+  }
+
+  /// The offer on the card replaces the soft-ask sheet: nobody gets both.
+  @override
+  Future<void> offerShown() async {
+    await (await SharedPreferences.getInstance()).setBool(_primerAskedKey, true);
+    _retention?.notificationPermission(stage: 'soft_shown', placement: cardPlacement);
+  }
+
+  @override
+  Future<bool> accept() async {
+    _retention?.notificationPermission(stage: 'soft_accepted', placement: cardPlacement);
+    final granted = await requestPermission();
+    _retention?.notificationPermission(stage: granted ? 'os_granted' : 'os_denied', placement: cardPlacement);
+    unawaited(_reportPermissionState());
+    return granted;
+  }
+
   /// Soft-ask, then the OS prompt if the player said yes, with every step
   /// logged as GA4 `notification_permission`. Returns whether the OS
   /// granted permission (false when the soft-ask was declined).
@@ -330,28 +355,43 @@ class NotificationService {
   ///
   /// Called at launch, on pause and when settings or the daily change, so
   /// the comeback reminder is pushed back every time the player plays.
-  Future<void> scheduleDailyReminder({required bool enabled, required bool todayDone, String? localeCode}) async {
+  ///
+  /// [dailyOpened]: the player has looked at a daily sheet. The comeback
+  /// reminder names [nextSheet], and the welcome gift when [giftAt] says it
+  /// can be collected at that moment.
+  Future<void> scheduleDailyReminder({
+    required bool enabled,
+    required bool todayDone,
+    required bool dailyOpened,
+    String? nextSheet,
+    bool Function(DateTime at)? giftAt,
+    String? localeCode,
+  }) async {
     if (!_initialized) return;
     try {
       await _local.cancel(id: _reminderId);
       await _local.cancel(id: _comebackId);
       if (!enabled) return;
       final now = DateTime.now();
-      final fire = ReminderPlan.dailyAt(now: now, todayDone: todayDone);
+      final installedAt = InstallIdentity.current?.installedAt;
+      final held = ReminderPlan.holdDaily(now: now, installedAt: installedAt, dailyOpened: dailyOpened);
+      final fire = held ? null : ReminderPlan.dailyAt(now: now, todayDone: todayDone);
       // Null code = the device language (resolved to a shipped locale).
       final l = lookupAppLocalizations(resolveAppLocale(localeCode));
-      await _local.zonedSchedule(
-        id: _reminderId,
-        title: l.reminderTitle,
-        body: l.reminderBody,
-        scheduledDate: tz.TZDateTime.from(fire, tz.UTC),
-        notificationDetails: _details,
-        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-        payload: jsonEncode({'type': 'daily_reminder', 'nav_route': '/daily', 'fire_at': fire.millisecondsSinceEpoch}),
-      );
+      if (fire != null) {
+        await _local.zonedSchedule(
+          id: _reminderId,
+          title: l.reminderTitle,
+          body: l.reminderBody,
+          scheduledDate: tz.TZDateTime.from(fire, tz.UTC),
+          notificationDetails: _details,
+          androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+          payload: jsonEncode({'type': 'daily_reminder', 'nav_route': '/daily', 'fire_at': fire.millisecondsSinceEpoch}),
+        );
+      }
       final comeback = ReminderPlan.comebackAt(
         now: now,
-        installedAt: InstallIdentity.current?.installedAt,
+        installedAt: installedAt,
         enabled: enabled,
         permitted: await areNotificationsEnabled(),
         dailyAt: fire,
@@ -359,8 +399,10 @@ class NotificationService {
       if (comeback != null) {
         await _local.zonedSchedule(
           id: _comebackId,
-          title: l.comebackReminderTitle,
-          body: l.comebackReminderBody,
+          title: nextSheet == null ? l.comebackReminderTitle : l.comebackReminderSheetTitle(nextSheet),
+          body: giftAt?.call(comeback) ?? false
+              ? l.comebackReminderGiftBody(WelcomeGift.coins)
+              : l.comebackReminderBody,
           scheduledDate: tz.TZDateTime.from(comeback, tz.UTC),
           notificationDetails: _details,
           androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,

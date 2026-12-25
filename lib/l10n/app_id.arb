@@ -601,5 +601,13 @@
   "proStartTrial": "MULAI {days} HARI GRATIS",
   "proCancelAnytime": "Diperpanjang otomatis dengan harga yang tertera sampai kamu membatalkan. Batalkan kapan saja di {store}.",
   "starterTitle": "Paket awal",
-  "starterBody": "{coins} ¢ dan tema {theme}. Hanya sekali."
+  "starterBody": "{coins} ¢ dan tema {theme}. Hanya sekali.",
+  "giftTomorrow": "BESOK",
+  "giftTitle": "{coins} koin di meja kerja",
+  "giftRemind": "Ketuk untuk satu pengingat pelan.",
+  "giftReminderSet": "Pengingat aktif.",
+  "giftAnyDay": "Kembali kapan saja minggu ini untuk mengambilnya.",
+  "giftCollected": "+{coins} koin. Berikutnya {code}.",
+  "comebackReminderSheetTitle": "{code} menunggu di meja kerja",
+  "comebackReminderGiftBody": "{coins} koin juga menunggu. Lanjutkan dari terakhir kali."
 }

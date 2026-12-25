@@ -19,6 +19,7 @@ import 'core/network/install_identity.dart';
 import 'core/theme/blueprint_tokens.dart';
 import 'data/database/app_database.dart';
 import 'firebase_options.dart';
+import 'game/generator/curriculum.dart' show codeFor;
 import 'game/generator/daily.dart';
 import 'l10n/app_locales.dart';
 import 'l10n/app_localizations.dart';
@@ -28,6 +29,7 @@ import 'presentation/bloc/premium/premium_cubit.dart';
 import 'presentation/bloc/progress/progress_cubit.dart';
 import 'presentation/bloc/settings/settings_cubit.dart';
 import 'router/app_router.dart';
+import 'router/routes.dart';
 import 'screens/licenses/licenses_screen.dart';
 import 'services/audio/audio_service.dart';
 import 'services/badge_watcher.dart';
@@ -37,6 +39,7 @@ import 'services/analytics/player_journey.dart';
 import 'services/analytics/retention_events.dart';
 import 'services/analytics/telemetry.dart';
 import 'services/app_log.dart';
+import 'services/daily_invite.dart';
 import 'services/install_source.dart';
 import 'services/level_pack_service.dart';
 import 'services/level_repository.dart';
@@ -48,6 +51,7 @@ import 'services/sync/sync_engine.dart';
 import 'services/test_lab_detector.dart';
 import 'services/user_service.dart';
 import 'services/update/update_prompts.dart';
+import 'services/welcome_gift.dart';
 import 'widgets/bp/bp_buttons.dart';
 import 'widgets/bp/bp_screen.dart';
 import 'widgets/sync_notices.dart';
@@ -279,6 +283,13 @@ void _wireRouter(GoRouter router, Future<void> ready) {
         routes: router.routerDelegate,
         context: () => rootNavigatorKey.currentContext,
       );
+      void noteDaily() {
+        final path = router.routerDelegate.currentConfiguration.uri.path;
+        if (path.startsWith(AppRoutes.daily)) unawaited(DailyInvite.markOpened());
+      }
+
+      router.routerDelegate.addListener(noteDaily);
+      noteDaily();
       getIt<SettingsCubit>().stream.listen((_) => unawaited(_scheduleReminder()));
       getIt<ProgressCubit>().stream
           .map((p) => p.dailyDone.length)
@@ -290,16 +301,22 @@ void _wireRouter(GoRouter router, Future<void> ready) {
 
 Future<void> _scheduleReminder() async {
   final settings = getIt<SettingsCubit>().state;
-  final done = getIt<ProgressCubit>().state.dailyDone.contains(DailySheets.dateKey(DateTime.now()));
+  final progress = getIt<ProgressCubit>().state;
+  final done = progress.dailyDone.contains(DailySheets.dateKey(DateTime.now()));
+  final next = progress.currentLevel;
   await getIt<NotificationService>().scheduleDailyReminder(
     enabled: settings.dailyReminder,
     todayDone: done,
+    dailyOpened: progress.dailyDone.isNotEmpty || await DailyInvite.everOpened(),
+    nextSheet: next <= getIt<LevelRepository>().totalLevels ? codeFor(next) : null,
+    giftAt: (at) => WelcomeGift.readyAt(progress, at),
     localeCode: settings.localeCode,
   );
 }
 
 /// Shows the notification soft-ask once, after the 3rd cleared sheet, the
-/// next time the player is on a menu screen (never mid-level).
+/// next time the player is on a menu screen (never mid-level). The fallback
+/// for players the result card did not ask (see GiftPromise).
 class _PrimerTrigger {
   _PrimerTrigger(this._router, this._notifications);
 

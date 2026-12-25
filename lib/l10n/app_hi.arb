@@ -601,5 +601,13 @@
   "proStartTrial": "{days} दिन मुफ़्त शुरू करें",
   "proCancelAnytime": "रद्द करने तक दिखाई गई क़ीमत पर अपने आप रिन्यू होता है। {store} में कभी भी रद्द करें।",
   "starterTitle": "स्टार्टर पैक",
-  "starterBody": "{coins} ¢ और {theme} थीम। सिर्फ़ एक बार।"
+  "starterBody": "{coins} ¢ और {theme} थीम। सिर्फ़ एक बार।",
+  "giftTomorrow": "कल",
+  "giftTitle": "बेंच पर {coins} सिक्के",
+  "giftRemind": "एक शांत रिमाइंडर के लिए टैप करें।",
+  "giftReminderSet": "रिमाइंडर सेट हो गया।",
+  "giftAnyDay": "इन्हें लेने के लिए इस हफ़्ते किसी भी दिन वापस आएं।",
+  "giftCollected": "+{coins} सिक्के। अब {code}।",
+  "comebackReminderSheetTitle": "{code} बेंच पर इंतज़ार कर रही है",
+  "comebackReminderGiftBody": "{coins} सिक्के भी इंतज़ार कर रहे हैं। वहीं से शुरू करें जहां छोड़ा था।"
 }

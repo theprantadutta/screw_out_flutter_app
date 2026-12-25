@@ -601,5 +601,13 @@
   "proStartTrial": "{days} GÜN ÜCRETSİZ BAŞLA",
   "proCancelAnytime": "İptal edene kadar gösterilen fiyattan otomatik yenilenir. {store} üzerinden istediğin zaman iptal et.",
   "starterTitle": "Başlangıç paketi",
-  "starterBody": "{coins} ¢ ve {theme} teması. Yalnızca bir kez."
+  "starterBody": "{coins} ¢ ve {theme} teması. Yalnızca bir kez.",
+  "giftTomorrow": "YARIN",
+  "giftTitle": "Tezgâhta {coins} jeton",
+  "giftRemind": "Sessiz bir hatırlatma için dokun.",
+  "giftReminderSet": "Hatırlatma ayarlandı.",
+  "giftAnyDay": "Almak için bu hafta istediğin gün geri gel.",
+  "giftCollected": "+{coins} jeton. Sırada {code} var.",
+  "comebackReminderSheetTitle": "{code} tezgâhta seni bekliyor",
+  "comebackReminderGiftBody": "{coins} jeton da seni bekliyor. Kaldığın yerden devam et."
 }

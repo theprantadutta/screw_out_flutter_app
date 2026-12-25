@@ -601,5 +601,13 @@
   "proStartTrial": "ابدأ {days} أيام مجانًا",
   "proCancelAnytime": "يتجدد تلقائيًا بالسعر المعروض حتى تلغيه. يمكنك الإلغاء في أي وقت من {store}.",
   "starterTitle": "حزمة البداية",
-  "starterBody": "{coins} ¢ وسمة {theme}. مرة واحدة فقط."
+  "starterBody": "{coins} ¢ وسمة {theme}. مرة واحدة فقط.",
+  "giftTomorrow": "غدًا",
+  "giftTitle": "{coins} عملة على طاولة العمل",
+  "giftRemind": "اضغط لتذكير هادئ واحد.",
+  "giftReminderSet": "تم ضبط التذكير.",
+  "giftAnyDay": "عد في أي يوم هذا الأسبوع لاستلامها.",
+  "giftCollected": "+{coins} عملة. التالي {code}.",
+  "comebackReminderSheetTitle": "{code} على طاولة العمل",
+  "comebackReminderGiftBody": "{coins} عملة بانتظارك أيضًا. تابع من حيث توقفت."
 }

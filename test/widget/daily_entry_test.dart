@@ -64,8 +64,8 @@ void main() {
     expect(cubit.state.overlay, GameOverlay.won);
   }
 
-  testWidgets('sheet 10 introduces the daily on the result card, once a day', (tester) async {
-    final router = await open(tester, cleared: 9, at: AppRoutes.playPath(10));
+  testWidgets('sheet 8 introduces the daily on the result card, once a day', (tester) async {
+    final router = await open(tester, cleared: 7, at: AppRoutes.playPath(8));
     await win(tester);
     expect(find.byType(BpDailyStrip), findsOneWidget);
 
@@ -79,7 +79,7 @@ void main() {
   });
 
   testWidgets('tapping the row opens the daily screen; back goes home', (tester) async {
-    final router = await open(tester, cleared: 9, at: AppRoutes.playPath(10));
+    final router = await open(tester, cleared: 7, at: AppRoutes.playPath(8));
     await win(tester);
     await tester.tap(find.byType(BpDailyStrip));
     await idle(tester);
@@ -90,14 +90,14 @@ void main() {
     router.dispose();
   });
 
-  testWidgets('not before sheet 10', (tester) async {
+  testWidgets('not before sheet 8', (tester) async {
     await open(tester, cleared: 5, at: AppRoutes.playPath(6));
     await win(tester);
     expect(find.byType(BpDailyStrip), findsNothing);
   });
 
   testWidgets('not once today\'s daily is done, and the day is not used up', (tester) async {
-    await open(tester, cleared: 9, at: AppRoutes.playPath(10), dailyDone: {DailySheets.dateKey(DateTime.now())});
+    await open(tester, cleared: 7, at: AppRoutes.playPath(8), dailyDone: {DailySheets.dateKey(DateTime.now())});
     await win(tester);
     expect(find.byType(BpDailyStrip), findsNothing);
     expect(await DailyInvite.availableOn(DateTime.now()), isTrue);
@@ -156,7 +156,7 @@ void main() {
                   onNext: (_) {},
                   onReplay: () {},
                   nextLabel: stretch('Next sheet · DWG 025'),
-                  dailyInvite: BpDailyStrip(date: DateTime(2026, 10, 15), streak: 0, done: false, showBody: true, onPressed: () {}),
+                  extraRow: BpDailyStrip(date: DateTime(2026, 10, 15), streak: 0, done: false, showBody: true, onPressed: () {}),
                 ),
               ),
             ),

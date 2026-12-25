@@ -601,5 +601,13 @@
   "proStartTrial": "免費試用 {days} 天",
   "proCancelAnytime": "在你取消之前，會按所示價格自動續訂。可隨時在 {store} 取消。",
   "starterTitle": "新手禮包",
-  "starterBody": "{coins} ¢ 加上「{theme}」主題，僅限一次。"
+  "starterBody": "{coins} ¢ 加上「{theme}」主題，僅限一次。",
+  "giftTomorrow": "明天",
+  "giftTitle": "工作檯上有 {coins} 枚金幣",
+  "giftRemind": "點一下，我們只會安靜地提醒一次。",
+  "giftReminderSet": "提醒已設定。",
+  "giftAnyDay": "本週任何一天回來都能領取。",
+  "giftCollected": "+{coins} 枚金幣。下一張是 {code}。",
+  "comebackReminderSheetTitle": "{code} 正在工作檯上等你",
+  "comebackReminderGiftBody": "還有 {coins} 枚金幣在等你。從上次停下的地方繼續吧。"
 }

@@ -2205,4 +2205,36 @@ class AppLocalizationsRu extends AppLocalizations {
   String starterBody(int coins, String theme) {
     return '$coins ¢ и тема «$theme». Только один раз.';
   }
+
+  @override
+  String get giftTomorrow => 'ЗАВТРА';
+
+  @override
+  String giftTitle(int coins) {
+    return 'Монеты на верстаке: $coins';
+  }
+
+  @override
+  String get giftRemind => 'Нажмите, чтобы получить одно тихое напоминание.';
+
+  @override
+  String get giftReminderSet => 'Напоминание включено.';
+
+  @override
+  String get giftAnyDay => 'Заберите их в любой день на этой неделе.';
+
+  @override
+  String giftCollected(int coins, String code) {
+    return 'Монеты: +$coins. Дальше $code.';
+  }
+
+  @override
+  String comebackReminderSheetTitle(String code) {
+    return '$code ждёт на верстаке';
+  }
+
+  @override
+  String comebackReminderGiftBody(int coins) {
+    return 'Монеты тоже ждут вас: $coins. Продолжите с того же места.';
+  }
 }

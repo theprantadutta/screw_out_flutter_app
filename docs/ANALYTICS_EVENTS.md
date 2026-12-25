@@ -121,7 +121,7 @@ AdMob error codes in `top_error_code`: 0 internal, 1 invalid request,
 
 | Event | When | Params |
 |---|---|---|
-| `notification_permission` | Each step of the soft-ask and OS prompt | `stage` (`soft_shown` / `soft_accepted` / `soft_declined` / `os_granted` / `os_denied`), `placement` (`third_clear`: the soft-ask after the 3rd cleared sheet). Dismissing the soft-ask counts as `soft_declined` |
+| `notification_permission` | Each step of the soft-ask and OS prompt | `stage` (`soft_shown` / `soft_accepted` / `soft_declined` / `os_granted` / `os_denied`), `placement` (`result_card`: the welcome gift row after sheet 3, from 1.7.0; `third_clear`: the soft-ask sheet, now the fallback for players the card did not ask). On the card there is no `soft_declined`: ignoring the row sends nothing. Dismissing the soft-ask counts as `soft_declined` |
 | `push_opened` | A notification was tapped | `push_type`, `cold_start` (0/1, the tap launched the app), `age_minutes` (int, since it was sent or scheduled to fire; absent when unknown) |
 
 `push_type` is the payload's `type`: local `daily_reminder` and
@@ -137,6 +137,7 @@ known. GA's automatic `notification_open` has no type.
 |---|---|---|
 | `theme_bought_with_coins` | A theme bought with coins in the Themes screen | `theme_id`, `price` (coins) |
 | `streak_broken` | A daily sheet is cleared after one or more missed days (the break is only knowable then) | `previous_streak` (days in the streak that ended) |
+| `welcome_gift` | The first-week gift, 50 coins (from 1.7.0): promised on the result card on day one, collected once from Home on day 2 to 8 | `stage` (`promised` / `claimed`) |
 | `daily_entry` | The daily sheet's entry points: the row on the result card (`shown` at most once a day, `opened` when tapped) and the Home entry (`opened`) | `stage` (`shown` / `opened`), `placement` (`result_card` / `home`), `streak` (current streak in days, 0 = none) |
 | `purchase_started` | The store sheet opens for a product | `product_id`, `product_type` |
 | `purchase_completed` | A verified purchase (coin pack, theme pack, Pro) | `product_id`, `product_type` |

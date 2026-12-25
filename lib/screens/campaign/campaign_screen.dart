@@ -29,7 +29,10 @@ abstract interface class ChapterPacks {
 
 /// 04 - Campaign: one card per chapter.
 class CampaignScreen extends StatefulWidget {
-  const CampaignScreen({super.key, this.packs});
+  const CampaignScreen({super.key, this.packs, this.now});
+
+  /// Overridable clock for tests (the weekend job shows Friday to Sunday).
+  final DateTime? now;
 
   /// Null (tests/offline builds): the card reads MORE SHEETS SOON.
   final ChapterPacks? packs;
@@ -87,8 +90,8 @@ class _CampaignScreenState extends State<CampaignScreen> {
       body: ListView(
         padding: EdgeInsets.fromLTRB(BpSpace.screen, 20, BpSpace.screen, bpBottom(context, 40)),
         children: [
-          if (WeekendStrip.openOn(DateTime.now())) ...[
-            WeekendStrip(now: DateTime.now()),
+          if (WeekendStrip.openOn(widget.now ?? DateTime.now())) ...[
+            WeekendStrip(now: widget.now ?? DateTime.now()),
             const SizedBox(height: 12),
           ],
           for (final pack in packs) ...[

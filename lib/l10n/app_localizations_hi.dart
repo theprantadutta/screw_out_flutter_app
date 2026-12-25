@@ -2166,4 +2166,36 @@ class AppLocalizationsHi extends AppLocalizations {
   String starterBody(int coins, String theme) {
     return '$coins ¢ और $theme थीम। सिर्फ़ एक बार।';
   }
+
+  @override
+  String get giftTomorrow => 'कल';
+
+  @override
+  String giftTitle(int coins) {
+    return 'बेंच पर $coins सिक्के';
+  }
+
+  @override
+  String get giftRemind => 'एक शांत रिमाइंडर के लिए टैप करें।';
+
+  @override
+  String get giftReminderSet => 'रिमाइंडर सेट हो गया।';
+
+  @override
+  String get giftAnyDay => 'इन्हें लेने के लिए इस हफ़्ते किसी भी दिन वापस आएं।';
+
+  @override
+  String giftCollected(int coins, String code) {
+    return '+$coins सिक्के। अब $code।';
+  }
+
+  @override
+  String comebackReminderSheetTitle(String code) {
+    return '$code बेंच पर इंतज़ार कर रही है';
+  }
+
+  @override
+  String comebackReminderGiftBody(int coins) {
+    return '$coins सिक्के भी इंतज़ार कर रहे हैं। वहीं से शुरू करें जहां छोड़ा था।';
+  }
 }

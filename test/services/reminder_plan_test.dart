@@ -12,6 +12,30 @@ void main() {
     });
   });
 
+  group('daily reminder in the first week', () {
+    final installed = DateTime(2026, 11, 24, 9);
+    bool held(DateTime now, {bool opened = false, DateTime? at}) =>
+        ReminderPlan.holdDaily(now: now, installedAt: at, dailyOpened: opened);
+
+    test('waits until the player has opened a daily', () {
+      expect(held(DateTime(2026, 11, 24, 10), at: installed), isTrue);
+      expect(held(DateTime(2026, 11, 24, 10), at: installed, opened: true), isFalse);
+    });
+
+    test('is back after the first week, or when the install is unknown', () {
+      expect(held(DateTime(2026, 12, 1, 9), at: installed), isFalse);
+      expect(held(DateTime(2026, 11, 24, 10)), isFalse);
+    });
+
+    test('while it waits, the comeback fires whatever the hour', () {
+      final now = DateTime(2026, 11, 24, 20);
+      expect(
+        ReminderPlan.comebackAt(now: now, installedAt: installed, enabled: true, permitted: true, dailyAt: null),
+        DateTime(2026, 11, 25, 20),
+      );
+    });
+  });
+
   group('comeback reminder', () {
     final installed = DateTime(2026, 11, 24, 9);
 

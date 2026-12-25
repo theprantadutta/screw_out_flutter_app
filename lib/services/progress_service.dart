@@ -11,6 +11,7 @@ import '../presentation/bloc/game/game_host.dart';
 import 'cosmetics.dart';
 import 'daily_archive.dart';
 import 'streak_saver.dart';
+import 'welcome_gift.dart';
 
 /// Coin rewards (light, never pressure - design system §9).
 abstract final class Rewards {
@@ -50,6 +51,7 @@ final class ProgressSnapshot {
     this.savedDays = const {},
     this.lastProSaver,
     this.weekendDone = const {},
+    this.welcomeGiftTaken = false,
   });
 
   static const empty = ProgressSnapshot(
@@ -81,6 +83,9 @@ final class ProgressSnapshot {
 
   /// Finished weekend sheets (WeekendSheets ids).
   final Set<int> weekendDone;
+
+  /// The first-week gift was collected (WelcomeGift).
+  final bool welcomeGiftTaken;
 
   /// The daily streak as of [today], across saved days.
   int streakOn(DateTime today) => dailyStreak(dailyDone, today, saved: savedDays);
@@ -206,6 +211,7 @@ class ProgressService {
       savedDays: ids(StreakSaver.itemType),
       lastProSaver: proSavers.lastOrNull,
       weekendDone: ids(weekendItemType),
+      welcomeGiftTaken: items.any((i) => i.itemType == WelcomeGift.itemType),
     );
   }
 
@@ -366,6 +372,16 @@ class ProgressService {
     final now = DateTime.now().toUtc();
     if (!free) await _ledger(-StreakSaver.price, 'streak_saver', null, now);
     await _addItem(StreakSaver.itemType, '${StreakSaver.missedDayKey(today)}', free ? 'pro' : 'coins', now);
+    return true;
+  });
+
+  /// Collects the first-week gift. False (nothing changes) when it is not
+  /// waiting, so a double tap pays once.
+  Future<bool> claimWelcomeGift(DateTime today) => _db.transaction(() async {
+    if (!WelcomeGift.readyAt(await snapshot(), today)) return false;
+    final now = DateTime.now().toUtc();
+    await _ledger(WelcomeGift.coins, WelcomeGift.reason, null, now);
+    await _addItem(WelcomeGift.itemType, WelcomeGift.itemId, 'reward', now);
     return true;
   });
 

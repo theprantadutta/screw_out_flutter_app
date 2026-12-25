@@ -3731,6 +3731,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{coins} ¢ and the {theme} theme. One time only.'**
   String starterBody(int coins, String theme);
+
+  /// Shown in UPPERCASE in a small monospace caption above the welcome gift on the result card: the gift can be collected tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'TOMORROW'**
+  String get giftTomorrow;
+
+  /// The welcome gift: coins waiting for a new player on the workbench. Title of a row on the result card and on Home; keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'{coins} coins on the bench'**
+  String giftTitle(int coins);
+
+  /// Under the welcome gift on the result card. Tapping the row asks for notification permission and sets one reminder. Calm, no pressure.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap for one quiet reminder.'**
+  String get giftRemind;
+
+  /// Replaces giftRemind once the player allowed the reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder set.'**
+  String get giftReminderSet;
+
+  /// Under the welcome gift when there is no reminder to offer: it can be collected on any of the next 7 days.
+  ///
+  /// In en, this message translates to:
+  /// **'Come back any day this week to collect them.'**
+  String get giftAnyDay;
+
+  /// Toast after collecting the welcome gift on Home. The code is the next sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'+{coins} coins. {code} is next.'**
+  String giftCollected(int coins, String code);
+
+  /// Title of the reminder notification about a day after a new player's last visit. The code is their next sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} is on the bench'**
+  String comebackReminderSheetTitle(String code);
+
+  /// Body of that reminder while the welcome gift is still waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{coins} coins are waiting too. Pick up where you left off.'**
+  String comebackReminderGiftBody(int coins);
 }
 
 class _AppLocalizationsDelegate

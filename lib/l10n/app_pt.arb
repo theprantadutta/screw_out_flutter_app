@@ -601,5 +601,13 @@
   "proStartTrial": "COMEÇAR {days} DIAS GRÁTIS",
   "proCancelAnytime": "Renova automaticamente pelo preço mostrado até você cancelar. Cancele quando quiser no {store}.",
   "starterTitle": "Pacote inicial",
-  "starterBody": "{coins} ¢ e o tema {theme}. Só uma vez."
+  "starterBody": "{coins} ¢ e o tema {theme}. Só uma vez.",
+  "giftTomorrow": "AMANHÃ",
+  "giftTitle": "{coins} moedas na bancada",
+  "giftRemind": "Toque para receber um lembrete discreto.",
+  "giftReminderSet": "Lembrete ativado.",
+  "giftAnyDay": "Volte em qualquer dia desta semana para pegá-las.",
+  "giftCollected": "+{coins} moedas. Agora, {code}.",
+  "comebackReminderSheetTitle": "{code} está na bancada",
+  "comebackReminderGiftBody": "{coins} moedas também esperam por você. Continue de onde parou."
 }

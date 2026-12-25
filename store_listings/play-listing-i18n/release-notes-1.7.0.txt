@@ -1,0 +1,75 @@
+<en-US>
+• A welcome gift for new players: come back tomorrow and collect 50 coins
+• Calmer first-week reminders, never more than one a day
+• Small fixes
+</en-US>
+<es-419>
+• Un regalo de bienvenida para quienes empiezan: vuelve mañana y recoge 50 monedas
+• Recordatorios más tranquilos la primera semana, nunca más de uno al día
+• Pequeñas correcciones
+</es-419>
+<es-ES>
+• Un regalo de bienvenida para quienes empiezan: vuelve mañana y recoge 50 monedas
+• Recordatorios más tranquilos la primera semana, nunca más de uno al día
+• Pequeñas correcciones
+</es-ES>
+<pt-BR>
+• Um presente de boas-vindas para quem está começando: volte amanhã e pegue 50 moedas
+• Lembretes mais tranquilos na primeira semana, nunca mais de um por dia
+• Pequenas correções
+</pt-BR>
+<fr-FR>
+• Un cadeau de bienvenue pour les nouveaux joueurs : revenez demain récupérer 50 pièces
+• Des rappels plus discrets la première semaine, jamais plus d'un par jour
+• Petites corrections
+</fr-FR>
+<de-DE>
+• Ein Willkommensgeschenk für Neue: Komm morgen wieder und hol dir 50 Münzen ab
+• Ruhigere Erinnerungen in der ersten Woche, nie mehr als eine pro Tag
+• Kleine Korrekturen
+</de-DE>
+<ru-RU>
+• Подарок новичкам: вернитесь завтра и заберите 50 монет
+• Более спокойные напоминания в первую неделю, не чаще раза в день
+• Мелкие исправления
+</ru-RU>
+<tr-TR>
+• Yeni oyunculara hoş geldin hediyesi: yarın geri gel, 50 jetonu al
+• İlk hafta daha sakin hatırlatmalar, günde birden fazla asla
+• Küçük düzeltmeler
+</tr-TR>
+<id>
+• Hadiah selamat datang untuk pemain baru: kembali besok dan ambil 50 koin
+• Pengingat yang lebih tenang di minggu pertama, tidak pernah lebih dari sekali sehari
+• Perbaikan kecil
+</id>
+<hi-IN>
+• नए खिलाड़ियों के लिए स्वागत उपहार: कल वापस आएं और 50 सिक्के लें
+• पहले हफ़्ते में ज़्यादा शांत रिमाइंडर, दिन में एक से ज़्यादा कभी नहीं
+• छोटे सुधार
+</hi-IN>
+<ar>
+• هدية ترحيب للاعبين الجدد: عد غدًا واستلم 50 عملة
+• تذكيرات أهدأ في الأسبوع الأول، لا أكثر من مرة في اليوم
+• إصلاحات صغيرة
+</ar>
+<bn-BD>
+• নতুন খেলোয়াড়দের জন্য স্বাগত উপহার: আগামীকাল ফিরে এসে ৫০ কয়েন নিন
+• প্রথম সপ্তাহে আরও শান্ত রিমাইন্ডার, দিনে একবারের বেশি কখনো নয়
+• ছোটখাটো সংশোধন
+</bn-BD>
+<ja-JP>
+• はじめての方へのプレゼント：明日また来て50コインを受け取ろう
+• 最初の1週間のお知らせがより控えめに。1日1回までです
+• 細かな修正
+</ja-JP>
+<ko-KR>
+• 새 플레이어를 위한 환영 선물: 내일 다시 와서 코인 50개를 받으세요
+• 첫 주 알림이 더 차분해졌습니다. 하루에 한 번을 넘지 않아요
+• 사소한 수정
+</ko-KR>
+<zh-TW>
+• 新玩家的歡迎禮：明天回來領取 50 枚金幣
+• 第一週的提醒更安靜，每天最多一次
+• 小幅修正
+</zh-TW>

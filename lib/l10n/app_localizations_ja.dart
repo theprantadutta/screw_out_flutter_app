@@ -2113,4 +2113,36 @@ class AppLocalizationsJa extends AppLocalizations {
   String starterBody(int coins, String theme) {
     return '$coins ¢とテーマ「$theme」のセット。購入は1回限り。';
   }
+
+  @override
+  String get giftTomorrow => '明日';
+
+  @override
+  String giftTitle(int coins) {
+    return '作業台に$coinsコイン';
+  }
+
+  @override
+  String get giftRemind => 'タップすると、控えめに1回お知らせします。';
+
+  @override
+  String get giftReminderSet => 'お知らせを設定しました。';
+
+  @override
+  String get giftAnyDay => '今週中ならいつでも受け取れます。';
+
+  @override
+  String giftCollected(int coins, String code) {
+    return '+$coinsコイン。次は$codeです。';
+  }
+
+  @override
+  String comebackReminderSheetTitle(String code) {
+    return '$codeが作業台で待っています';
+  }
+
+  @override
+  String comebackReminderGiftBody(int coins) {
+    return '$coinsコインも待っています。続きから始めましょう。';
+  }
 }

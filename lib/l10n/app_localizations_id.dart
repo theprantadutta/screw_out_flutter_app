@@ -2172,4 +2172,36 @@ class AppLocalizationsId extends AppLocalizations {
   String starterBody(int coins, String theme) {
     return '$coins ¢ dan tema $theme. Hanya sekali.';
   }
+
+  @override
+  String get giftTomorrow => 'BESOK';
+
+  @override
+  String giftTitle(int coins) {
+    return '$coins koin di meja kerja';
+  }
+
+  @override
+  String get giftRemind => 'Ketuk untuk satu pengingat pelan.';
+
+  @override
+  String get giftReminderSet => 'Pengingat aktif.';
+
+  @override
+  String get giftAnyDay => 'Kembali kapan saja minggu ini untuk mengambilnya.';
+
+  @override
+  String giftCollected(int coins, String code) {
+    return '+$coins koin. Berikutnya $code.';
+  }
+
+  @override
+  String comebackReminderSheetTitle(String code) {
+    return '$code menunggu di meja kerja';
+  }
+
+  @override
+  String comebackReminderGiftBody(int coins) {
+    return '$coins koin juga menunggu. Lanjutkan dari terakhir kali.';
+  }
 }
