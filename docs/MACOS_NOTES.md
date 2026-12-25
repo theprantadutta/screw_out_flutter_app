@@ -19,7 +19,7 @@ its half of the work below; this is the iOS half, in order.
 3. [ ] **Language list:** do the "Language list on the App Store" checks.
    - **1.7.0, next-day return:** on a fresh install clear 3 sheets. The result
      card shows "50 coins on the bench" with a reminder line; tapping it must
-     open the iOS permission prompt, once. Move the date to the next day: Home
+     open the iOS permission prompt, once, also after "Don't Allow". Move the date to the next day: Home
      shows the gift, one tap collects it. Check iPhone SE size (the gift is a
      button in the bottom row there), iPad and Arabic.
 4. [ ] **Icon 3** (approved by Pranta 2026-12-22). The iOS icon set was already

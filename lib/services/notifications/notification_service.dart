@@ -240,15 +240,15 @@ class NotificationService implements ReminderAsk {
   }
 
   /// OS permission prompt (after the soft-ask said yes).
+  ///
+  /// Ask through Firebase only: the local notifications plugin requests the same
+  /// Android permission, so asking there too reopens the prompt after a refusal.
   Future<bool> requestPermission() async {
     if (!_mobile) return false;
     try {
       final settings = await FirebaseMessaging.instance.requestPermission();
       final ok = settings.authorizationStatus == AuthorizationStatus.authorized ||
           settings.authorizationStatus == AuthorizationStatus.provisional;
-      if (defaultTargetPlatform == TargetPlatform.android) {
-        await _local.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()?.requestNotificationsPermission();
-      }
       if (ok) unawaited(registerToken());
       return ok;
     } on Object catch (e) {

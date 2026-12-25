@@ -154,6 +154,9 @@ menu screen). Numbers: private API repo, `docs/CHECKINS.md`.
       has opened a daily (first week only).
 - [x] Daily invite from sheet 8 instead of 10. Not 5: tapping at random clears
       a typical daily about 8% of the time, against 68 to 100% for sheets 5 to 10.
+- [x] Fixed on the way: "Don't allow" used to bring the Android question
+      straight back, because two plugins each asked. Only Firebase asks now.
+- [x] Checked 2026-12-25 on a phone (Galaxy A24) and a tablet (Tab A9).
 - [ ] After release: GA4 `notification_permission` (placement `result_card`),
       `welcome_gift` promised to claimed, `push_opened` with
       `comeback_reminder`, `daily_entry` shown to opened.
