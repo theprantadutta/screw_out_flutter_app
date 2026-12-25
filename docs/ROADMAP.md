@@ -111,14 +111,18 @@ Archive clears, saved days and weekend sheets sync as `unlocked_items`
 
 ## 11. After the 1.6.0 release
 
-Sent to Google for review on 2026-12-22 (16 / 1.6.0, new listing graphics, and
-listing text in 15 languages). It goes live by itself once approved.
+Live on Google Play since 2026-12-22 (16 / 1.6.0, new listing graphics, and
+listing text in 15 languages).
 
 - [x] API and dashboard deployed, database migrated (2026-12-22).
 - [x] New GA4 fields registered (`docs/ANALYTICS_EVENTS.md`).
-- [ ] Once 1.6.0 is live: Dashboard > App releases > Android, set "latest
-      version" to 1.6.0. Leave the minimum version alone: it blocks players
-      from opening the game.
+- [x] Nothing to set on Dashboard > App releases for Android: update prompts
+      come from Google Play, and Android ignores "latest version" there. Leave
+      the minimum version alone: it blocks players from opening the game.
+- [x] Check-in on 2026-12-25 (numbers are in the private API repo,
+      `docs/CHECKINS.md`). Work on next: the store page and day-1 return.
+- [ ] Leave the store listing alone until about 2027-01-08, then compare it
+      with that check-in.
 - [ ] Play a weekend job on a real phone (opens Friday). Not yet played on a
       device, only in tests.
 - [ ] Buy the Starter Pack once with a Play licence tester: 1,500 coins and
