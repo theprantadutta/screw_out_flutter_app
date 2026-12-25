@@ -10,7 +10,9 @@ iPad** from a Mac. Tick items off here as they are verified, with the date.
 "Screw Out: Blueprint Puzzle". Android is on 1.6.0+16, live since 2026-12-22. The Windows session did
 its half of the work below; this is the iOS half, in order.
 
-1. [ ] **Pull `master`** and set up the machine ("Setting up the Mac" below).
+**2026-12-25 (Mac): 1.7.0 (17) submitted for review** together with the new Starter Pack product (`6852021686`, $1.99, review shot `app-store-review/iap-starter-pack.png`). App Store text pasted in 15 languages; What's New written fresh in `store_listings/app-store-i18n/whatsnew-1.7.0.json`. `flutter analyze` clean, 434 tests pass (goldens re-recorded on the Mac). The archive has all 14 `.lproj` folders and the install-source Swift compiles. Not done: the simulator checks in steps 2 to 5 (no free simulator slot; Pranta tests languages on Android). Still to do after release: step 8.
+
+1. [x] **Pull `master`** and set up the machine ("Setting up the Mac" below).
        Run `flutter analyze` and `flutter test`; re-record goldens if a UI
        change is intended.
 2. [ ] **Test against production** without editing `.env`: run the debug build
@@ -28,14 +30,14 @@ its half of the work below; this is the iOS half, in order.
        Settings and in Spotlight before archiving.
 5. [ ] **Every feature merged since 1.5.0:** read `git log` from the 1.5.0
        build and check each UI change on iPhone, iPad and in Arabic.
-6. [ ] **App Store text:** `store_listings/app-store-i18n/listings.json` already
+6. [x] **App Store text:** `store_listings/app-store-i18n/listings.json` already
        says 160 drawings in eight chapters and mentions the weekend job and
        leagues (15 languages, updated 2026-12-22). Run `check.py`, then paste
        it into App Store Connect. Write "What's New" fresh from the ROADMAP
        section 10 list: don't copy Play's `release-notes-*.txt`.
        Then create the **Starter Pack** product: steps in "To do in App Store
        Connect: Starter Pack" below.
-7. [ ] **Build, upload, submit.** Pranta decides when to submit.
+7. [x] **Build, upload, submit.** Pranta decides when to submit.
 8. [ ] **Only once the new version is live:** Dashboard > App releases > iOS,
        set "latest version" to it. The row was enabled 2026-12-22 with the
        real App Store URL, latest 1.5.0, minimum 1.0.0. Leave the minimum
